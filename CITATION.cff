@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: >-
+  If Cipher Lab helps you solve a cipher or publish results, please credit
+  Prabal Gupta and Cipher Lab. Cite the paper below and identify the software
+  version or commit you used.
+title: "Cipher Lab Solver"
+type: software
+authors:
+  - family-names: Gupta
+    given-names: Prabal
+    affiliation: Ram Ji Enterprises Inc.
+version: "0.6.0"
+date-released: "2026-12-16"
+license: Apache-2.0
+repository-code: "https://github.com/prabal-rje/cipher-lab-solver"
+url: "https://prabal.ca/cipher-lab"
+abstract: >-
+  Cipher Lab fits substitution keys and cipher element boundaries from
+  ciphertext and a reference corpus in the proposed plaintext language.
+keywords:
+  - unsupervised decipherment
+  - historical ciphers
+  - homophonic substitution
+  - expectation maximization
+  - character language models
+preferred-citation:
+  type: report
+  title: "Unsupervised Decipherment of Unsegmented Substitution Ciphers"
+  authors:
+    - family-names: Gupta
+      given-names: Prabal
+      affiliation: Ram Ji Enterprises Inc.
+  institution:
+    name: Ram Ji Enterprises Inc.
+  year: 2026
+  url: "https://prabal.ca/cipher-lab"

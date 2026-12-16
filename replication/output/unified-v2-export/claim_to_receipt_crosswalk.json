@@ -1,0 +1,2220 @@
+{
+  "all_required_complete": true,
+  "claim_count": 97,
+  "claims": [
+    {
+      "claim_id": "T2_A_l1_joint_em",
+      "denominator": null,
+      "formatted_value": "99.6%",
+      "metric_name": "exact_all",
+      "numerator": null,
+      "raw_value": 0.9964705882352941,
+      "receipt_ids": [
+        "g_a_l1_k101",
+        "s2b_l1_k102",
+        "s2b_l1_k103",
+        "s2b_l1_k104",
+        "s2b_l1_k105",
+        "s2b_l1_k106"
+      ],
+      "receipt_sha256s": [
+        "2c462c90d7d1bf70768228290efb78a398a1650c6d0a422c4d13bdce149a0364",
+        "bb3d7bb99091a9271c5ee4e3c95fef1e63f71f9c8978fe9138baa5a0f0d1fd72",
+        "8d8e57c258c054ee9725d1ea5777d196e7a80928d05c87e4c8f0e5ab0624c8ee",
+        "4dec34e1147ff2045f373fccd5991eb6c72752b3baa63109ff5efc435640a0ec",
+        "3b0439bcbe9c52261148ffa3bb81eb19ec9dfeb6fa36797035904f4493c53798",
+        "ee95fc1a9530eee0ca8b9153f2b8f9a2aede5d12afc60e6506461ff5d7938556"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 1",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_A_g48_joint_em",
+      "denominator": null,
+      "formatted_value": "97.6%",
+      "metric_name": "exact_all",
+      "numerator": null,
+      "raw_value": 0.9758333333333334,
+      "receipt_ids": [
+        "g_a_g48_k201",
+        "s2b_g48_k202",
+        "s2b_g48_k203"
+      ],
+      "receipt_sha256s": [
+        "395c0c0e329ba0893c6ad4e18921cd74fd03342b028cc40863a0770d1f99df1c",
+        "ef5f753e30f39a93d4a30cacdcf26f730b54beac6c1671b2f40ea53cc558ebea",
+        "9b04f12683b77cde3e6ea60d160e3ba43cacdac0499f40b4ff6965bcf14b697f"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "GerManC 1",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_A_l2_joint_em",
+      "denominator": null,
+      "formatted_value": "83.3%",
+      "metric_name": "exact_all",
+      "numerator": null,
+      "raw_value": 0.8327450980392156,
+      "receipt_ids": [
+        "s2b_l2_n15_k101",
+        "s2b_l2_n15_k102",
+        "s2b_l2_n15_k103",
+        "s2b_l2_n15_k104",
+        "s2b_l2_n15_k105",
+        "s2b_l2_n15_k106"
+      ],
+      "receipt_sha256s": [
+        "43de68bef676161077babd7e3d4283d08229d43989b4f7f2a4082ee0a636eb02",
+        "df0d004a68f69b56d042e78ddd354c33c28846c0783741946f32f297ac09253e",
+        "5529812183e8f35d225e9b10c016fa997a975863b1e7664bfcf7dafbce6ac237",
+        "dca926150a809fc4657ba4ea3df403147ed0002cf79e3615e4f1c37d8ca19b88",
+        "897b4914265c01d4547baab6ade5662518e047fbd75619d87d8151e72adeb996",
+        "9c49f0cc9e43dc6da4293be41548be74dc89520d8bc2ca3408778745c6035537"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 2",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_A_l3_joint_em",
+      "denominator": null,
+      "formatted_value": "99.6 / 99.7",
+      "metric_name": "nn_and_all",
+      "numerator": null,
+      "raw_value": 0.9962745098039215,
+      "receipt_ids": [
+        "g_a_l3_k101",
+        "s2b_l3_k102",
+        "s2b_l3_k103",
+        "s2b_l3_k104",
+        "s2b_l3_k105",
+        "s2b_l3_k106"
+      ],
+      "receipt_sha256s": [
+        "907c9d007412138549d9c95d40edd911ca75f23c00bb33a4d0cf1c0274a48d65",
+        "4ef7d846d41949fefffb11764983bffae02a6b0d890c2a272f31cb26362b1b0d",
+        "aedb58b1ab64c8b291622d008f4531943c4764df822b7acdaf80f4ad4a852532",
+        "631176407b0aa34eb157ec67a6db5435d4b575ce66569747953c38d1f5981cf1",
+        "cb25b41da7642e2a3a44284a1e69f499178a3b01d91b48c89308280b98809cc0",
+        "f46c8d0145276b35e003d862459543304a40555202a904f0269a59f7a227b5d6"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 3 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_A_g122_joint_em",
+      "denominator": null,
+      "formatted_value": "80.2%",
+      "metric_name": "exact_all",
+      "numerator": null,
+      "raw_value": 0.8016666666666667,
+      "receipt_ids": [
+        "g_a_g122_k201",
+        "s2b_g122_k202",
+        "s2b_g122_k203"
+      ],
+      "receipt_sha256s": [
+        "03247a7649612516389884837cd5f0fbb6e5d948cce75820d43ff21db88b138d",
+        "c3d6e37706e294e3c88c0cb02a9502441de05baa66fe2e98de3e2797e1b062bf",
+        "1c7effb6f87fd8f9622bb5768d1ce351956c123b8736cf9dadec0be164aff867"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "GerManC 2",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_A_l4_joint_em",
+      "denominator": null,
+      "formatted_value": "98.6%",
+      "metric_name": "exact_all",
+      "numerator": null,
+      "raw_value": 0.985686274509804,
+      "receipt_ids": [
+        "s2b_l4_k101",
+        "s2b_l4_k102",
+        "s2b_l4_k103",
+        "s2b_l4_k104",
+        "s2b_l4_k105",
+        "g_a_l4_k106"
+      ],
+      "receipt_sha256s": [
+        "5b3c4853b6fb3d372e852e8d07b9c8fa0a782c105fcb81a5572a5ffbfb202294",
+        "90921bd1264b73d29713899e7ab9e6fd3d7e78be2861b2b96e005223d67809ab",
+        "c3fd91a1c4d4453352886cd850fe986295221ea43271c8f048e7df436ce586c3",
+        "b3a3d0001898106b17e9fbc514b65ef0ef66649623716b31712b94a64212a3c0",
+        "8dd028d38d1963093ad440256b896a36d6d277a90fac9bb5aa092033e63778d7",
+        "bd882bb94026df2f3c5fcad0ed0f29d975626baf3e1b703d66d86ffc0ebf7865"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 4",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_A_l4_seg_em",
+      "denominator": null,
+      "formatted_value": "89.1%",
+      "metric_name": "exact_all",
+      "numerator": null,
+      "raw_value": 0.8913725490196079,
+      "receipt_ids": [
+        "s2b_l4_seg_k101",
+        "s2b_l4_seg_k102",
+        "s2b_l4_seg_k103",
+        "s2b_l4_seg_k104",
+        "s2b_l4_seg_k105",
+        "g_a_l4_seg_k106"
+      ],
+      "receipt_sha256s": [
+        "324d54d1e155b258fdff8dea98492a242da6f211cd001f948d44cef9c24f2e1e",
+        "c1f53c91d725cba8423149ec0abcbc3b9c4c380c744041388f2510789ccd00d8",
+        "ed1b6915dd456bb7c4519b401c4a4404e56c528907514073f1e28b2f89c3be9b",
+        "31e341dc40277f6baf855832193427adc3553ba3e63296b9463e9d2c667b5d72",
+        "dfaac3fa38aa8f0f8a86d65b11b0faea0e2e85308af37e08e44be9e2a1554c1b",
+        "2afc4e417d1a28056fec109d69e14968adc6bbe68a1dbefd70f4b79468476190"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 4",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_A_l5_joint_em",
+      "denominator": null,
+      "formatted_value": "95.4 / 96.0",
+      "metric_name": "nn_and_all",
+      "numerator": null,
+      "raw_value": 0.953529411764706,
+      "receipt_ids": [
+        "g_a_l5_k101",
+        "s2b_l5_k102",
+        "s2b_l5_k103",
+        "s2b_l5_k104",
+        "s2b_l5_k105",
+        "g_a_l5_k106"
+      ],
+      "receipt_sha256s": [
+        "aa91faab51359880462842e66ef0c6f009432080aa2073e023172c45ae253ea3",
+        "433ea4e2c5d4316c6db3a277d7219f81c16a28e2b10d900e5ec3ed142164356c",
+        "3d827a55dd1502e2481a318a3863b6a95f9df8ebbf01f2d5609553fbdadf6254",
+        "d03e73ebd9b3a01086323b3e7719503d629c51c3b3cd9736edd513c01607ec84",
+        "72b7a25732ae693c752f4b6581b79469b3d2ad99cd4a7c7a7af340cb2eb97a95",
+        "04dcc331ec420731611d7f9791a222c2a27eb017c201a86822afff3d42feb702"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 5 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_A_l5_seg_em",
+      "denominator": null,
+      "formatted_value": "91.2 / 92.0",
+      "metric_name": "nn_and_all",
+      "numerator": null,
+      "raw_value": 0.9123529411764705,
+      "receipt_ids": [
+        "s2b_l5_seg_k101",
+        "s2b_l5_seg_k102",
+        "s2b_l5_seg_k103",
+        "s2b_l5_seg_k104",
+        "s2b_l5_seg_k105",
+        "g_a_l5_seg_k106"
+      ],
+      "receipt_sha256s": [
+        "0505d03086366db561bbed50b1d2b795651c2d902a50588d819d46712e11b94e",
+        "a55179f10162a31401fb2998c5000f78f0436011d1fd45dc84edcaf0eeb148bf",
+        "6299e42dd6d7356c4893f4edb761711a3dd38d1a799735946a08c59ae33a0b23",
+        "90eae7fefa9b9f9e99e8fcfe6b3980ca69c00f38b4f6ba8bf9b286912e70de19",
+        "ec94cdc4f26b91778aadb047ac21125995f0eed9144a971ebd922e00e35b8209",
+        "4f762b431c3d497dac38cbdfc2a60fa80d743f023c5e242baa3238207dcd8064"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 5 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_ceva_joint_em",
+      "denominator": 71,
+      "formatted_value": "91.5 / 95.3",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": 65,
+      "raw_value": 0.9154929577464789,
+      "receipt_ids": [
+        "b1_ceva_44_hi_s11"
+      ],
+      "receipt_sha256s": [
+        "76f13c3582b4fda5f7841083b042c887dde82fe173045623da9d64f32c03609a"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_ceva_seg_em",
+      "denominator": null,
+      "formatted_value": "78.9 / 88.4",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.7887323943661971,
+      "receipt_ids": [
+        "s2a_ceva_seg"
+      ],
+      "receipt_sha256s": [
+        "75ad9056aa8c3f27391dbbe9ce7db491df08fd2d3e912a16d627b12b90057782"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_morosini_joint_em",
+      "denominator": 178,
+      "formatted_value": "15.7 / 54.1",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": 28,
+      "raw_value": 0.15730337078651685,
+      "receipt_ids": [
+        "s2a_morosini_s11"
+      ],
+      "receipt_sha256s": [
+        "ac3771b725132e70f6cdca39a391e3530b62a00cd7fe844945d44d8bf6a190d0"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Morosini",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_morosini_seg_em",
+      "denominator": null,
+      "formatted_value": "1.7 / 7.8",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.016853932584269662,
+      "receipt_ids": [
+        "s2a_morosini_seg"
+      ],
+      "receipt_sha256s": [
+        "0d0d382a519a890a2bbf8ec2046e2f381fcbb124c74571327bbc00502a8721cb"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Morosini",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_francia32_joint_em",
+      "denominator": 444,
+      "formatted_value": "43.5%",
+      "metric_name": "char_acc_orth",
+      "numerator": null,
+      "raw_value": 0.4346846846846847,
+      "receipt_ids": [
+        "s2a_francia32_s11"
+      ],
+      "receipt_sha256s": [
+        "e60b60e65bea8a67506a20611e151601bf893b9e5953fe2c9b26a77bc939396f"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Francia 32",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_francia32_seg_em",
+      "denominator": null,
+      "formatted_value": "31.1%",
+      "metric_name": "char_acc_orth",
+      "numerator": null,
+      "raw_value": 0.31081081081081086,
+      "receipt_ids": [
+        "s2a_francia32_seg"
+      ],
+      "receipt_sha256s": [
+        "a9fce23bab36fa31ba4eb3d0c4799693c7b9cb25698987cf879214526e2db208"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Francia 32",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_nunzio_1736_joint_em",
+      "denominator": 60,
+      "formatted_value": "83.3 / 96.3",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": 50,
+      "raw_value": 0.8333333333333334,
+      "receipt_ids": [
+        "s2a_nunzio_s11"
+      ],
+      "receipt_sha256s": [
+        "afc479d9e4e8ba5cf37aeb2616b0cd5993a1deded9537b00bbd009a5d245b38f"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Nunzio 1736",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_nunzio_1736_seg_em",
+      "denominator": null,
+      "formatted_value": "23.3 / 56.8",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.23333333333333334,
+      "receipt_ids": [
+        "s2a_nunzio_seg"
+      ],
+      "receipt_sha256s": [
+        "4b29e2ab59409bb5eea5d584e19d01a23cbcd19473e4eadcdd52dd16cb9b6707"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Nunzio 1736",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_acciaiuoli_1757_joint_em",
+      "denominator": 65,
+      "formatted_value": "32.3 / 69.6",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": 21,
+      "raw_value": 0.3230769230769231,
+      "receipt_ids": [
+        "b1_acc_hi_s11"
+      ],
+      "receipt_sha256s": [
+        "e8805ab41063d958c5c7c663b545818e5ef060e138864fe75ff51c9a439035c2"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Acciaiuoli 1757",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_acciaiuoli_1757_seg_em",
+      "denominator": null,
+      "formatted_value": "7.7 / 24.4",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.07692307692307693,
+      "receipt_ids": [
+        "s2a_acciaiuoli_seg"
+      ],
+      "receipt_sha256s": [
+        "b22e51202e5b0bfb9085d181d947a6713c0b46f5f983fbabca2ab447f5a3a370"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Acciaiuoli 1757",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_pallotto_1628_joint_em",
+      "denominator": 124,
+      "formatted_value": "43.5 / 91.0",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": 54,
+      "raw_value": 0.43548387096774194,
+      "receipt_ids": [
+        "s2a_pallotto_s11"
+      ],
+      "receipt_sha256s": [
+        "448b21aff044982124a15f796d180ae1e453ee6682c62238c326ccf3924b3fdb"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Pallotto 1628",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_B_pallotto_1628_seg_em",
+      "denominator": null,
+      "formatted_value": "31.5 / 79.1",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.31451612903225806,
+      "receipt_ids": [
+        "s2a_pallotto_seg"
+      ],
+      "receipt_sha256s": [
+        "2c607f410ec52fb1d69a47e77c5af93bc79faa3730711a6b49116a75e7af6b12"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Pallotto 1628",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_C_zodiac_408_kp1",
+      "denominator": null,
+      "formatted_value": "50.2%",
+      "metric_name": "char_acc_orth",
+      "numerator": null,
+      "raw_value": 0.5024509803921569,
+      "receipt_ids": [
+        "s2a_zodiac408_p1"
+      ],
+      "receipt_sha256s": [
+        "6430033fbb02882de54eaac4376c11fb5a4f26ae2ec76789970738df3f4a44c3"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Zodiac-408",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_C_borg_kp1",
+      "denominator": null,
+      "formatted_value": "85.3%",
+      "metric_name": "char_acc_orth",
+      "numerator": null,
+      "raw_value": 0.8525880986188201,
+      "receipt_ids": [
+        "s2a_borg_p1"
+      ],
+      "receipt_sha256s": [
+        "d06bc5b051db1a615a3499d0e9efab33babb831cf386828daf820c2c2fb6b209"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Borg",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_C_copiale_kp1",
+      "denominator": null,
+      "formatted_value": "83.5%",
+      "metric_name": "char_acc_orth",
+      "numerator": null,
+      "raw_value": 0.8351373674143627,
+      "receipt_ids": [
+        "s2a_copiale_p1"
+      ],
+      "receipt_sha256s": [
+        "c4ea51b23537db218751fca45e32bf4eb95c6c081a3c39f53a329a9a5f292d90"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Copiale",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "E2_sforza_pooled_kp4_kp1",
+      "denominator": 3075,
+      "formatted_value": "44.0 / 70.7",
+      "metric_name": "char_acc_orth",
+      "numerator": 2174,
+      "raw_value": 0.7069918699186992,
+      "receipt_ids": [
+        "b1_r5488_p4",
+        "b1_r5579_p4",
+        "b1_r5488_p1",
+        "b1_r5579_p1"
+      ],
+      "receipt_sha256s": [
+        "612a8cc75148b3c9aa3c16217b1bbc6b5c4601317e8d1b93b769b4b55662960d",
+        "c687a80d0b7537270bc58b9721d8bae18ba2f82420bb15b8adcf42c0971928fe",
+        "2dcbc0c72075dc4ee7eb30d15764d54b05bb2f0d617ff8f88b64efe6387d7508",
+        "5f1c9d052e8299af2e1b837ca37e3bf589777657b7c16382705ace1f8242a031"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Sforza pooled (Kp=4 / Kp=1)",
+      "table_or_figure": "TableE2"
+    },
+    {
+      "claim_id": "E2_bazin_kp4_kp1",
+      "denominator": null,
+      "formatted_value": "81.8/95.5 (85.5/96.6)",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.9545454545454546,
+      "receipt_ids": [
+        "b1_bazin_p4",
+        "b1_bazin_p1"
+      ],
+      "receipt_sha256s": [
+        "73cc72f266e1ed722523d05461ab5fe8e0f25b8b27426fa660599e55d34b419a",
+        "3cb7fe53ab04704d0ab07f3de7d2690b9111a24a36a8f77bcd2a9326a7ce8ab4"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Bazin (1573)",
+      "table_or_figure": "TableE2"
+    },
+    {
+      "claim_id": "T3_GC_cosimo_gain",
+      "denominator": 20,
+      "formatted_value": "+0.94",
+      "metric_name": "val_gain_over_best_jumble_bpp",
+      "numerator": 1,
+      "raw_value": 0.9424866589579688,
+      "receipt_ids": [
+        "s2d_cosimo_intact",
+        "s2d_cosimo_shuf_00",
+        "s2d_cosimo_shuf_01",
+        "s2d_cosimo_shuf_02",
+        "s2d_cosimo_shuf_03",
+        "s2d_cosimo_shuf_04",
+        "s2d_cosimo_shuf_05",
+        "s2d_cosimo_shuf_06",
+        "s2d_cosimo_shuf_07",
+        "s2d_cosimo_shuf_08",
+        "s2d_cosimo_shuf_09",
+        "s2d_cosimo_shuf_10",
+        "s2d_cosimo_shuf_11",
+        "s2d_cosimo_shuf_12",
+        "s2d_cosimo_shuf_13",
+        "s2d_cosimo_shuf_14",
+        "s2d_cosimo_shuf_15",
+        "s2d_cosimo_shuf_16",
+        "s2d_cosimo_shuf_17",
+        "s2d_cosimo_shuf_18"
+      ],
+      "receipt_sha256s": [
+        "738dab05175e88eca39b48352d4f657b1ab267875a1d2fdb7a5a0e88d2add2a7",
+        "a93824bbafc57453177471ca4caf321042a8ba2d2933dedaec3f8a540195d266",
+        "3bb237e76de6dec087eb8b6432ec03a36a1bb803205372de87d0879875b811d4",
+        "b8fc08c2fd1e4d65bb4ffd9191736436f78e87e0d92846ff268d87524f43ebff",
+        "f183039716622973a1ed8dd87d43f542153ee0b7c82e143d493727bb56ab4aee",
+        "754b593cb56d662e990e87de1175f667823c68aea7c79e79048dcbcf8867f5ec",
+        "88a0b53b56df6cce2112e3bcdd5292723a73e2926600927d7d58cd2da56d3e96",
+        "b886c3d708e4b3079366ab5c9d61dda60f0e25653cf76009c38ba385e6eaeb7c",
+        "9ae1703f50084985f8777dad9e054def830b5af54fa6b121acd31546aeffb2bc",
+        "950ce5b3d6de1fa6774f3424a4c14f2fe86ae8c5eff216523c0cfb9afea872a2",
+        "dfa8ea82fef4a435627c0700bc0dcb19d17bdfc9fb4a3e8a20d9721fe65604e0",
+        "15dd733e0b77f2df5979afed551e47355336a627b27387066572cab32964fff5",
+        "68b9decaf490d7408abcc225f84bf1978ef92f17db4fa25f429b6497f133461d",
+        "a68924391c884ebf103255cf90563dfe1faeb6396b53f2ddb326e16c4503b0d3",
+        "1e2cced78f90774bf910af437a174425726404bc31e708959e25bb41ceae22f3",
+        "e13a09d17007271ba1929cc73d13d0c510d6cc15c61c98ef23ac8f8382e8b1f0",
+        "1f9b6f9495ae0f076445737ec31128df9595760dbdacfb8fd8505202566ab8d2",
+        "16a16c61863dc608cf876aaa345a89c6b13928a69839314809f01a711612e94e",
+        "b2d43fcaf13eec372022c680b4a34e33261e20ef6351c82050d836dd55ed1061",
+        "717971097e4afa7e5d4e564783bc80b75e518a953b69c2ab1d4466f447d69586"
+      ],
+      "rounding_rule": "round_half_to_even_2dp_bpp",
+      "row_label": "Cosimo I",
+      "table_or_figure": "Table3"
+    },
+    {
+      "claim_id": "T3_GC_sforza1492_gain",
+      "denominator": 20,
+      "formatted_value": "+0.66",
+      "metric_name": "val_gain_over_best_jumble_bpp",
+      "numerator": 1,
+      "raw_value": 0.6603907847619244,
+      "receipt_ids": [
+        "s2d_sforza1492_intact",
+        "s2d_sforza1492_shuf_00",
+        "s2d_sforza1492_shuf_01",
+        "s2d_sforza1492_shuf_02",
+        "s2d_sforza1492_shuf_03",
+        "s2d_sforza1492_shuf_04",
+        "s2d_sforza1492_shuf_05",
+        "s2d_sforza1492_shuf_06",
+        "s2d_sforza1492_shuf_07",
+        "s2d_sforza1492_shuf_08",
+        "s2d_sforza1492_shuf_09",
+        "s2d_sforza1492_shuf_10",
+        "s2d_sforza1492_shuf_11",
+        "s2d_sforza1492_shuf_12",
+        "s2d_sforza1492_shuf_13",
+        "s2d_sforza1492_shuf_14",
+        "s2d_sforza1492_shuf_15",
+        "s2d_sforza1492_shuf_16",
+        "s2d_sforza1492_shuf_17",
+        "s2d_sforza1492_shuf_18"
+      ],
+      "receipt_sha256s": [
+        "71b8ec30debc72e6d7a69c648a3facb7064c193d39fb0c03d533a96cd8c2f4b4",
+        "52eac8f489078f4f0f82ff3037902e4622fedca8c57e63528b2a66b355f2f1be",
+        "3fb3799e64cb3591d8eb29d287bf2bfb89d361dd57d06ad6049b94480cfb6b23",
+        "003a9bc5501354a7a7017ef8abe22a4ba351bb86c42d6c4c2ae34f83cf19ffc4",
+        "060c73aa3869ecf9dad1ad2dc9b398bd9b5bc46904c51be2b7042414b4ed2943",
+        "b2e02f177f33137dfaf9254244722148e2372bb8733d933206c8583d3c7e71a1",
+        "5864a54a3488a74fa8d941c3f2eed4260d0fecc30713c217eb24833fbbe52d5e",
+        "d18c52d427668947053197ec7849ec17cbb24ecfa3fdda129bdd30dd188495ea",
+        "0e88867e262b3da430861308b2c591a319eb15c49c89d4767fc0e5166b7e6e19",
+        "1a3ec5a99dc739bb401d1078659563f9daf6d1106ae1c8771aef5a200426916b",
+        "21c121eed30bae9cc0376df1fa5e2788ccdb6c9032a2732c4a2f909ec380dd2d",
+        "7c5835a4f650f70aeda4ae9a831c2aed297d19dcb5c0da541112b22e1f6bccde",
+        "a8e6951e872b0a7a66f5fc358db3e82b08cbac9bba4aef47109badb2682cbd8d",
+        "1d5f64ab89b5620621937b501f5682f6528538f13b3bfd1031708197a4f83a5a",
+        "bad8804314d4e24fa9e606110eb6a58f53de9b1b86c7b06c93248405f33366c6",
+        "82026afd6efd33d4e46e2cb90833a1ebc805c6d70f4c86aa88db1684e6d7e98c",
+        "0330c907b9747df9e489a341c26023d9f399313adc430c2630f4520a94fa042e",
+        "863ea8140ff0efc1bd89e6ee106eda77652c23399dc282736316cdcf9b25cdfe",
+        "89b61cfb95e88e60043d2d38e60bcb94812c3138fb0919a3355e864c4312bbf4",
+        "1b6545618ec28a29b3ef2dcd88f9fde14db399ceaf2f2f845917f8c2bfec2071"
+      ],
+      "rounding_rule": "round_half_to_even_2dp_bpp",
+      "row_label": "Sforza-1492",
+      "table_or_figure": "Table3"
+    },
+    {
+      "claim_id": "T3_GC_branicki_gain",
+      "denominator": 20,
+      "formatted_value": "+0.44",
+      "metric_name": "val_gain_over_best_jumble_bpp",
+      "numerator": 1,
+      "raw_value": 0.43613734774330526,
+      "receipt_ids": [
+        "s2d_branicki_intact",
+        "s2d_branicki_shuf_00",
+        "s2d_branicki_shuf_01",
+        "s2d_branicki_shuf_02",
+        "s2d_branicki_shuf_03",
+        "s2d_branicki_shuf_04",
+        "s2d_branicki_shuf_05",
+        "s2d_branicki_shuf_06",
+        "s2d_branicki_shuf_07",
+        "s2d_branicki_shuf_08",
+        "s2d_branicki_shuf_09",
+        "s2d_branicki_shuf_10",
+        "s2d_branicki_shuf_11",
+        "s2d_branicki_shuf_12",
+        "s2d_branicki_shuf_13",
+        "s2d_branicki_shuf_14",
+        "s2d_branicki_shuf_15",
+        "s2d_branicki_shuf_16",
+        "s2d_branicki_shuf_17",
+        "s2d_branicki_shuf_18"
+      ],
+      "receipt_sha256s": [
+        "7fefa01f20058613b30326c6bbb65073fe222ab1a006fffe69c71b4e75e115be",
+        "480deb6989a0ecf8700e67a36fc4ef9fdb6e28d6d843c05311ff120afee84561",
+        "5ea922e7461e620843190619fc68ae5daa982c20433f2eea0f4d8d409fb38c46",
+        "11abbd0d8f1bfea916da375d5a97a3f030d3ba0aa9e578ec4b6c1e83e4dd2f8f",
+        "9a3623d9ca88e5a7aaf0729a309d91f32f5dc2b975ece906970f802902f22ab6",
+        "6dcb7a190795caaac13011cb9ddf5e62ae51dca2a5f67ce8bee0c8f65f2517ab",
+        "9c303acbb4828ceb0eee1d69e25f292fb718a39a40ca14b6d5f878fc6aaa0145",
+        "9f908decf1dca7505b508c034188e17afc3d6379b01f9ebdf4627e3c68ef8227",
+        "290195c5151e2b08569256bb31fe1dfeb2339632d5dbcc076c6526b4030deb79",
+        "4f14a401d19cda62adacfa0a8d0fd46b80876d0d9a12448945ae9957699250c5",
+        "3eecec872de7026e3d147afbc7bb3d14419e5143f3723b417328d82d4c6c72e8",
+        "4cdf24d167062c0002f141be03ee1544724af4b31bbdccf6bafe939a73bbcdd7",
+        "93a9366f4bd9af0a3b48204bb0fbe3373b8708ef1cecdc51c150e20a188b17e5",
+        "40eaf94c11d7e8ccd439d093bbf4b5177b1ede122da68a138ddc09550ad39b8c",
+        "15f2957fb9f73c5f83b88a8b1627d35d7414da40599dfe055f59b6d52ac04fa9",
+        "9423d202fc4269f8a8a3b24e9e3d448d214f3e6453417abd9f881cb58ebfd1ab",
+        "efced2e23259146f043a5d75ce35fb85aff39ed6889691db7b9d4c32c1b071ac",
+        "8efbced73e87241e369ad1fe5d0fcb0030ee45a011aaef3fe6571b3256792712",
+        "36e4d25cc9f55080aa8e7360482b88d45707a8cf01a92f1c91ec0ff4a4a509cf",
+        "aeca3cc7bc348c47fd90ff83d3f170627fda34195c28db8544355c1702642845"
+      ],
+      "rounding_rule": "round_half_to_even_2dp_bpp",
+      "row_label": "Branicki--Potocki",
+      "table_or_figure": "Table3"
+    },
+    {
+      "claim_id": "T3_GC_lampsmall_gain",
+      "denominator": 20,
+      "formatted_value": "+2.36",
+      "metric_name": "val_gain_over_best_jumble_bpp",
+      "numerator": 1,
+      "raw_value": 2.3580416665543864,
+      "receipt_ids": [
+        "s2d_lampsmall_intact",
+        "s2d_lampsmall_shuf_00",
+        "s2d_lampsmall_shuf_01",
+        "s2d_lampsmall_shuf_02",
+        "s2d_lampsmall_shuf_03",
+        "s2d_lampsmall_shuf_04",
+        "s2d_lampsmall_shuf_05",
+        "s2d_lampsmall_shuf_06",
+        "s2d_lampsmall_shuf_07",
+        "s2d_lampsmall_shuf_08",
+        "s2d_lampsmall_shuf_09",
+        "s2d_lampsmall_shuf_10",
+        "s2d_lampsmall_shuf_11",
+        "s2d_lampsmall_shuf_12",
+        "s2d_lampsmall_shuf_13",
+        "s2d_lampsmall_shuf_14",
+        "s2d_lampsmall_shuf_15",
+        "s2d_lampsmall_shuf_16",
+        "s2d_lampsmall_shuf_17",
+        "s2d_lampsmall_shuf_18"
+      ],
+      "receipt_sha256s": [
+        "035f810ce2f4fa0d739bef4e32efb0d56bbf3a3b96dfaf69a1968a6ad4d1162b",
+        "4589f6dd29f2b7cff2b1e3024a349a1cf64999c30f071eb0b9b6fb79f7cb5e0f",
+        "0a56ee972f4040545c93c666eee984ca8f74a5091aedc5a041444be1c69b259f",
+        "f57bce16eea7553e27075533d83471dcf734ca7ebef96f4191d2c34d98c8fbf2",
+        "428ba67da4b2f8b8dbda427b274a945e723359a92f544e159c6703d47b3f2a20",
+        "4ab5fcb778d5e452e91b38814aa6f316a17c545a7bc94fa8a62e1b9726ab5024",
+        "497bf6e915f0d3aa3df0933c76c6fe5a3e06a3933bfce9c62c7b92a47d9da335",
+        "85d94c35608114f89c0e3b9ffb8cd43c50c74044481005297c2f0e4eff6ed462",
+        "1f643af06b405d115fc897e66f3643eb938d2a8ced4172742b15ef743b384cc4",
+        "9e474de50294e467a389bad0d80221f1526b2d6aca2ab70643922504234d1146",
+        "fd12d118db20108b918082c26d21cbaaa322f73f66058a72680270d96ea6e310",
+        "e167fcc3f3c6ca82fda877e4b4c3f3f005ecc16ffb80ac5e3983eb4eee59dc9a",
+        "b39d8d773adeb6dde6d54a2ba25a0e8cd11f1ecba3c46114886cd9fa4a897d35",
+        "116a1dfe53df6e25d8347b855268e0ff9d260723752d2fbf3bd80a9b7b4dd2fb",
+        "e52a1b73668239c90c77862a903a595d6c7bf163cfa78337d8e95878ded13c53",
+        "145efb94539bea1135b1452a67ceed9a537ce59722a2379bb7b4c8cafbc9116f",
+        "aaa053a6f943c1bbc0d1087ee84be68ba99c4fde8507f9e4b9e6c6b1d5db648b",
+        "55acdb24497c8fb7b49580b6f3ede34f5451d66299f3eb0d51bff5519801ef95",
+        "500100e11d1ee1b5ca387b3879c6497461f618b203143149ad0c9263b06a6a5b",
+        "f713635162b8a48c3bf794223015557add81d5a975e6d386b523ccc84b34de8a"
+      ],
+      "rounding_rule": "round_half_to_even_2dp_bpp",
+      "row_label": "Lampeter small",
+      "table_or_figure": "Table3"
+    },
+    {
+      "claim_id": "T3_GC_ceva_fr_gain",
+      "denominator": 20,
+      "formatted_value": "+0.63",
+      "metric_name": "val_gain_over_best_jumble_bpp",
+      "numerator": 1,
+      "raw_value": 0.6269674678139485,
+      "receipt_ids": [
+        "s2d_ceva_fr_intact",
+        "s2d_ceva_fr_shuf_00",
+        "s2d_ceva_fr_shuf_01",
+        "s2d_ceva_fr_shuf_02",
+        "s2d_ceva_fr_shuf_03",
+        "s2d_ceva_fr_shuf_04",
+        "s2d_ceva_fr_shuf_05",
+        "s2d_ceva_fr_shuf_06",
+        "s2d_ceva_fr_shuf_07",
+        "s2d_ceva_fr_shuf_08",
+        "s2d_ceva_fr_shuf_09",
+        "s2d_ceva_fr_shuf_10",
+        "s2d_ceva_fr_shuf_11",
+        "s2d_ceva_fr_shuf_12",
+        "s2d_ceva_fr_shuf_13",
+        "s2d_ceva_fr_shuf_14",
+        "s2d_ceva_fr_shuf_15",
+        "s2d_ceva_fr_shuf_16",
+        "s2d_ceva_fr_shuf_17",
+        "s2d_ceva_fr_shuf_18"
+      ],
+      "receipt_sha256s": [
+        "1f031d48d31b2da8f5d7fe83d2c45d814f649b93219f62295996c3e0a97b911c",
+        "b798943b5023f57939f642a6f0d4a8d09e60c48e81b90645e9879c91caa89d46",
+        "ec88ef24fd15844a4cdc16a939bb5b7d82b8905422b587f64f35c6813903db3c",
+        "540d20ab2f1662bc8148c2d2b77c65372cc16093d35c6ad190acdb2be9df3657",
+        "374a6b5630550a4035d286e318d2b8f4001012303e011ed2e55af3c56c9ee1f2",
+        "8bf0c265add867ec981e5bd2d7a35c342711c15785e954b8fcfe8a1a9144b5c2",
+        "d479db3dc7ac41f5d1a332833155a94d28d2bfa810a20e4f5dd48ec9eb584a19",
+        "5e9ebd72eba91e6514dd04734ac6b702da71c266454426a713f6b4345e2d4f23",
+        "e899b2c32a851d2de82de342af6b8b23ff8921c1205d703f279b03ea0f59e879",
+        "074a66d538558f0934dba4d4c9f32584411f902ca12989286b4ac6f9968b43ca",
+        "f46320a1a6887c64eee926e11bf96216e753e3aa5412c34b76fdbd536f104179",
+        "7c742321ecde8d4b1b67406f4e738ffa69d36119e9a0be6f6becef8a844741c0",
+        "8744fa1f3c86a8960259c484648672ab93dce1473af1e08734c4901d379ba8c3",
+        "7a94a9d7c141ac05a691eff31001c91b78f8f0af31f4ab983bbca9454e676f47",
+        "28b213f737caf4e352713a501446bb30bbf0ea7c334733c8b97f141cb5abf984",
+        "07ae2846ace1d0a4785a3ab568bd9ae51894f0234512fbc2e6cffa4ea1905991",
+        "d97e9048dadfc7129ce236d44cb8730e49ebac7292763785900a77921c602326",
+        "e2ed076da198871474ad033367dd28a007bcabd20132becd7b31c3984cf6ce51",
+        "986b101410d9992e633c4c0e9a028c62a6cb7cc9c62aa3032ed86f00f7cfe668",
+        "9ac6350e927706dba56af45f6a15d4cb7b463509fbc9c69359cbf51c8da81672"
+      ],
+      "rounding_rule": "round_half_to_even_2dp_bpp",
+      "row_label": "Ceva (French LM)",
+      "table_or_figure": "Table3"
+    },
+    {
+      "claim_id": "T3_GC_goertz_gain",
+      "denominator": 20,
+      "formatted_value": "+0.10",
+      "metric_name": "val_gain_over_best_jumble_bpp",
+      "numerator": 1,
+      "raw_value": 0.10314711040805857,
+      "receipt_ids": [
+        "s2d_goertz_intact",
+        "s2d_goertz_shuf_00",
+        "s2d_goertz_shuf_01",
+        "s2d_goertz_shuf_02",
+        "s2d_goertz_shuf_03",
+        "s2d_goertz_shuf_04",
+        "s2d_goertz_shuf_05",
+        "s2d_goertz_shuf_06",
+        "s2d_goertz_shuf_07",
+        "s2d_goertz_shuf_08",
+        "s2d_goertz_shuf_09",
+        "s2d_goertz_shuf_10",
+        "s2d_goertz_shuf_11",
+        "s2d_goertz_shuf_12",
+        "s2d_goertz_shuf_13",
+        "s2d_goertz_shuf_14",
+        "s2d_goertz_shuf_15",
+        "s2d_goertz_shuf_16",
+        "s2d_goertz_shuf_17",
+        "s2d_goertz_shuf_18"
+      ],
+      "receipt_sha256s": [
+        "2ce754a91c16994ba9922ad705400605fe1e3d1f17942aaf832864057ce17cde",
+        "dbe120419f88fd5219d34deb19e43685b4edd9127b5b46a8e2ac82c8bcaabe4c",
+        "9eb5d249b5b6c4db897e35b05aed3a3b13f740989aaec60bf153508ffff8de3e",
+        "1e975826b19992f7eb4426b1a8383911370371b14c25e956b8d794ed9c0e725f",
+        "5f7bf8cd4fa9fb8757e92243f5f879e5ce2dec65b44576a9dff2eb9f8033156b",
+        "26cbaeabe5b55d811de96cc14778d461493852dd1f7bb8de3376bd0074be89fe",
+        "c72f13f1797a0fcf566428c5ab7e2a9feffb82f4984cbb183a51ebc43f1a6a6c",
+        "e7d204eeb1ff6bd78f648b14778817caa9de3ade5f9a2e8f0f41ac4e0d8db240",
+        "ea2aa21721feb3b3285d197698e4e73090ca80fe3e42d47c0d727ba76a2af1b4",
+        "077f7c78f728e97241876e7d5301062b85c633785daabb7fc0c815d2357c1afd",
+        "a5f3e41c7e4f5e37c35a9c59bad2f44c089697b5c9320d41970d679fdcf4e45b",
+        "7a9e8e058a0bd266f598c40e8dc9823de67f871f848f9469a18ad20faba5038a",
+        "274adfebc97de7ff2c4040a6af6acb3638c23816417c444456c6e4580bf859e6",
+        "39d9e19376de3f7743ae2273cad68c180514c58862ebba6bdff73cfab1125b2a",
+        "1a391eeec87830d9afeeafec37d5ac91d9235c4c4222584064f47ba39f145c31",
+        "9e5e5934516aeb4760e5d41fc4f636fde586a05b4df067cbd66c24f93e61b166",
+        "14285bbebe1ff323b425b1c3d819af7c676c0ac171bd06bd8d5d1283d7cd78de",
+        "7c2a6bee99a9e776f8ba2c681fdc8a20521ae910b990f0c7c7dd4ab3f1729abc",
+        "b278e3f449b55caa7d6a35dd55bccda582d6bb250c1f0104d2a8300465f1513b",
+        "6cfbbd51135b0810c64626672ca6ed3e89b88d012f16d3e8570b28028b679e10"
+      ],
+      "rounding_rule": "round_half_to_even_2dp_bpp",
+      "row_label": "G\u00f6rtz",
+      "table_or_figure": "Table3"
+    },
+    {
+      "claim_id": "E4_PkgD_b1_ceva_44_hi_s0",
+      "denominator": null,
+      "formatted_value": "91.5 / 95.3",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.9154929577464789,
+      "receipt_ids": [
+        "b1_ceva_44_hi_s0"
+      ],
+      "receipt_sha256s": [
+        "f0bb7f42e7aa9b77df94982f4e2d57d69a52c8732e557775144e512b6b63f918"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva | Prose (32-work) | Wide (268)",
+      "table_or_figure": "TableE4_PkgD"
+    },
+    {
+      "claim_id": "E4_PkgD_s2c_pkgd_ceva_prose_narrow",
+      "denominator": null,
+      "formatted_value": "70.4 / 83.6",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.704225352112676,
+      "receipt_ids": [
+        "s2c_pkgd_ceva_prose_narrow"
+      ],
+      "receipt_sha256s": [
+        "962a0b97649ef5681a8491e4d4d20c5a31d72ca9752c7600e58adfb0311c961f"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva | Prose (32-work) | Narrow (33)",
+      "table_or_figure": "TableE4_PkgD"
+    },
+    {
+      "claim_id": "E4_PkgD_s2c_pkgd_ceva_ariosto_wide",
+      "denominator": null,
+      "formatted_value": "88.7 / 94.5",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.8873239436619719,
+      "receipt_ids": [
+        "s2c_pkgd_ceva_ariosto_wide"
+      ],
+      "receipt_sha256s": [
+        "b8999cbb3b5e374036d899a45893ffb7cb61b4c58a38edbecb9af0f1412bdde5"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva | Ariosto (32-chunk) | Wide (268)",
+      "table_or_figure": "TableE4_PkgD"
+    },
+    {
+      "claim_id": "E4_PkgD_s2c_pkgd_ceva_ariosto_narrow",
+      "denominator": null,
+      "formatted_value": "70.4 / 84.9",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.704225352112676,
+      "receipt_ids": [
+        "s2c_pkgd_ceva_ariosto_narrow"
+      ],
+      "receipt_sha256s": [
+        "d8b3b752a7807a89148b71cd22706310acc319c5c11c26d16318b56712a23504"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva | Ariosto (32-chunk) | Narrow (33)",
+      "table_or_figure": "TableE4_PkgD"
+    },
+    {
+      "claim_id": "E4_PkgD_b1_acc_hi_s2",
+      "denominator": null,
+      "formatted_value": "41.5 / 80.0",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.4153846153846154,
+      "receipt_ids": [
+        "b1_acc_hi_s2"
+      ],
+      "receipt_sha256s": [
+        "ce4679a0b14a5fd70b8e31da05305ce8803fbcf77aced97fcbd51e1aa25b7d88"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Acciaiuoli 1757 | Prose (32-work) | Wide (268)",
+      "table_or_figure": "TableE4_PkgD"
+    },
+    {
+      "claim_id": "E4_PkgD_s2c_pkgd_acc_prose_narrow",
+      "denominator": null,
+      "formatted_value": "32.3 / 72.6",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.3230769230769231,
+      "receipt_ids": [
+        "s2c_pkgd_acc_prose_narrow"
+      ],
+      "receipt_sha256s": [
+        "6e3b6212d4000fc541d80c5d09a6a131caf6a3055288e388361a6d0b31775947"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Acciaiuoli 1757 | Prose (32-work) | Narrow (33)",
+      "table_or_figure": "TableE4_PkgD"
+    },
+    {
+      "claim_id": "E4_PkgD_s2c_pkgd_acc_ariosto_wide",
+      "denominator": null,
+      "formatted_value": "44.6 / 81.3",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.4461538461538462,
+      "receipt_ids": [
+        "s2c_pkgd_acc_ariosto_wide"
+      ],
+      "receipt_sha256s": [
+        "b45d8dbad23dcefcc467e6af5cc92ca6eb26df6a270102f4d01cb54bd5b23764"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Acciaiuoli 1757 | Ariosto (32-chunk) | Wide (268)",
+      "table_or_figure": "TableE4_PkgD"
+    },
+    {
+      "claim_id": "E4_PkgD_s2c_pkgd_acc_ariosto_narrow",
+      "denominator": null,
+      "formatted_value": "30.8 / 71.2",
+      "metric_name": "key_type_and_shared_orth",
+      "numerator": null,
+      "raw_value": 0.3076923076923077,
+      "receipt_ids": [
+        "s2c_pkgd_acc_ariosto_narrow"
+      ],
+      "receipt_sha256s": [
+        "ec390fcf557d05284244c91b32ffb4c57cc20e3315348b6e6120eda1767ae7dd"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Acciaiuoli 1757 | Ariosto (32-chunk) | Narrow (33)",
+      "table_or_figure": "TableE4_PkgD"
+    },
+    {
+      "claim_id": "E2_Stress_s2c_replay_ceva_s0",
+      "denominator": null,
+      "formatted_value": "91.5%",
+      "metric_name": "key_type_orth",
+      "numerator": null,
+      "raw_value": 0.9154929577464789,
+      "receipt_ids": [
+        "s2c_replay_ceva_s0"
+      ],
+      "receipt_sha256s": [
+        "e92e4a3726f4376681af5f93f195f75f45df2294f034bde10b4abab4b09edba1"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva (Mixed Italian prose)",
+      "table_or_figure": "TableE2_Stress"
+    },
+    {
+      "claim_id": "E2_Stress_s2c_stress_ceva_venetian",
+      "denominator": null,
+      "formatted_value": "88.7%",
+      "metric_name": "key_type_orth",
+      "numerator": null,
+      "raw_value": 0.8873239436619719,
+      "receipt_ids": [
+        "s2c_stress_ceva_venetian"
+      ],
+      "receipt_sha256s": [
+        "bc8de23222a8b811006df71d45b810a52ba47ccc8f8d0619a0ad2247e40eeef8"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva (Venetian prose (Sanudo))",
+      "table_or_figure": "TableE2_Stress"
+    },
+    {
+      "claim_id": "E2_Stress_s2c_stress_ceva_1k_6g",
+      "denominator": null,
+      "formatted_value": "52.1%",
+      "metric_name": "key_type_orth",
+      "numerator": null,
+      "raw_value": 0.5211267605633803,
+      "receipt_ids": [
+        "s2c_stress_ceva_1k_6g"
+      ],
+      "receipt_sha256s": [
+        "8d553bd86aed3edd7e7865cad8f3b6f81b375e2c6caa4bbb6bb0d2441fa3bbe7"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva (Short prose sample)",
+      "table_or_figure": "TableE2_Stress"
+    },
+    {
+      "claim_id": "E2_Stress_s2c_stress_ceva_1k_2g",
+      "denominator": null,
+      "formatted_value": "54.9%",
+      "metric_name": "key_type_orth",
+      "numerator": null,
+      "raw_value": 0.5492957746478874,
+      "receipt_ids": [
+        "s2c_stress_ceva_1k_2g"
+      ],
+      "receipt_sha256s": [
+        "e3c645b4b2a105b7e499fdb81425465b777ccfea9ad34d9c4b2d61e27bf052be"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva (Short prose sample)",
+      "table_or_figure": "TableE2_Stress"
+    },
+    {
+      "claim_id": "E2_Stress_s2c_stress_biglia",
+      "denominator": null,
+      "formatted_value": "n/a",
+      "metric_name": "key_type_orth",
+      "numerator": null,
+      "raw_value": null,
+      "receipt_ids": [
+        "s2c_stress_biglia"
+      ],
+      "receipt_sha256s": [
+        "06c953d76d2052766f8bade8569ee33e7a4953b629cd47f9f457e4e597216b10"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Biglia (Polyphonic cipher)",
+      "table_or_figure": "TableE2_Stress"
+    },
+    {
+      "claim_id": "E4_L67_v2_l6_n15_k101",
+      "denominator": null,
+      "formatted_value": "4.6 / 13.0",
+      "metric_name": "nonempty_and_all",
+      "numerator": null,
+      "raw_value": 0.0459,
+      "receipt_ids": [
+        "v2_l6_n15_k101"
+      ],
+      "receipt_sha256s": [
+        "4a74967d75f821c2b7e74778dc7672c6512effad156e69415c66085ab1a9d99b"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 6 (15% nulls) k101",
+      "table_or_figure": "TableE4_L67"
+    },
+    {
+      "claim_id": "E4_L67_v2_l6_n15_k102",
+      "denominator": null,
+      "formatted_value": "8.0 / 16.6",
+      "metric_name": "nonempty_and_all",
+      "numerator": null,
+      "raw_value": 0.08,
+      "receipt_ids": [
+        "v2_l6_n15_k102"
+      ],
+      "receipt_sha256s": [
+        "33badc3a890faec938df054b912d80e8d720b60261db5a5944b6bbc2f3d28b13"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 6 (15% nulls) k102",
+      "table_or_figure": "TableE4_L67"
+    },
+    {
+      "claim_id": "E4_L67_v2_l7_n15_k101",
+      "denominator": null,
+      "formatted_value": "3.9 / 13.8",
+      "metric_name": "nonempty_and_all",
+      "numerator": null,
+      "raw_value": 0.0386,
+      "receipt_ids": [
+        "v2_l7_n15_k101"
+      ],
+      "receipt_sha256s": [
+        "1003151415d0e0fb03ae411729ad2aacde525e2e97b1f96ca103e5e707d3003b"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 7 (15% nulls) k101",
+      "table_or_figure": "TableE4_L67"
+    },
+    {
+      "claim_id": "E4_L67_v2_l7_n15_k102",
+      "denominator": null,
+      "formatted_value": "3.1 / 14.8",
+      "metric_name": "nonempty_and_all",
+      "numerator": null,
+      "raw_value": 0.0309,
+      "receipt_ids": [
+        "v2_l7_n15_k102"
+      ],
+      "receipt_sha256s": [
+        "4348d7cb88cf7522ca2c61c0129c7dbddedbe9b69d1e44525a53971294fcf4fd"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 7 (15% nulls) k102",
+      "table_or_figure": "TableE4_L67"
+    },
+    {
+      "claim_id": "E4_L67_v2_l7_n45_k101",
+      "denominator": null,
+      "formatted_value": "1.7 / 28.2",
+      "metric_name": "nonempty_and_all",
+      "numerator": null,
+      "raw_value": 0.017,
+      "receipt_ids": [
+        "v2_l7_n45_k101"
+      ],
+      "receipt_sha256s": [
+        "0816a0766f135a9c8709ac3296130371f545438493eca3da48d1a783be21058e"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 7 (45% nulls) k101",
+      "table_or_figure": "TableE4_L67"
+    },
+    {
+      "claim_id": "E4_L67_v2_l7_n45_k102",
+      "denominator": null,
+      "formatted_value": "3.5 / 21.9",
+      "metric_name": "nonempty_and_all",
+      "numerator": null,
+      "raw_value": 0.0347,
+      "receipt_ids": [
+        "v2_l7_n45_k102"
+      ],
+      "receipt_sha256s": [
+        "f3db229b2fa63e9036047a3c98a1cc3dd5a8a19804ca9f22d35f6bf802159ed7"
+      ],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 7 (45% nulls) k102",
+      "table_or_figure": "TableE4_L67"
+    },
+    {
+      "claim_id": "T2_l1_ct2_all",
+      "denominator": null,
+      "formatted_value": "98.8",
+      "metric_name": "all, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.9878431372549019,
+      "receipt_ids": [
+        "ct23_l1_k101",
+        "ct24_l1_k101",
+        "p_grid_a1_ct2_k101",
+        "ct23_l1_k102",
+        "ct24_l1_k102",
+        "p_grid_a1_ct2_k102",
+        "ct23_l1_k103",
+        "ct24_l1_k103",
+        "p_grid_a1_ct2_k103",
+        "ct23_l1_k104",
+        "ct24_l1_k104",
+        "p_grid_a1_ct2_k104",
+        "ct23_l1_k105",
+        "ct24_l1_k105",
+        "p_grid_a1_ct2_k105",
+        "ct23_l1_k106",
+        "ct24_l1_k106",
+        "p_grid_a1_ct2_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 1",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l1_ctts_all",
+      "denominator": null,
+      "formatted_value": "99.9",
+      "metric_name": "all, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.9994117647058823,
+      "receipt_ids": [
+        "ctts4_l1_k101",
+        "p_grid_a1_ctts_k101",
+        "ctts6_l1_k101",
+        "ctts4_l1_k102",
+        "p_grid_a1_ctts_k102",
+        "ctts6_l1_k102",
+        "ctts4_l1_k103",
+        "p_grid_a1_ctts_k103",
+        "ctts6_l1_k103",
+        "ctts4_l1_k104",
+        "p_grid_a1_ctts_k104",
+        "ctts6_l1_k104",
+        "ctts4_l1_k105",
+        "p_grid_a1_ctts_k105",
+        "ctts6_l1_k105",
+        "ctts4_l1_k106",
+        "p_grid_a1_ctts_k106",
+        "ctts6_l1_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 1",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_g48_ct2_all",
+      "denominator": null,
+      "formatted_value": "89.6",
+      "metric_name": "all, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.8958333333333334,
+      "receipt_ids": [
+        "ct23_g48_k201",
+        "ct24_g48_k201",
+        "p_germanc_g48_ct2_k201",
+        "ct23_g48_k202",
+        "ct24_g48_k202",
+        "p_germanc_g48_ct2_k202",
+        "ct23_g48_k203",
+        "ct24_g48_k203",
+        "p_germanc_g48_ct2_k203"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "GerManC 1",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_g48_ctts_all",
+      "denominator": null,
+      "formatted_value": "99.5",
+      "metric_name": "all, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.995,
+      "receipt_ids": [
+        "ctts4_g48_k201",
+        "p_germanc_g48_ctts_k201",
+        "ctts6_g48_k201",
+        "ctts4_g48_k202",
+        "p_germanc_g48_ctts_k202",
+        "ctts6_g48_k202",
+        "ctts4_g48_k203",
+        "p_germanc_g48_ctts_k203",
+        "ctts6_g48_k203"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "GerManC 1",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l2_ct2_all",
+      "denominator": null,
+      "formatted_value": "87.5",
+      "metric_name": "all, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.8749019607843137,
+      "receipt_ids": [
+        "ct23_l2_k101",
+        "ct24_l2_k101",
+        "p_noise_a1_ct2_n15_k101",
+        "ct23_l2_k102",
+        "ct24_l2_k102",
+        "p_noise_a1_ct2_n15_k102",
+        "ct23_l2_k103",
+        "ct24_l2_k103",
+        "p_noise_a1_ct2_n15_k103",
+        "ct23_l2_k104",
+        "ct24_l2_k104",
+        "p_noise_a1_ct2_n15_k104",
+        "ct23_l2_k105",
+        "ct24_l2_k105",
+        "p_noise_a1_ct2_n15_k105",
+        "ct23_l2_k106",
+        "ct24_l2_k106",
+        "p_noise_a1_ct2_n15_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 2",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l2_ctts_all",
+      "denominator": null,
+      "formatted_value": "89.5",
+      "metric_name": "all, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.8952941176470589,
+      "receipt_ids": [
+        "ctts4_l2_k101",
+        "p_noise_a1_ctts_n15_k101",
+        "ctts6_l2_k101",
+        "ctts4_l2_k102",
+        "p_noise_a1_ctts_n15_k102",
+        "ctts6_l2_k102",
+        "ctts4_l2_k103",
+        "p_noise_a1_ctts_n15_k103",
+        "ctts6_l2_k103",
+        "ctts4_l2_k104",
+        "p_noise_a1_ctts_n15_k104",
+        "ctts6_l2_k104",
+        "ctts4_l2_k105",
+        "p_noise_a1_ctts_n15_k105",
+        "ctts6_l2_k105",
+        "ctts4_l2_k106",
+        "p_noise_a1_ctts_n15_k106",
+        "ctts6_l2_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 2",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l3_ct2_letters",
+      "denominator": null,
+      "formatted_value": "97.4",
+      "metric_name": "letters, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.9737254901960785,
+      "receipt_ids": [
+        "ct23_l3_k101",
+        "ct24_l3_k101",
+        "p_grid_a2_ct2_nulls_k101",
+        "ct23_l3_k102",
+        "ct24_l3_k102",
+        "p_grid_a2_ct2_nulls_k102",
+        "ct23_l3_k103",
+        "ct24_l3_k103",
+        "p_grid_a2_ct2_nulls_k103",
+        "ct23_l3_k104",
+        "ct24_l3_k104",
+        "p_grid_a2_ct2_nulls_k104",
+        "ct23_l3_k105",
+        "ct24_l3_k105",
+        "p_grid_a2_ct2_nulls_k105",
+        "ct23_l3_k106",
+        "ct24_l3_k106",
+        "p_grid_a2_ct2_nulls_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 3 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l3_ct2_all",
+      "denominator": null,
+      "formatted_value": "97.8",
+      "metric_name": "all, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.9776666666666666,
+      "receipt_ids": [
+        "ct23_l3_k101",
+        "ct24_l3_k101",
+        "p_grid_a2_ct2_nulls_k101",
+        "ct23_l3_k102",
+        "ct24_l3_k102",
+        "p_grid_a2_ct2_nulls_k102",
+        "ct23_l3_k103",
+        "ct24_l3_k103",
+        "p_grid_a2_ct2_nulls_k103",
+        "ct23_l3_k104",
+        "ct24_l3_k104",
+        "p_grid_a2_ct2_nulls_k104",
+        "ct23_l3_k105",
+        "ct24_l3_k105",
+        "p_grid_a2_ct2_nulls_k105",
+        "ct23_l3_k106",
+        "ct24_l3_k106",
+        "p_grid_a2_ct2_nulls_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 3 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l3_ctts_letters",
+      "denominator": null,
+      "formatted_value": "98.5",
+      "metric_name": "letters, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.9849019607843137,
+      "receipt_ids": [
+        "ctts4_l3_k101",
+        "p_grid_a2_ctts_k101",
+        "ctts6_l3_k101",
+        "ctts4_l3_k102",
+        "p_grid_a2_ctts_k102",
+        "ctts6_l3_k102",
+        "ctts4_l3_k103",
+        "p_grid_a2_ctts_k103",
+        "ctts6_l3_k103",
+        "ctts4_l3_k104",
+        "p_grid_a2_ctts_k104",
+        "ctts6_l3_k104",
+        "ctts4_l3_k105",
+        "p_grid_a2_ctts_k105",
+        "ctts6_l3_k105",
+        "ctts4_l3_k106",
+        "p_grid_a2_ctts_k106",
+        "ctts6_l3_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 3 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l3_ctts_all",
+      "denominator": null,
+      "formatted_value": "83.7",
+      "metric_name": "all, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.8371666666666666,
+      "receipt_ids": [
+        "ctts4_l3_k101",
+        "p_grid_a2_ctts_k101",
+        "ctts6_l3_k101",
+        "ctts4_l3_k102",
+        "p_grid_a2_ctts_k102",
+        "ctts6_l3_k102",
+        "ctts4_l3_k103",
+        "p_grid_a2_ctts_k103",
+        "ctts6_l3_k103",
+        "ctts4_l3_k104",
+        "p_grid_a2_ctts_k104",
+        "ctts6_l3_k104",
+        "ctts4_l3_k105",
+        "p_grid_a2_ctts_k105",
+        "ctts6_l3_k105",
+        "ctts4_l3_k106",
+        "p_grid_a2_ctts_k106",
+        "ctts6_l3_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 3 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_g122_ct2_all",
+      "denominator": null,
+      "formatted_value": "45.8",
+      "metric_name": "all, best order 3 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.4575,
+      "receipt_ids": [
+        "ct23_g122_k201",
+        "ct24_g122_k201",
+        "p_germanc_g122_ct2_k201",
+        "ct23_g122_k202",
+        "ct24_g122_k202",
+        "p_germanc_g122_ct2_k202",
+        "ct23_g122_k203",
+        "ct24_g122_k203",
+        "p_germanc_g122_ct2_k203"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "GerManC 2",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_g122_ctts_all",
+      "denominator": null,
+      "formatted_value": "64.8",
+      "metric_name": "all, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.6483333333333333,
+      "receipt_ids": [
+        "ctts4_g122_k201",
+        "p_germanc_g122_ctts_k201",
+        "ctts6_g122_k201",
+        "ctts4_g122_k202",
+        "p_germanc_g122_ctts_k202",
+        "ctts6_g122_k202",
+        "ctts4_g122_k203",
+        "p_germanc_g122_ctts_k203",
+        "ctts6_g122_k203"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "GerManC 2",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l4_ct2_all",
+      "denominator": null,
+      "formatted_value": "43.0",
+      "metric_name": "all, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.4303921568627451,
+      "receipt_ids": [
+        "ct23_l4_k101",
+        "ct24_l4_k101",
+        "p_grid_b3_ct2_k101",
+        "ct23_l4_k102",
+        "ct24_l4_k102",
+        "p_grid_b3_ct2_k102",
+        "ct23_l4_k103",
+        "ct24_l4_k103",
+        "p_grid_b3_ct2_k103",
+        "ct23_l4_k104",
+        "ct24_l4_k104",
+        "p_grid_b3_ct2_k104",
+        "ct23_l4_k105",
+        "ct24_l4_k105",
+        "p_grid_b3_ct2_k105",
+        "ct23_l4_k106",
+        "ct24_l4_k106",
+        "p_grid_b3_ct2_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 4",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l4_ctts_all",
+      "denominator": null,
+      "formatted_value": "82.6",
+      "metric_name": "all, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.8256862745098039,
+      "receipt_ids": [
+        "ctts4_l4_k101",
+        "p_grid_b3_ctts_k101",
+        "ctts6_l4_k101",
+        "ctts4_l4_k102",
+        "p_grid_b3_ctts_k102",
+        "ctts6_l4_k102",
+        "ctts4_l4_k103",
+        "p_grid_b3_ctts_k103",
+        "ctts6_l4_k103",
+        "ctts4_l4_k104",
+        "p_grid_b3_ctts_k104",
+        "ctts6_l4_k104",
+        "ctts4_l4_k105",
+        "p_grid_b3_ctts_k105",
+        "ctts6_l4_k105",
+        "ctts4_l4_k106",
+        "p_grid_b3_ctts_k106",
+        "ctts6_l4_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 4",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l5_ct2_letters",
+      "denominator": null,
+      "formatted_value": "11.2",
+      "metric_name": "letters, best order 3 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.11235294117647059,
+      "receipt_ids": [
+        "ct23_l5_k101",
+        "ct24_l5_k101",
+        "p_grid_b4_ct2_nulls_k101",
+        "ct23_l5_k102",
+        "ct24_l5_k102",
+        "p_grid_b4_ct2_nulls_k102",
+        "ct23_l5_k103",
+        "ct24_l5_k103",
+        "p_grid_b4_ct2_nulls_k103",
+        "ct23_l5_k104",
+        "ct24_l5_k104",
+        "p_grid_b4_ct2_nulls_k104",
+        "ct23_l5_k105",
+        "ct24_l5_k105",
+        "p_grid_b4_ct2_nulls_k105",
+        "ct23_l5_k106",
+        "ct24_l5_k106",
+        "p_grid_b4_ct2_nulls_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 5 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l5_ct2_all",
+      "denominator": null,
+      "formatted_value": "24.0",
+      "metric_name": "all, best order 3 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.24033333333333332,
+      "receipt_ids": [
+        "ct23_l5_k101",
+        "ct24_l5_k101",
+        "p_grid_b4_ct2_nulls_k101",
+        "ct23_l5_k102",
+        "ct24_l5_k102",
+        "p_grid_b4_ct2_nulls_k102",
+        "ct23_l5_k103",
+        "ct24_l5_k103",
+        "p_grid_b4_ct2_nulls_k103",
+        "ct23_l5_k104",
+        "ct24_l5_k104",
+        "p_grid_b4_ct2_nulls_k104",
+        "ct23_l5_k105",
+        "ct24_l5_k105",
+        "p_grid_b4_ct2_nulls_k105",
+        "ct23_l5_k106",
+        "ct24_l5_k106",
+        "p_grid_b4_ct2_nulls_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 5 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l5_ctts_letters",
+      "denominator": null,
+      "formatted_value": "82.7",
+      "metric_name": "letters, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.8268627450980391,
+      "receipt_ids": [
+        "ctts4_l5_k101",
+        "p_grid_b4_ctts_k101",
+        "ctts6_l5_k101",
+        "ctts4_l5_k102",
+        "p_grid_b4_ctts_k102",
+        "ctts6_l5_k102",
+        "ctts4_l5_k103",
+        "p_grid_b4_ctts_k103",
+        "ctts6_l5_k103",
+        "ctts4_l5_k104",
+        "p_grid_b4_ctts_k104",
+        "ctts6_l5_k104",
+        "ctts4_l5_k105",
+        "p_grid_b4_ctts_k105",
+        "ctts6_l5_k105",
+        "ctts4_l5_k106",
+        "p_grid_b4_ctts_k106",
+        "ctts6_l5_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 5 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_l5_ctts_all",
+      "denominator": null,
+      "formatted_value": "70.3",
+      "metric_name": "all, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.7028333333333333,
+      "receipt_ids": [
+        "ctts4_l5_k101",
+        "p_grid_b4_ctts_k101",
+        "ctts6_l5_k101",
+        "ctts4_l5_k102",
+        "p_grid_b4_ctts_k102",
+        "ctts6_l5_k102",
+        "ctts4_l5_k103",
+        "p_grid_b4_ctts_k103",
+        "ctts6_l5_k103",
+        "ctts4_l5_k104",
+        "p_grid_b4_ctts_k104",
+        "ctts6_l5_k104",
+        "ctts4_l5_k105",
+        "p_grid_b4_ctts_k105",
+        "ctts6_l5_k105",
+        "ctts4_l5_k106",
+        "p_grid_b4_ctts_k106",
+        "ctts6_l5_k106"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Lampeter 5 (15%)",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_ceva_ct2_key",
+      "denominator": null,
+      "formatted_value": "7.0",
+      "metric_name": "key, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.07042253521126761,
+      "receipt_ids": [
+        "ct23_ceva",
+        "ct24_ceva",
+        "p_histb_ceva_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_ceva_ct2_weighted",
+      "denominator": null,
+      "formatted_value": "15.5",
+      "metric_name": "weighted, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.15534210838373058,
+      "receipt_ids": [
+        "ct23_ceva",
+        "ct24_ceva",
+        "p_histb_ceva_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_ceva_ctts_key",
+      "denominator": null,
+      "formatted_value": "50.7",
+      "metric_name": "key, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.5070422535211268,
+      "receipt_ids": [
+        "ctts4_ceva",
+        "p_histb_ceva_ctts",
+        "ceva_standard_ctts6"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_ceva_ctts_weighted",
+      "denominator": null,
+      "formatted_value": "65.1",
+      "metric_name": "weighted, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.6514882011146685,
+      "receipt_ids": [
+        "ctts4_ceva",
+        "p_histb_ceva_ctts",
+        "ceva_standard_ctts6"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Ceva",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_morosini_ct2_key",
+      "denominator": null,
+      "formatted_value": "2.8",
+      "metric_name": "key, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.028089887640449437,
+      "receipt_ids": [
+        "ct23_morosini",
+        "ct24_morosini",
+        "p_histb_morosini_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Morosini",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_morosini_ct2_weighted",
+      "denominator": null,
+      "formatted_value": "4.8",
+      "metric_name": "weighted, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.0483974358974359,
+      "receipt_ids": [
+        "ct23_morosini",
+        "ct24_morosini",
+        "p_histb_morosini_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Morosini",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_morosini_ctts_key",
+      "denominator": null,
+      "formatted_value": "1.1",
+      "metric_name": "key, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.011235955056179775,
+      "receipt_ids": [
+        "ctts4_morosini",
+        "p_histb_morosini_ctts",
+        "ctts6_morosini"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Morosini",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_morosini_ctts_weighted",
+      "denominator": null,
+      "formatted_value": "3.9",
+      "metric_name": "weighted, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.03942307692307692,
+      "receipt_ids": [
+        "ctts4_morosini",
+        "p_histb_morosini_ctts",
+        "ctts6_morosini"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Morosini",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_francia32_ct2_char",
+      "denominator": null,
+      "formatted_value": "23.0",
+      "metric_name": "char, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.22972972972972971,
+      "receipt_ids": [
+        "ct23_francia32",
+        "ct24_francia32",
+        "p_histb_francia32_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Francia 32",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_francia32_ctts_char",
+      "denominator": null,
+      "formatted_value": "43.9",
+      "metric_name": "char, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.43918918918918914,
+      "receipt_ids": [
+        "ctts4_francia32",
+        "p_histb_francia32_ctts",
+        "francia32_standard_ctts6"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Francia 32",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_nunzio_1736_ct2_key",
+      "denominator": null,
+      "formatted_value": "0.0",
+      "metric_name": "key, best order 3 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.0,
+      "receipt_ids": [
+        "ct23_nunzio_1736",
+        "ct24_nunzio_1736",
+        "p_histb_nunzio_1736_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Nunzio 1736",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_nunzio_1736_ct2_weighted",
+      "denominator": null,
+      "formatted_value": "0.0",
+      "metric_name": "weighted, best order 3 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.0,
+      "receipt_ids": [
+        "ct23_nunzio_1736",
+        "ct24_nunzio_1736",
+        "p_histb_nunzio_1736_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Nunzio 1736",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_nunzio_1736_ctts_key",
+      "denominator": null,
+      "formatted_value": "6.7",
+      "metric_name": "key, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.06666666666666667,
+      "receipt_ids": [
+        "ctts4_nunzio_1736",
+        "p_histb_nunzio_1736_ctts",
+        "nunzio_1736_standard_ctts6"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Nunzio 1736",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_nunzio_1736_ctts_weighted",
+      "denominator": null,
+      "formatted_value": "7.1",
+      "metric_name": "weighted, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.07115466553046443,
+      "receipt_ids": [
+        "ctts4_nunzio_1736",
+        "p_histb_nunzio_1736_ctts",
+        "nunzio_1736_standard_ctts6"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Nunzio 1736",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_acciaiuoli_1757_ct2_key",
+      "denominator": null,
+      "formatted_value": "6.2",
+      "metric_name": "key, best order 3 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.06153846153846154,
+      "receipt_ids": [
+        "ct23_acciaiuoli_1757",
+        "ct24_acciaiuoli_1757",
+        "p_histb_acciaiuoli_1757_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Acciaiuoli 1757",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_acciaiuoli_1757_ct2_weighted",
+      "denominator": null,
+      "formatted_value": "26.8",
+      "metric_name": "weighted, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.2677990603541742,
+      "receipt_ids": [
+        "ct23_acciaiuoli_1757",
+        "ct24_acciaiuoli_1757",
+        "p_histb_acciaiuoli_1757_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Acciaiuoli 1757",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_acciaiuoli_1757_ctts_key",
+      "denominator": null,
+      "formatted_value": "6.2",
+      "metric_name": "key, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.06153846153846154,
+      "receipt_ids": [
+        "ctts4_acciaiuoli_1757",
+        "p_histb_acciaiuoli_1757_ctts",
+        "ctts6_acciaiuoli_1757"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Acciaiuoli 1757",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_acciaiuoli_1757_ctts_weighted",
+      "denominator": null,
+      "formatted_value": "20.5",
+      "metric_name": "weighted, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.20527647271413083,
+      "receipt_ids": [
+        "ctts4_acciaiuoli_1757",
+        "p_histb_acciaiuoli_1757_ctts",
+        "ctts6_acciaiuoli_1757"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Acciaiuoli 1757",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_pallotto_1628_ct2_key",
+      "denominator": null,
+      "formatted_value": "0.0",
+      "metric_name": "key, best order 3 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.0,
+      "receipt_ids": [
+        "ct23_pallotto_1628",
+        "ct24_pallotto_1628",
+        "p_histb_pallotto_1628_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Pallotto 1628",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_pallotto_1628_ct2_weighted",
+      "denominator": null,
+      "formatted_value": "0.0",
+      "metric_name": "weighted, best order 3 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.0,
+      "receipt_ids": [
+        "ct23_pallotto_1628",
+        "ct24_pallotto_1628",
+        "p_histb_pallotto_1628_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Pallotto 1628",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_pallotto_1628_ctts_key",
+      "denominator": null,
+      "formatted_value": "0.8",
+      "metric_name": "key, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.008064516129032258,
+      "receipt_ids": [
+        "ctts4_pallotto_1628",
+        "p_histb_pallotto_1628_ctts",
+        "ctts6_pallotto_1628"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Pallotto 1628",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_pallotto_1628_ctts_weighted",
+      "denominator": null,
+      "formatted_value": "1.3",
+      "metric_name": "weighted, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.013155617102302232,
+      "receipt_ids": [
+        "ctts4_pallotto_1628",
+        "p_histb_pallotto_1628_ctts",
+        "ctts6_pallotto_1628"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Pallotto 1628",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_zodiac_408_ct2_char",
+      "denominator": null,
+      "formatted_value": "38.0",
+      "metric_name": "char, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.3799019607843137,
+      "receipt_ids": [
+        "ct23_zodiac_408",
+        "ct24_zodiac_408",
+        "p_histb_zodiac_408_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Zodiac-408",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_zodiac_408_ctts_char",
+      "denominator": null,
+      "formatted_value": "96.1",
+      "metric_name": "char, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.9607843137254902,
+      "receipt_ids": [
+        "ctts4_zodiac_408",
+        "zodiac_408_standard_ctts5",
+        "zodiac_408_standard_ctts6"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Zodiac-408",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_borg_ct2_char",
+      "denominator": null,
+      "formatted_value": "47.8",
+      "metric_name": "char, best order 3 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.47760423389699236,
+      "receipt_ids": [
+        "ct23_borg",
+        "ct24_borg",
+        "p_histb_borg_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Borg",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_borg_ctts_char",
+      "denominator": null,
+      "formatted_value": "97.0",
+      "metric_name": "char, best order 5 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.9697947592616497,
+      "receipt_ids": [
+        "ctts4_borg",
+        "p_histb_borg_ctts",
+        "ctts6_borg"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Borg",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_copiale_ct2_char",
+      "denominator": null,
+      "formatted_value": "45.2",
+      "metric_name": "char, best order 4 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.4517475221700574,
+      "receipt_ids": [
+        "ct23_copiale",
+        "ct24_copiale",
+        "p_histb_copiale_ct2"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Copiale",
+      "table_or_figure": "Table2"
+    },
+    {
+      "claim_id": "T2_copiale_ctts_char",
+      "denominator": null,
+      "formatted_value": "71.7",
+      "metric_name": "char, best order 6 by mean across keys",
+      "numerator": null,
+      "raw_value": 0.7169405320813771,
+      "receipt_ids": [
+        "ctts4_copiale",
+        "p_histb_copiale_ctts",
+        "ctts6_copiale"
+      ],
+      "receipt_sha256s": [],
+      "rounding_rule": "round_half_to_even_1dp_pct",
+      "row_label": "Copiale",
+      "table_or_figure": "Table2"
+    }
+  ],
+  "control_tables": [
+    "cuts",
+    "entries",
+    "inventory",
+    "tools",
+    "calibration",
+    "stress",
+    "scatter",
+    "paired",
+    "confirmation",
+    "letters",
+    "duration",
+    "seeds",
+    "longer",
+    "contrasts"
+  ],
+  "schema": "unified_v2_claim_crosswalk_v1"
+}

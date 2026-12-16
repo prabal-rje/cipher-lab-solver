@@ -1,0 +1,31 @@
+\begin{table*}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrrrrrl@{}}
+    \toprule
+    & & & & & & \multicolumn{2}{c}{\textbf{Start agreement}} & \\
+    \cmidrule(lr){7-8}
+    \textbf{Cipher} & \textbf{Language} & \textbf{Boundaries} &
+    \textbf{Types} & $N/V$ & \textbf{Gain} &
+    \textbf{Intact} & \thdr{Shuffled\\ciphertext} & \textbf{Context} \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textbf{Group C. Letters without a surviving key or plaintext in our sources}} \\
+    \cipher{Sforza-1492} & Italian & Supplied & 29 & 88.3 & $+0.66$ & \textbf{19} & 0 & Illness \\
+    \cipher{Branicki--Potocki} & French & Supplied & 59 & 24.0 & $+0.44$ & \textbf{16} & 0 & French phrases \\
+    \cipher{Cosimo~I} & Italian & Hidden & 10 glyphs & $\sim$34 & $+0.94$ & \textbf{46} & 0 & \citealp{ferrai-1882-cosimo} \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textbf{Negative controls}} \\
+    \cipher{Lampeter} small & English & Hidden & 72 & 5.6 & $+2.36$ & 0 & 0 & 11\% accuracy \\
+    \cipher{Ceva} & Italian & Hidden & 10 glyphs & $\sim$72 & $+0.63$ & 0 & 0 & French LM \\
+    \cipher{G{\"o}rtz} & German & Supplied & 175 & 4.1 & $+0.10$ & 0 & 0 & Short text \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Verification checks for Group~C and negative controls
+    (Section~\ref{sec:candidates}). Gain is the intact text's advantage over the best
+    score on shuffled ciphertext (in held-out bits per glyph).
+    For shuffled ciphertext, we report the largest number of cipher
+    elements with agreed readings in any one permutation.}
+  \label{tab:verification}
+\end{table*}

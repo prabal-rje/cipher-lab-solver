@@ -1,0 +1,314 @@
+\begin{table*}[p]
+  \centering
+  {\Large\bfseries Appendix Category 2: Complementary Tables and Figures\par}
+  \medskip
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.08}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+    \toprule
+    & & & \multicolumn{2}{c}{\textbf{Excl.\ nulls (\%)}} &
+    \multicolumn{2}{c}{\textbf{All (\%)}} & & \\
+    \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    \textbf{A. Search length} & $N/V$ & \textbf{Updates} & \textbf{Mean} & \textbf{Range} &
+    \textbf{Mean} & \textbf{Range} & \thdrr{Boundary\\F1 (\%)} & \thdrr{Mean seconds\\per key (H100)} \\
+    \midrule
+% Data: duration
+    \cipher{Lampeter} 4 (0\% nulls) & 24.3 & 120 & 98.6 & 98.1--98.9 & 98.6 & 98.1--98.9 & 99.9 & 199 \\
+    & & 240 & 98.6 & 98.2--99.1 & 98.6 & 98.2--99.1 & 99.9 & 350 \\
+    \addlinespace[2pt]
+    \cipher{Lampeter} 5 (15\% nulls) & 27.8 & 120 & 95.4 & 87.8--98.8 & 96.0 & 89.6--99.0 & 99.8 & 210 \\
+    & & 240 & 98.5 & 97.6--99.2 & 98.7 & 98.0--99.3 & 99.9 & 366 \\
+    \addlinespace[2pt]
+    \cipher{GerManC} 2 (122 types) & 6.5 & 120 & 80.2 & 75.5--84.0 & 80.2 & 75.5--84.0 & -- & 74 \\
+    & & 240 & 78.5 & 75.0--81.5 & 78.5 & 75.0--81.5 & -- & 137 \\
+    \midrule
+    Fixed, \cipher{Lampeter} 4 & 24.3 & 120 & 89.1 & 86.4--91.4 & 89.1 & 86.4--91.4 & 97.8 & 122 \\
+    Fixed, \cipher{Lampeter} 5 & 27.8 & 120 & 91.2 & 88.6--93.4 & 92.0 & 89.3--94.0 & 98.5 & 120 \\
+% End: duration
+    \midrule
+% Data: confirmation
+    \multicolumn{9}{@{}l@{}}{\textbf{Fixed, matched (\%)}\quad \cipher{Lampeter} 4 (all) 90.6 (88.7--94.2)\quad \cipher{Lampeter} 5 (all) 43.3 (14.9--94.2)\quad \cipher{Ceva} (key) 78.9} \\
+% End: confirmation
+    \multicolumn{9}{@{}l@{}}{Fixed denotes \emph{Segment then EM}. The matched comparison uses joint EM's initialization and MDL term.} \\
+    \bottomrule
+  \end{tabular*}
+  \par\medskip
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{MDL, 1--4 glyphs}} &
+    \multicolumn{2}{c}{\textbf{1--2 glyphs}} &
+    \multicolumn{2}{c}{\textbf{Spans}} &
+    \multicolumn{2}{c}{\textbf{Correct}} &
+    \multicolumn{2}{c@{}}{\textbf{Above ceiling}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+    \textbf{B. Test text} & SegER & F1 & SegER & F1 & Total & Kept & Fixed & Joint & Count & Percentage points \\
+    \midrule
+% Data: segmentation
+    \cipher{Lampeter~4} & 8.2 & 97.8 & 113.5 & 69.9 & 5,100 & 4,705 & 4,546 & 5,027 & 322 & 6.31 \\
+    \cipher{Lampeter~5} & 5.8 & 98.5 & 112.3 & 70.0 & 6,000 & 5,675 & 5,518 & 5,763 & 88 & 1.47 \\
+% End: segmentation
+    \bottomrule
+  \end{tabular*}
+  \par\medskip
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{MDL, 1--4 glyphs}} &
+    \multicolumn{2}{c}{\textbf{1--2 glyphs}} &
+    \multicolumn{4}{c}{\textbf{Representable entries}} &
+    \multicolumn{2}{c@{}}{\textbf{Strict key (\%)}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-9}\cmidrule(l){10-11}
+    \textbf{C. Fitting text} & SegER & F1 & SegER & F1 & Total & Joint & Fixed & CTTS & Joint & Fixed \\
+    \midrule
+% Data: entries
+    \cipher{Ceva} & 41.0 & 81.4 & 44.4 & 69.6 & 71 & 70 & 62 & 37 & 77.5 & 64.8 \\
+    \cipher{Morosini} & 95.1 & 59.0 & 63.1 & 57.3 & 178 & 79 & 26 & 24 & 15.2 & 1.1 \\
+    \cipher{Nunzio~1736} & 56.1 & 80.8 & 43.6 & 78.5 & 60 & 59 & 47 & 24 & 81.7 & 21.7 \\
+    \cipher{Acciaiuoli~1757} & 58.6 & 73.4 & 44.6 & 73.6 & 65 & 65 & 42 & 19 & 30.8 & 6.2 \\
+    \cipher{Pallotto~1628} & 67.9 & 73.0 & 55.9 & 68.1 & 124 & 66 & 50 & 31 & 41.9 & 29.8 \\
+% End: entries
+    \bottomrule
+  \end{tabular*}
+  \par\medskip
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{Stopping rule}} &
+    \multicolumn{3}{c}{\textbf{Relative to true key}} &
+    \multicolumn{2}{c}{\textbf{Accuracy (\%)}} & \multicolumn{3}{c@{}}{\textbf{Correlation}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(l){9-11}
+    \textbf{D. Key 101} & Met & Limit & Above & Overlap & Below & Winner & Max. & $r$ & $\rho$ & $r^*$ \\
+    \midrule
+% Data: scatter
+    6-gram & 0 & 100 & 13 & 0 & 87 & 98.9 & 99.0 & 0.93 & 0.46 & 0.92 \\
+    2-gram & 0 & 100 & 11 & 0 & 89 & 84.5 & 85.8 & 0.66 & 0.29 & 0.62 \\
+% End: scatter
+    \multicolumn{11}{@{}l@{}}{Pearson's $r$ and Spearman's $\rho$ relate $L$ to exact accuracy. We omit the winner for $r^*$.} \\
+    \bottomrule
+  \end{tabular*}
+  \par\medskip
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+    \toprule
+    & & & \multicolumn{2}{c}{\textbf{Known key}} &
+    \multicolumn{2}{c}{\textbf{5\% noise}} &
+    \multicolumn{2}{c@{}}{\textbf{Noisy minus known after fitting}} \\
+    \cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+    \textbf{E. Paired fits} & LM & Initial $p$ & Initial & Final & Initial & Final & Percentage points & Bound (bits/glyph) \\
+    \midrule
+% Data: paired
+    \cipher{Lampeter~5} & 6-gram & 0 & 99.5 & 99.5 & 99.2 & 99.3 & $[-1.1, -0.1]$ & $[0.0012, 0.0050]$ \\
+    \cipher{Lampeter~5} & 6-gram & 0.025 & 99.5 & 99.5 & 99.2 & 99.3 & $[-0.8, 0.0]$ & $[0.0011, 0.0050]$ \\
+    \cipher{Lampeter~5} & 2-gram & 0 & 99.6 & 99.5 & 99.5 & 90.5 & $[-12.0, -4.4]$ & $[0.0191, 0.0262]$ \\
+    \cipher{Lampeter~5} & 2-gram & 0.025 & 99.6 & 96.0 & 99.5 & 90.0 & $[-7.9, -3.7]$ & $[0.0131, 0.0165]$ \\
+    \cipher{Ceva} & 6-gram & 0 & 98.6 & 94.4 & 98.6 & 71.8 & $-22.5$ & $0.2526$ \\
+    \cipher{Ceva} & 6-gram & 0.025 & 98.6 & 98.6 & 98.6 & 90.1 & $-8.5$ & $0.1277$ \\
+% End: paired
+    \bottomrule
+  \end{tabular*}
+  \caption{Search and segmentation (Sections~\ref{sec:results}--\ref{sec:ablations}).
+    A gives exact accuracy. Kept spans limit recovery in B.
+    B and C give boundary F1 and segmentation error rate
+    (SegER, edits per reference cipher element) for Unigram.
+    On \cipher{Morosini}, EM grouped four glyphs more than twice as often
+    without the MDL length penalty. D compares bounds with the initial true key.
+    E gives median accuracy over six keys, key accuracy on \cipher{Ceva}
+    and lower bounds $L_{\rm noisy}-H_{\rm known}$. Brackets give ranges.
+    Rates and F1 are percentages.}
+  \label{tab:controlled-ablation}
+\end{table*}
+
+\begin{table*}[p]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.6pt}
+  \renewcommand{\arraystretch}{1.06}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+    \toprule
+    & & \multicolumn{2}{c}{\textbf{Key entries}} &
+    \multicolumn{2}{c}{\textbf{Weighted key}} &
+    \multicolumn{2}{c}{\textbf{Characters}} &
+    \multicolumn{2}{c@{}}{\textbf{Seconds, seed 11}} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+    \textbf{A. Joint EM} & First seed & First & 11 & First & 11 & First & 11 & Joint & Fixed \\
+    \midrule
+% Data: seeds
+    \cipher{Ceva} & 0 & 91.5 & 91.5 & 95.3 & 95.3 & -- & -- & 1,236 & 364 \\
+    \cipher{Morosini} & 3 & 16.9 & 15.7 & 56.6 & 54.1 & -- & -- & 414 & 188 \\
+    \cipher{Francia~32} & 4 & -- & -- & -- & -- & 42.8 & 43.5 & 738 & 286 \\
+    \cipher{Nunzio~1736} & 1 & 85.0 & 83.3 & 96.6 & 96.3 & -- & -- & 1,784 & 450 \\
+    \cipher{Acciaiuoli~1757} & 2 & 41.5 & 32.3 & 80.0 & 69.6 & 51.0 & 41.9 & 2,057 & 405 \\
+    \cipher{Pallotto~1628} & 5 & 44.4 & 43.5 & 91.3 & 91.0 & -- & -- & 4,455 & 1,453 \\
+% End: seeds
+    \bottomrule
+  \end{tabular*}
+  \par\medskip
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+    \toprule
+    & & \multicolumn{2}{c}{\textbf{Fitting bound $H(d)$}} &
+    \multicolumn{2}{c}{\textbf{Bits per cipher element}} &
+    \multicolumn{2}{c@{}}{\textbf{Accuracy (\%)}} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+    \textbf{B. Letters per reading} & Measure & Single & Up to four & Single & Up to four & Single & Up to four \\
+    \midrule
+% Data: inventory
+    \cipher{Copiale} & Character & $-63{,}102.4$ & $-60{,}798.6$ & $5.05$ & $4.88$ & 83.5 & 90.2 \\
+    \cipher{Borg} & Character & $-25{,}901.6$ & $-25{,}578.4$ & $3.46$ & $3.39$ & 85.3 & 70.5 \\
+    \cipher{Zodiac-408} & Character & $-1{,}354.9$ & $-1{,}455.1$ & $6.19$ & $6.47$ & 50.2 & 0.0 \\
+    \cipher{Sforza} & Character & $-7{,}915.3$ & $-8{,}041.9$ & $4.69$ & $4.66$ & 70.7 & 44.0 \\
+    \cipher{Bazin} & Key & $-39{,}684.6$ & $-39{,}235.5$ & $4.63$ & $4.55$ & 95.5 & 81.8 \\
+% End: inventory
+    \bottomrule
+  \end{tabular*}
+  \par\medskip
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+    \toprule
+    \textbf{C. Other comparisons} & Measure & Joint EM & Fixed & CrypTool~2 & CTTS \\
+    \midrule
+% Data: contrasts
+    \cipher{Acciaiuoli~1757} & Characters (three leaves) & 41.9 & 19.6 & 21.7 & 24.6 \\
+    \cipher{Sforza} & Characters (two letters) & 70.7 & -- & 74.8 & 79.3 \\
+    \cipher{Bazin} & Key entries & 95.5 & -- & 18.2 & 95.5 \\
+    & Weighted key & 96.6 & -- & 27.2 & 99.8 \\
+    \cipher{Zodiac-408} & Characters (fit all 408) & 56.1 & -- & 14.0 & 94.4 \\
+% End: contrasts
+    \bottomrule
+  \end{tabular*}
+  \caption{Historical ciphers (Section~\ref{sec:known}).
+    A compares seeds and H100 times (Fixed is \emph{Segment then EM}).
+    In B fewer held-out bits are better. On \cipher{Zodiac-408}, the larger inventory
+    adds $54\ln(270/28)\simeq122.4$ to the minimum penalty.
+    Fitting 340 positions with 2,048 contexts gives 90.2\% character accuracy
+    at over eight times the runtime with 512. C uses 5-grams for both tools
+    and single letters with supplied boundaries. Dashes mean unavailable.}
+  \label{tab:archive-breakdown}
+\end{table*}
+
+\begin{table*}[p]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+    \toprule
+    & & \multicolumn{2}{c}{\textbf{CTTS, 5-gram}} & \multicolumn{2}{c}{\textbf{CTTS, 6-gram}} &
+    \multicolumn{3}{c@{}}{\textbf{CrypTool 2, 5-gram}} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-9}
+    \textbf{Cipher} & Measure & Selected & Mean & Selected & Mean & Nulls on & Nulls off & Uniform \\
+% Data: tools
+    \midrule
+    \multicolumn{9}{@{}l}{\textbf{A. Unigram segmentation or supplied boundaries. Both tools use 130 types on \cipher{Pallotto}.}} \\
+    \cipher{Nunzio~1736} & Key & 0.0 & 1.7 & 6.7 & 3.3 & 0.0 & 1.7 & 1.7 \\
+    \cipher{Pallotto~1628} & Key & 0.0 & 0.3 & 0.8 & 3.0 & 1.6 & 4.0 & 0.0 \\
+    \cipher{Zodiac-408} (340) & Text & 96.1 & 78.5 & 11.5 & 12.6 & -- & 15.7 & 5.9 \\
+    \cipher{Zodiac-408} (408) & Text & 94.4 & 94.4 & 10.8 & 10.4 & -- & 14.0 & 8.8 \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textbf{B. Known 2-digit cipher elements from the reference segmentation, excluding nulls.}} \\
+    \cipher{Ceva} & Key (40/61) & 60.7 & 60.7 & 63.9 & 63.9 & 57.4 & 54.1 & -- \\
+    \cipher{Nunzio~1736} & Key (31/59) & 47.5 & 47.5 & 45.8 & 45.8 & 13.6 & 16.9 & -- \\
+    \cipher{Acciaiuoli~1757} & Key (27/62) & 32.3 & 32.3 & -- & -- & -- & 12.9 & -- \\
+    \cipher{Pallotto~1628} & Key (36/63) & 52.4 & 52.4 & -- & -- & -- & 49.2 & -- \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textbf{C. Agreement with joint EM on the fitting ciphertext with supplied boundaries.}} \\
+    \cipher{Sforza-1492} & Positions & 82.6 & 82.6 & -- & -- & 80.9 & 80.8 & -- \\
+     & Key & 62.1 & 62.1 & -- & -- & 69.0 & 65.5 & -- \\
+    \cipher{Branicki--Potocki} & Positions & 71.3 & 71.3 & -- & -- & 1.5 & 23.8 & -- \\
+     & Key & 29.1 & 29.1 & -- & -- & 1.8 & 9.1 & -- \\
+% End: tools
+    \bottomrule
+  \end{tabular*}
+  \caption{Simulated annealing tools (Sections~\ref{sec:experiments}--\ref{sec:results}).
+    A and B give accuracy (\%) and C gives agreement (\%).
+    Text denotes character accuracy. Parentheses give fitting length in A
+    and representable entries over regular types in B. CTTS selects by score
+    over three runs. CrypTool~2 uses letter frequencies except in the
+    uniform column (nulls off).
+    On \cipher{Pallotto}, Table~\ref{tab:main-results} uses 255 types
+    for CrypTool~2 and 130 for CTTS. Dashes mark untested settings.}
+  \label{tab:sa-sensitivity}
+\end{table*}
+
+\begin{table*}[p]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.06}
+  \begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    \textbf{A. Synthetic ciphers} & Correct & By type & Test \\
+    \midrule
+% Data: calibration
+    Overall & 954/1,035 & 92.2 & 98.1 \\
+    \midrule
+    One letter & 813/827 & 98.3 & 99.7 \\
+    Several letters & 141/207 & 68.1 & 79.1 \\
+    Absent from key & 0/1 & 0.0 & -- \\
+    \midrule
+    3--5 occurrences & 62/117 & 53.0 & 66.0 \\
+    6--10 & 163/187 & 87.2 & 92.6 \\
+    11 or more & 729/730 & 99.9 & 99.9 \\
+% End: calibration
+    \bottomrule
+    \end{tabular*}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    \textbf{B. \cipher{Ceva}} & Words & Order & Agreed & Correct \\
+    \midrule
+% Data: stress
+    Mixed prose & 100,000 & 6 & 104 & 55/59 \\
+    Sanudo & 100,000 & 6 & 106 & 52/58 \\
+    Mixed prose & 1,000 & 6 & 0 & -- \\
+    Mixed prose & 1,000 & 2 & 109 & 25/43 \\
+% End: stress
+    \bottomrule
+    \end{tabular*}
+    \par\smallskip
+    \setlength{\tabcolsep}{1.6pt}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    \textbf{C. Up to 8 glyphs} & $K_p$ & Nulls & F1 & Excl.\ nulls & All \\
+    \midrule
+% Data: longer
+    \cipher{Lampeter} 6 & 4 & 15\% & 99.9 & 6.3 & 14.8 \\
+    \cipher{Lampeter} 7 & 8 & 15\% & 99.7 & 3.5 & 14.3 \\
+    \cipher{Lampeter} 7 & 8 & 45\% & 99.8 & 2.6 & 25.1 \\
+% End: longer
+    \bottomrule
+    \end{tabular*}
+  \end{minipage}
+  \par\medskip
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrlrrlrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{\textbf{Longer search}} &
+    \multicolumn{3}{c}{\textbf{Alternative LM 1}} &
+    \multicolumn{3}{c@{}}{\textbf{Alternative LM 2}} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+    \textbf{D. Group C} & Initial & All & Same & Changed & Language & All & Gain & Language & All & Gain \\
+    \midrule
+% Data: letters
+    \cipher{Sforza-1492} & 19 & 19 & 19 & 0 & French & 11 & $+0.32$ & Latin & 14 & $+0.25$ \\
+    \cipher{Branicki--Potocki} & 16 & 16 & 16 & 0 & Italian & 13 & $+0.18$ & German & 3 & $+0.18$ \\
+    \cipher{Cosimo~I} & 46 & 55 & 40 & 1 & French & 6 & $+0.06$ & Latin & 2 & $+0.06$ \\
+% End: letters
+    \bottomrule
+  \end{tabular*}
+  \par\medskip
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
+    \toprule
+    \textbf{E. Letter} & Passage & Raw output & Possible reading \\
+    \midrule
+    \cipher{Sforza-1492} & C23, positions 8--37 & \texttt{lasaccuitastasitrouaindisposta} & \emph{indisposta}, unwell \\
+    \cipher{Branicki--Potocki} & p.~4, line~3 (held out) & \texttt{nfameger\_nousarrangersurlebar} & \emph{nous}, we or us \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Start agreement (Sections~\ref{sec:results}--\ref{sec:ablations}).
+    A gives precision (\%, 60 ciphers) by type and test occurrence.
+    The planted key lacks one cipher element, so frequency rows cover
+    1,034 of 1,035 agreements. Four of 20 searches with $\ge80\%$ accuracy gave none.
+    B omits word breaks. C gives means (\%) over two keys.
+    D compares agreements in both runs. Gain is the original LM's lead
+    (held-out bits per glyph). E uses single letters and ignores no glyphs.}
+  \label{tab:pkgd-l67}
+\end{table*}

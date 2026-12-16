@@ -1,0 +1,148 @@
+% Exact accuracy on corrupted controls. Rebuild data with export_unified_v2_paper.py.
+\RequirePackage{fix-cm}
+\documentclass[border=0pt]{standalone}
+\usepackage{fontspec}
+\usepackage{luamplib}
+\mplibsetformat{metafun}
+\mplibnumbersystem{double}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf]
+\newcommand{\figHead}[1]{{\fontsize{11.1}{13}\selectfont\bfseries #1}}
+\newcommand{\figLabel}[1]{{\fontsize{10.5}{12.4}\selectfont #1}}
+
+\begin{document}
+\begin{mplibcode}
+% Use shape and position as well as color to distinguish the conditions.
+color ink, slate, green, red, grid, guide, light;
+ink   := (.04, .05, .07);
+slate := (.05, .22, .38);
+green := (.03, .31, .17);
+red   := (.50, .06, .09);
+grid  := (.48, .49, .50);
+guide := (.26, .27, .28);
+light := (.942, .953, .962);
+
+vardef centered(expr pic, x, y) =
+  draw pic shifted (x - xpart center pic, y) withcolor ink;
+enddef;
+
+vardef alignedRight(expr pic, x, y) =
+  draw pic shifted (x - xpart urcorner pic, y - ypart center pic) withcolor ink;
+enddef;
+
+vardef verticalLabel(expr x, y) =
+  save pic;
+  picture pic;
+  pic := btex \figLabel{\bfseries Exact accuracy (\%)} etex rotated 90;
+  draw pic shifted ((x, y) - center pic) withcolor ink;
+enddef;
+
+vardef guideLine(expr xL, xR, y) =
+  draw (xL, y) -- (xR, y) dashed withdots scaled .60
+    withpen pencircle scaled .55 withcolor grid;
+enddef;
+
+vardef axes(expr xL, xR, yL, yH) =
+  draw (xL,yH) -- (xL,yL) -- (xR,yL) withpen pencircle scaled .75 withcolor ink;
+enddef;
+
+vardef tick(expr x, y, pic) =
+  draw (x,y) -- (x,y-2.5) withpen pencircle scaled .70 withcolor ink;
+  centered(pic,x,y-12.7);
+enddef;
+
+beginfig(1);
+numeric W,H,low,high;
+W := 454; H := 151; low := 20; high := 113;
+fill unitsquare xscaled W yscaled H withcolor white;
+draw (230,3) -- (230,H-3) withpen pencircle scaled .45 withcolor grid;
+
+vardef level(expr pct) = low+(high-low)*pct/100 enddef;
+
+vardef drawAxes(expr leftEdge, rightEdge) =
+  for pct = 0,25,50,75,100:
+    guideLine(leftEdge,rightEdge,level(pct));
+    alignedRight(textext("\figLabel{" & decimal(pct) & "}"),leftEdge-5,level(pct));
+  endfor;
+enddef;
+
+vardef symbolAt(expr kind, pt) =
+  save shape;
+  path shape;
+  if kind = 1:
+    fill fullcircle scaled 5.6 shifted pt withcolor slate;
+  elseif kind = 2:
+    shape := unitsquare shifted (-.5,-.5) scaled 4.8 shifted pt;
+    fill shape withcolor white;
+    draw shape withpen pencircle scaled 1.15 withcolor ink;
+  elseif kind = 3:
+    fill ((-3,-2.3) -- (3,-2.3) -- (0,3.0) -- cycle) shifted pt withcolor red;
+  else:
+    shape := unitsquare shifted (-.5,-.5) scaled 5.0 rotated 45 shifted pt;
+    fill shape withcolor white;
+    draw shape withpen pencircle scaled 1.2 withcolor red;
+  fi;
+enddef;
+
+vardef keyItem(expr xpos,kind,caption) =
+  symbolAt(kind,(xpos,126));
+  draw caption shifted (xpos+6,123) withcolor ink;
+enddef;
+
+vardef showPoint(expr x,kind,lo,mid,hi) =
+  save col;
+  color col;
+  col := if kind=1: slate elseif kind=2: ink else: red fi;
+  draw (x,level(lo)) -- (x,level(hi)) withpen pencircle scaled 1 withcolor col;
+  for pct=lo,hi:
+    draw (x-2.3,level(pct)) -- (x+2.3,level(pct)) withpen pencircle scaled .85 withcolor col;
+  endfor;
+  symbolAt(kind,(x,level(mid)));
+enddef;
+
+verticalLabel(7,66.5);
+drawAxes(35,224);
+drawAxes(257,451);
+centered(btex \figHead{(a) Lampeter 5, hidden boundaries} etex,125,139);
+centered(btex \figHead{(b) Lampeter 1, supplied boundaries} etex,345,139);
+keyItem(56,1,btex \figLabel{Mixed errors} etex);
+keyItem(136,4,btex \figLabel{Insertions only} etex);
+keyItem(263,1,btex \figLabel{Joint EM} etex);
+keyItem(327,2,btex \figLabel{CTTS} etex);
+keyItem(379,3,btex \figLabel{CrypTool 2} etex);
+
+% Begin data: errors
+centered(btex \figLabel{0\%} etex,50.75,4);
+centered(btex \figLabel{2\%} etex,82.25,4);
+centered(btex \figLabel{5\%} etex,113.75,4);
+centered(btex \figLabel{15\%} etex,145.25,4);
+centered(btex \figLabel{30\%} etex,176.75,4);
+centered(btex \figLabel{50\%} etex,208.25,4);
+centered(btex \figLabel{0\%} etex,281.25,4);
+centered(btex \figLabel{15\%} etex,329.75,4);
+centered(btex \figLabel{30\%} etex,378.25,4);
+centered(btex \figLabel{50\%} etex,426.75,4);
+showPoint(50.75,1,89.600000000000,96.050000000000,99.000000000000);
+showPoint(82.25,1,21.200000000000,50.733333333333,96.900000000000);
+showPoint(145.25,1,11.100000000000,14.533333333333,17.100000000000);
+showPoint(176.75,1,5.900000000000,8.383333333333,10.900000000000);
+showPoint(208.25,1,1.600000000000,5.200000000000,10.500000000000);
+showPoint(108.75,1,14.800000000000,18.766666666667,25.900000000000);
+showPoint(118.75,4,15.200000000000,37.250000000000,95.400000000000);
+showPoint(272.25,1,99.176470588235,99.647058823529,99.882352941176);
+showPoint(320.75,1,82.235294117647,83.274509803922,84.470588235294);
+showPoint(369.25,1,60.705882352941,62.529411764706,65.411764705882);
+showPoint(417.75,1,3.294117647059,9.098039215686,14.352941176471);
+showPoint(281.25,2,99.650000000000,99.843333333333,100.000000000000);
+showPoint(329.75,2,89.180000000000,89.510000000000,89.880000000000);
+showPoint(378.25,2,76.820000000000,77.685000000000,78.940000000000);
+showPoint(426.75,2,11.410000000000,21.548333333333,49.650000000000);
+showPoint(290.25,3,97.760000000000,98.785000000000,99.880000000000);
+showPoint(338.75,3,86.590000000000,87.490000000000,88.470000000000);
+showPoint(387.25,3,72.120000000000,73.981666666667,76.120000000000);
+showPoint(435.75,3,6.120000000000,14.236666666667,30.120000000000);
+% End data: errors
+
+setbounds currentpicture to unitsquare xscaled W yscaled H;
+endfig;
+\end{mplibcode}
+\end{document}

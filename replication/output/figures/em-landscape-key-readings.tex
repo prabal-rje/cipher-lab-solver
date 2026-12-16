@@ -1,0 +1,342 @@
+% Single-column hypothetical EM landscapes for Figure 1's segmentation 17|5|94.
+% Build the standalone vector artwork with LuaLaTeX.
+\RequirePackage{fix-cm}
+\documentclass[border=0pt]{standalone}
+\usepackage{fontspec}
+\usepackage{luamplib}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\definecolor{inkHex}{rgb}{0.04,0.05,0.07}
+\definecolor{subHex}{rgb}{0.12,0.14,0.17}
+\definecolor{fixedHex}{rgb}{0.36,0.38,0.42}
+\definecolor{wrongHex}{rgb}{0.60,0.08,0.10}
+\definecolor{rightHex}{rgb}{0.05,0.34,0.18}
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\newcommand{\figHead}[1]{{\fontsize{10.4}{12.0}\selectfont\bfseries #1}}
+\newcommand{\figSub}[1]{{\fontsize{10.4}{12.0}\selectfont #1}}
+\newcommand{\figText}[1]{{\fontsize{10.4}{12.0}\selectfont #1}}
+\newcommand{\figAxis}[1]{{\fontsize{10.4}{12.0}\selectfont\bfseries #1}}
+% Single underlined middle reading span (for "5 -> ow" / "5 -> aw").
+\newcommand{\uMid}[2]{\leavevmode
+  \setbox0=\hbox{\itshape\bfseries #2}%
+  \rlap{\raisebox{-1.8pt}[0pt][0pt]{\textcolor{#1}{\rule{\wd0}{1.10pt}}}}\box0}
+% Unbroken italic word with three cleanly separated cipher element underlines:
+% thin muted rules under fixed d and n, bold accent rule under changing ow/aw.
+\newcommand{\splitWord}[4]{\leavevmode
+  \setbox0=\hbox{\itshape #2}%
+  \setbox2=\hbox{\itshape\bfseries #3}%
+  \setbox4=\hbox{\itshape #4}%
+  \rlap{\raisebox{-1.8pt}[0pt][0pt]{\textcolor{fixedHex}{\rule{\dimexpr\wd0-0.45pt\relax}{0.55pt}}}}\box0%
+  \kern0.45pt%
+  \rlap{\kern0.45pt\raisebox{-1.9pt}[0pt][0pt]{\textcolor{#1}{\rule{\dimexpr\wd2-0.90pt\relax}{1.15pt}}}}\box2%
+  \kern0.45pt%
+  \rlap{\kern0.45pt\raisebox{-1.8pt}[0pt][0pt]{\textcolor{fixedHex}{\rule{\dimexpr\wd4-0.45pt\relax}{0.55pt}}}}\box4}
+\begin{document}
+\begin{mplibcode}
+input fiziko.mp;
+
+% High-contrast editorial crimson-red and forest-green palette.
+% Redundant shape encoding (hollow ring x vs solid disc check) preserves
+% complete distinction in both grayscale print and colorblind viewing.
+color ink, subInk, axisInk, wrongInk, rightInk, wrongFill, rightFill, ruleGray, railGray;
+ink       := (.04, .05, .07);
+subInk    := (.12, .14, .17);
+axisInk   := (.10, .12, .15);
+wrongInk  := (.60, .08, .10);    % Deep crimson (CR ~8.4:1)
+rightInk  := (.05, .34, .18);    % Deep forest green (CR ~8.8:1)
+wrongFill := (.968, .935, .934);
+rightFill := (.904, .954, .924);
+ruleGray  := (.56, .56, .54);
+railGray  := (.60, .60, .58);
+
+vardef roundBox(expr xL, yB, xR, yT, r) =
+  (xL+r, yB){right} -- (xR-r, yB){right} .. {up}(xR, yB+r)
+  -- (xR, yT-r){up} .. {left}(xR-r, yT)
+  -- (xL+r, yT){left} .. {down}(xL, yT-r)
+  -- (xL, yB+r){down} .. {right}cycle
+enddef;
+
+vardef centerOnBaseline(expr pic, cx, by, col) =
+  draw pic shifted (cx - xpart center pic, by) withcolor col;
+enddef;
+
+vardef centerRaw(expr pic, cx, by) =
+  draw pic shifted (cx - xpart center pic, by);
+enddef;
+
+vardef rightRaw(expr pic, rx, by) =
+  draw pic shifted (rx - xpart urcorner pic, by);
+enddef;
+
+vardef drawBareMark(expr loc, isRight, sz, strokeHalo) =
+  if isRight:
+    if strokeHalo:
+      draw ((-0.58*sz, -0.02*sz) -- (-0.12*sz, -0.50*sz) -- (0.62*sz, 0.50*sz))
+        shifted loc withpen pencircle scaled 2.7 withcolor white;
+    fi;
+    draw ((-0.58*sz, -0.02*sz) -- (-0.12*sz, -0.50*sz) -- (0.62*sz, 0.50*sz))
+      shifted loc withpen pencircle scaled 1.28 withcolor rightInk;
+  else:
+    if strokeHalo:
+      draw ((-0.48*sz, -0.48*sz) -- (0.48*sz, 0.48*sz))
+        shifted loc withpen pencircle scaled 2.6 withcolor white;
+      draw ((-0.48*sz, 0.48*sz) -- (0.48*sz, -0.48*sz))
+        shifted loc withpen pencircle scaled 2.6 withcolor white;
+    fi;
+    draw ((-0.48*sz, -0.48*sz) -- (0.48*sz, 0.48*sz))
+      shifted loc withpen pencircle scaled 1.24 withcolor wrongInk;
+    draw ((-0.48*sz, 0.48*sz) -- (0.48*sz, -0.48*sz))
+      shifted loc withpen pencircle scaled 1.24 withcolor wrongInk;
+  fi;
+enddef;
+
+vardef drawPeakMarker(expr loc, isRight, sz) =
+  if isRight:
+    fill fullcircle scaled (2*sz + 2.6) shifted loc withcolor white;
+    fill fullcircle scaled (2*sz) shifted loc withcolor rightInk;
+    draw ((-0.52*sz, -0.02*sz) -- (-0.12*sz, -0.44*sz) -- (0.54*sz, 0.44*sz))
+      shifted loc withpen pencircle scaled 1.18 withcolor white;
+  else:
+    fill fullcircle scaled (2*sz + 2.6) shifted loc withcolor white;
+    draw fullcircle scaled (2*sz) shifted loc withpen pencircle scaled 1.15 withcolor wrongInk;
+    draw ((-0.42*sz, -0.42*sz) -- (0.42*sz, 0.42*sz))
+      shifted loc withpen pencircle scaled 1.12 withcolor wrongInk;
+    draw ((-0.42*sz, 0.42*sz) -- (0.42*sz, -0.42*sz))
+      shifted loc withpen pencircle scaled 1.12 withcolor wrongInk;
+  fi;
+enddef;
+
+vardef gauss(expr x, mu, sig) =
+  mexp(-128 * min(40, ((x - mu) / sig) ** 2))
+enddef;
+
+numeric xMin, xMax, xA, xB;
+xMin := 19;
+xMax := 210;
+xA   := 69;   % Key A (down)
+xB   := 164;  % Key B (dawn)
+
+vardef heightOne(expr x) =
+  1.6 + 29.0 * gauss(x, xB, 56)
+      + 3.6  * gauss(x, 118, 38)
+enddef;
+
+vardef heightTwo(expr x) =
+  1.6 + 17.0 * gauss(x, xA, 22)
+      + 29.5 * gauss(x, xB, 25)
+enddef;
+
+vardef heightThree(expr x) =
+  1.6 + 29.5 * gauss(x, xA, 25)
+      + 15.0 * gauss(x, xB, 22)
+enddef;
+
+vardef evalH(expr mode, x) =
+  if mode = 1:   heightOne(x)
+  elseif mode = 2: heightTwo(x)
+  else:          heightThree(x)
+  fi
+enddef;
+
+vardef buildCurve(expr mode, xStart, xEnd, steps, yScale, baseY) =
+  for k = 0 upto steps:
+    if k > 0: -- fi
+    (xStart + (k/steps)*(xEnd - xStart),
+     baseY + yScale * evalH(mode, xStart + (k/steps)*(xEnd - xStart)))
+  endfor
+enddef;
+
+vardef drawClimb(expr mode, xFrom, xTo, baseY, lift, col) =
+  save p, sDot;
+  path p;
+  pair sDot;
+  p := for k = 0 upto 16:
+         if k > 0: -- fi
+         (xFrom + (k/16)*(xTo - xFrom),
+          baseY + evalH(mode, xFrom + (k/16)*(xTo - xFrom)) + lift)
+       endfor;
+  sDot := (xFrom, baseY + evalH(mode, xFrom) + lift);
+  ahlength := 3.5; ahangle := 28;
+  drawarrow p withpen pencircle scaled .84 withcolor col;
+  fill fullcircle scaled 3.4 shifted sDot withcolor white;
+  draw fullcircle scaled 3.4 shifted sDot withpen pencircle scaled .84 withcolor col;
+enddef;
+
+vardef drawPanel(expr mode, baseY, titleTex, noteTex, divideX) =
+  save fullRidge, fillPoly, leftPoly, rightPoly, yA, yB, yTop;
+  path fullRidge, fillPoly, leftPoly, rightPoly;
+  numeric yA, yB, yTop;
+
+  yTop := baseY + 36.5;
+
+  % Panel title + high-contrast upright takeaway (only dawn/down italic + underlined).
+  draw titleTex shifted (17, baseY + 40.5) withcolor ink;
+  rightRaw(noteTex, xMax + 2.5, baseY + 40.5);
+
+  % Soft basin shading under the curve.
+  if divideX < 0:
+    fillPoly := (xMin, baseY) -- buildCurve(mode, xMin, xMax, 96, 1.0, baseY)
+                -- (xMax, baseY) -- cycle;
+    fill fillPoly withcolor rightFill;
+  else:
+    leftPoly  := (xMin, baseY) -- buildCurve(mode, xMin, divideX, 48, 1.0, baseY)
+                 -- (divideX, baseY) -- cycle;
+    rightPoly := (divideX, baseY) -- buildCurve(mode, divideX, xMax, 48, 1.0, baseY)
+                 -- (xMax, baseY) -- cycle;
+    fill leftPoly  withcolor wrongFill;
+    fill rightPoly withcolor rightFill;
+  fi;
+
+  % Restrained Fiziko dotted interior contour bands.
+  for frac = 0.30, 0.56, 0.80:
+    draw buildCurve(mode, xMin + 1, xMax - 1, 72, frac, baseY)
+      dashed withdots scaled .55
+      withpen pencircle scaled .42
+      withcolor (.50, .52, .54);
+  endfor;
+
+  % Subtle vertical dotted guide rails at xA and xB inside the panel.
+  draw (xA, baseY) -- (xA, yTop - 1) dashed withdots scaled .50
+    withpen pencircle scaled .46 withcolor railGray;
+  draw (xB, baseY) -- (xB, yTop - 1) dashed withdots scaled .50
+    withpen pencircle scaled .46 withcolor railGray;
+
+  % Valley basin-divide mark (panels b and c).
+  if divideX > 0:
+    draw (divideX, baseY) -- (divideX, baseY + evalH(mode, divideX) + 4.8)
+      dashed evenly scaled .48
+      withpen pencircle scaled .64 withcolor subInk;
+  fi;
+
+  % Panel c: horizontal dashed score line from Key A's summit across over Key B.
+  yA := baseY + evalH(mode, xA);
+  yB := baseY + evalH(mode, xB);
+  if mode = 3:
+    draw (xA + 6.8, yA) -- (xB + 12.0, yA) dashed evenly scaled .55
+      withpen pencircle scaled .68 withcolor wrongInk;
+    ahlength := 3.1; ahangle := 26;
+    drawdblarrow (xB + 8.5, yB + 1.2) -- (xB + 8.5, yA - 1.2)
+      withpen pencircle scaled .68 withcolor wrongInk;
+  fi;
+
+  % Crisp high-contrast L-axes with clear arrowheads on BOTH y (up) and x (right).
+  ahlength := 4.0; ahangle := 26;
+  drawarrow (xMin - 2, baseY) -- (xMin - 2, yTop)
+    withpen pencircle scaled .82 withcolor axisInk;
+  drawarrow (xMin - 2, baseY) -- (xMax + 4.0, baseY)
+    withpen pencircle scaled .82 withcolor axisInk;
+
+  % Main landscape ridge in Fiziko tapered pen-and-ink stroke.
+  fullRidge := buildCurve(mode, xMin, xMax, 96, 1.0, baseY);
+  draw brush(fullRidge)(.62 + .26sind(180offsetPathLength)) withcolor ink;
+
+  % Uphill EM climb trajectories showing WHY starts succeed or fail.
+  if mode = 1:
+    drawClimb(1, 36, 134, baseY, 6.4, rightInk);
+    drawClimb(1, 198, 178, baseY, 3.8, rightInk);
+  elseif mode = 2:
+    drawClimb(2, 92,  79, baseY, 3.6, wrongInk);
+    drawClimb(2, 128, 150, baseY, 3.6, rightInk);
+  else:
+    drawClimb(3, 105, 87, baseY, 2.9, wrongInk);
+    drawClimb(3, 200, 181, baseY, 3.6, rightInk);
+  fi;
+
+  % Markers: circled ONLY at local maxima (peaks where EM settles).
+  if mode = 1:
+    drawBareMark((xA, yA), false, 4.0, true);
+    drawPeakMarker((xB, yB), true, 4.3);
+  else:
+    drawPeakMarker((xA, yA), false, 4.3);
+    drawPeakMarker((xB, yB), true,  4.3);
+  fi;
+enddef;
+
+beginfig(1);
+numeric W, H;
+W := 218;
+H := 256;
+path sheet;
+sheet := (0, 0) -- (W, 0) -- (W, H) -- (0, H) -- cycle;
+fill sheet withcolor white;
+minStrokeWidth := .08;
+labeloffset := 0;
+
+% =========================================================================
+% The same two keys appear in all three examples.
+% =========================================================================
+numeric midX;
+midX := 0.5 * (xMin + xMax); % 114.5
+
+centerRaw(
+  btex {\fontsize{10.4}{12.0}\selectfont\textcolor{inkHex}{\textbf{Fixed segmentation} \texttt{17}\textbar\textbf{\texttt{5}}\textbar\texttt{94}}} etex,
+  109.5, 244.0);
+centerRaw(
+  btex {\fontsize{10.4}{12.0}\selectfont\textcolor{subHex}{(\texttt{17}\,$\to$\,\textit{d},\;\texttt{94}\,$\to$\,\textit{n},\;\textbf{\texttt{5}} varies)}} etex,
+  109.5, 232.0);
+
+draw (xMin - 2, 227.5) -- (xMax + 4.0, 227.5) withpen pencircle scaled .58 withcolor ruleGray;
+
+path cardA, cardB;
+cardA := roundBox(xA - 45.5, 196.5, xA + 45.5, 223.0, 2.5);
+cardB := roundBox(xB - 45.5, 196.5, xB + 45.5, 223.0, 2.5);
+
+fill cardA withcolor wrongFill;
+draw cardA withpen pencircle scaled .78 withcolor wrongInk;
+
+fill cardB withcolor rightFill;
+draw cardB withpen pencircle scaled .78 withcolor rightInk;
+
+% Card A content: bare red x + Key A
+drawBareMark((xA - 35, 215.2), false, 4.0, false);
+draw btex \figHead{Key A (wrong)} etex shifted (xA - 28.0, 212.0) withcolor wrongInk;
+centerRaw(
+  btex \figText{\textcolor{inkHex}{\texttt{\bfseries 5}\,$\to$\,\uMid{wrongHex}{ow}\;\,$\cdot$\;\,\splitWord{wrongHex}{d}{ow}{n}}} etex,
+  xA, 200.8);
+
+% Card B content: bare green check + Key B
+drawBareMark((xB - 39, 215.2), true, 4.0, false);
+draw btex \figHead{Key B (intended)} etex shifted (xB - 32.0, 212.0) withcolor rightInk;
+centerRaw(
+  btex \figText{\textcolor{inkHex}{\texttt{\bfseries 5}\,$\to$\,\uMid{rightHex}{aw}\;\,$\cdot$\;\,\splitWord{rightHex}{d}{aw}{n}}} etex,
+  xB, 200.8);
+
+% =========================================================================
+% THREE HYPOTHETICAL EM LANDSCAPE PANELS
+% =========================================================================
+drawPanel(1, 139.0,
+  btex \figHead{(a) One peak} etex,
+  btex \figSub{\textcolor{subHex}{both starts find }\textcolor{inkHex}{\splitWord{rightHex}{d}{aw}{n}}} etex,
+  -1);
+
+drawPanel(2, 80.0,
+  btex \figHead{(b) Competing peaks} etex,
+  btex \figSub{\textcolor{inkHex}{\splitWord{rightHex}{d}{aw}{n}} scores higher} etex,
+  112.5);
+
+drawPanel(3, 21.0,
+  btex \figHead{(c) Wrong key wins} etex,
+  btex \figSub{\textcolor{inkHex}{\splitWord{wrongHex}{d}{ow}{n}} scores higher} etex,
+  120.5);
+
+% =========================================================================
+% Shared axis labels.
+% =========================================================================
+picture scoreLbl;
+scoreLbl := btex \figAxis{Fitting score} etex rotated 90;
+draw scoreLbl shifted (6.5 - xpart center scoreLbl, 98.0 - ypart center scoreLbl)
+  withcolor ink;
+
+ahlength := 3.8; ahangle := 26;
+centerOnBaseline(btex \figAxis{Substitution key} etex, midX + 1.0, 5.5, ink);
+drawarrow (midX - 45, 8.5) -- (midX - 64, 8.5) withpen pencircle scaled .74 withcolor axisInk;
+drawarrow (midX + 47, 8.5) -- (midX + 66, 8.5) withpen pencircle scaled .74 withcolor axisInk;
+
+setbounds currentpicture to sheet;
+endfig;
+\end{mplibcode}
+\end{document}

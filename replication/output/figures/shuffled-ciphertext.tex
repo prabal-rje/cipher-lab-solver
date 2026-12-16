@@ -1,0 +1,11 @@
+\documentclass[border=0pt]{standalone}
+\usepackage{graphicx,fontspec,xcolor}
+\definecolor{ink}{HTML}{14181F}
+\IfFontExistsTF{Times New Roman Bold}
+  {\newfontfamily\heading[Ligatures=NoCommon]{Times New Roman Bold}}
+  {\newfontfamily\heading[Ligatures=NoCommon]{texgyretermes-bold.otf}}
+\pdfvariable decimaldigits=5
+\begin{document}
+\raisebox{0pt}[102bp][0pt]{\makebox[0pt][l]{\includegraphics{strips-base.pdf}}}%
+\makebox[453.5433bp][c]{\raisebox{93.6796875bp}[0pt][0pt]{\heading\fontsize{10.3bp}{12bp}\selectfont\color{ink}Shuffled ciphertext}}%
+\end{document}

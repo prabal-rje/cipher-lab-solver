@@ -1,0 +1,53 @@
+# syntax=docker/dockerfile:1
+# Headless George Lasry / CrypTool Transcriber & Solver (CTTS, Apache-2.0).
+# Fetches untouched upstream CrypToolProject/CTTS solver classes at build time and
+# compiles a headless Java 21 CLI without JavaFX dependencies.
+# Compatible with both local Docker and Modal (`modal.Image.from_dockerfile(..., add_python="3.12")`).
+
+FROM eclipse-temurin:21-jdk-jammy AS build
+
+ARG CTTS_COMMIT=d8b7d77b4e12e7a22d3980f8b5fb4e44c773287b
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+
+RUN git init ctts-src && cd ctts-src && \
+    git remote add origin https://github.com/CrypToolProject/CTTS.git && \
+    git fetch --depth 1 origin "${CTTS_COMMIT}" && \
+    git checkout FETCH_HEAD
+
+COPY ctts_headless/CttsHeadless.java /src/ctts_headless/CttsHeadless.java
+
+RUN mkdir -p /app/classes && \
+    javac --release 11 -d /app/classes \
+      /src/ctts-src/src/main/java/org/cryptool/ctts/util/Token.java \
+      /src/ctts-src/src/main/java/org/cryptool/ctts/grams/Language.java \
+      /src/ctts-src/src/main/java/org/cryptool/ctts/grams/Ngrams3.java \
+      /src/ctts-src/src/main/java/org/cryptool/ctts/grams/Ngrams4.java \
+      /src/ctts-src/src/main/java/org/cryptool/ctts/grams/Ngrams5.java \
+      /src/ctts-src/src/main/java/org/cryptool/ctts/grams/Ngrams6.java \
+      /src/ctts-src/src/main/java/org/cryptool/ctts/cryptanalysis/SimulatedAnnealing.java \
+      /src/ctts-src/src/main/java/org/cryptool/ctts/cryptanalysis/CryptanalysisParameters.java \
+      /src/ctts-src/src/main/java/org/cryptool/ctts/cryptanalysis/Cryptanalysis.java \
+      /src/ctts_headless/CttsHeadless.java
+
+FROM eclipse-temurin:21-jre-jammy AS runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    python3-pip \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work
+COPY --from=build /app/classes /opt/ctts/classes
+RUN printf '#!/usr/bin/env bash\nexec java -cp /opt/ctts/classes org.cryptool.ctts.cryptanalysis.CttsHeadless "$@"\n' \
+      > /usr/local/bin/ctts-solve && \
+    chmod +x /usr/local/bin/ctts-solve
+
+# Keep ENTRYPOINT unset so Modal's worker bootstrap runs cleanly alongside local `docker run`.
+CMD ["ctts-solve", "--help"]

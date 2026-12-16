@@ -1,0 +1,35 @@
+# Python, local environments and native builds
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.egg-info/
+.venv*/
+.uv-cache/
+*.egg
+build/
+dist/
+*.whl
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.mypy_cache/
+*.prof
+# Local configuration and inputs
+.DS_Store
+.env
+.env.*
+.local/
+*.pem
+*.key
+*.log
+/data/
+/runs/
+/reproduced/
+/replication/reproduced/
+/replication/recalculated/
+*.pkl
+*.pkl.gz
+*.pt

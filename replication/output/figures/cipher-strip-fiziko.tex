@@ -1,0 +1,287 @@
+% English running example. Build the standalone vector artwork with LuaLaTeX.
+\RequirePackage{fix-cm}
+\documentclass[border=0pt]{standalone}
+\usepackage{fontspec}
+\usepackage{luamplib}
+\usepackage{amsmath,amssymb}
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\newcommand{\figHead}[1]{{\fontsize{10.4}{12.0}\selectfont\bfseries #1}}
+\newcommand{\figSub}[1]{{\fontsize{10.4}{12.0}\selectfont #1}}
+\newcommand{\figRaw}[1]{{\fontsize{10.4}{12.0}\selectfont\ttfamily\bfseries #1}}
+\newcommand{\figCode}[1]{{\fontsize{10.4}{12.0}\selectfont\ttfamily\bfseries #1}}
+\newcommand{\figRead}[1]{{\fontsize{10.4}{12.0}\selectfont\ttfamily\bfseries #1}}
+\newcommand{\figRow}[1]{{\fontsize{10.4}{12.0}\selectfont\bfseries #1}}
+\newcommand{\figSplitCode}[1]{{\fontsize{10.4}{12.0}\selectfont\ttfamily\bfseries #1}}
+\newcommand{\figNull}{{\fontsize{10.4}{12.0}\selectfont\bfseries $\emptyset$}}
+\begin{document}
+\begin{mplibcode}
+input fiziko.mp;
+
+% High-contrast editorial palette, WCAG AAA in color and crisp in grayscale print.
+color ink, subInk, stemInk, slateInk, paperTint, nullTint, matchTint, homoTint, ruleGray;
+ink       := (.04, .05, .07);    % Near-pure black (CR ~19.5:1)
+subInk    := (.12, .14, .17);    % Deep charcoal for secondary text (CR ~15.6:1)
+stemInk   := (.22, .24, .28);    % Crisp mid-dark for stems and dashed null border
+slateInk  := (.05, .22, .36);    % Deep navy-slate for homophones & exact match (CR ~11.9:1)
+paperTint := (.962, .956, .942);
+nullTint  := (.852, .846, .839);
+homoTint  := (.868, .914, .950);
+matchTint := (.795, .871, .916);
+ruleGray  := (.54, .54, .52);
+
+% Exact running example: "meet me at dawn" (21 glyphs, 10 cipher elements).
+string code[], reading[], ciphertext;
+numeric tileW[], tileLeft[], tileMid[];
+code[1]  := "59";       reading[1]  := "m";
+code[2]  := "7";        reading[2]  := "e";
+code[3]  := "3";        reading[3]  := "e";
+code[4]  := "4";        reading[4]  := "t";
+code[5]  := "0612";     reading[5]  := "me";
+code[6]  := "803";      reading[6]  := "";
+code[7]  := "9205";     reading[7]  := "at";
+code[8]  := "17";       reading[8]  := "d";
+code[9]  := "5";        reading[9]  := "aw";
+code[10] := "94";       reading[10] := "n";
+
+ciphertext := "";
+for i = 1 upto 10:
+  ciphertext := ciphertext & code[i];
+endfor;
+
+% True circular-fillet rounded rectangle helper.
+vardef roundBox(expr xL, yB, xR, yT, r) =
+  (xL+r, yB){right} -- (xR-r, yB){right} .. {up}(xR, yB+r)
+  -- (xR, yT-r){up} .. {left}(xR-r, yT)
+  -- (xL+r, yT){left} .. {down}(xL, yT-r)
+  -- (xL, yB+r){down} .. {right}cycle
+enddef;
+
+vardef centerOnBaseline(expr pic, cx, by, col) =
+  draw pic shifted (cx - xpart center pic, by) withcolor col;
+enddef;
+
+vardef rightOnBaseline(expr pic, rx, by, col) =
+  draw pic shifted (rx - xpart urcorner pic, by) withcolor col;
+enddef;
+
+% Exact widths for the 10 tiles across x = 4..214 (total 210 bp).
+numeric tileGap, cursorX;
+tileGap := 2.00;
+
+for i = 1 upto 10:
+  if length(code[i]) = 1:
+    tileW[i] := 13.30;
+  elseif length(code[i]) = 2:
+    tileW[i] := 18.60;
+  elseif length(code[i]) = 3:
+    tileW[i] := 24.00;
+  else:
+    tileW[i] := 29.50;
+  fi;
+endfor;
+
+cursorX := 4.0;
+for i = 1 upto 10:
+  tileLeft[i] := cursorX;
+  tileMid[i]  := cursorX + 0.5 * tileW[i];
+  cursorX     := cursorX + tileW[i] + tileGap;
+endfor;
+
+beginfig(1);
+numeric W, H;
+W := 218;
+H := 212;
+path sheet;
+sheet := (0, 3.2) -- (W, 3.2) -- (W, 207.5) -- (0, 207.5) -- cycle;
+fill sheet withcolor white;
+minStrokeWidth := .08;
+labeloffset := 0;
+
+% =========================================================================
+% BAND 1: Unsegmented ciphertext
+% =========================================================================
+draw btex \figHead{Ciphertext} etex shifted (4, 198.5) withcolor ink;
+rightOnBaseline(btex \figSub{21 glyphs, hidden boundaries} etex, 214, 198.5, subInk);
+
+path rawBar;
+rawBar := roundBox(4, 174.0, 214, 193.0, 2.6);
+fill rawBar withcolor paperTint;
+draw rawBar withpen pencircle scaled .76 withcolor ink;
+centerOnBaseline(textext("\figRaw{" & ciphertext & "}"), 109, 180.2, ink);
+
+% =========================================================================
+% BAND 2: Cipher elements and plaintext readings
+% =========================================================================
+draw btex \figHead{Cipher elements and readings} etex shifted (4, 158.0) withcolor ink;
+
+numeric tileYBot, tileYTop, codeBase, readBase;
+tileYBot := 135.5;
+tileYTop := 152.0;
+codeBase := 140.6;
+readBase := 117.5;
+
+for i = 1 upto 10:
+  path tb;
+  tb := roundBox(tileLeft[i], tileYBot, tileLeft[i] + tileW[i], tileYTop, 1.8);
+  if i = 6:
+    % Null: bold dashed outline + stone fill.
+    fill tb withcolor nullTint;
+    draw tb dashed evenly scaled .68 withpen pencircle scaled .82 withcolor stemInk;
+  elseif (i = 2) or (i = 3):
+    % Homophones ("7" and "3" both read "e"): crisp slate tint + bold navy border.
+    fill tb withcolor homoTint;
+    draw tb withpen pencircle scaled .82 withcolor slateInk;
+  elseif i >= 8:
+    % Final 5 glyphs (17594) echoed below.
+    fill tb withcolor white;
+    draw tb withpen pencircle scaled .78 withcolor ink;
+  else:
+    fill tb withcolor white;
+    draw tb withpen pencircle scaled .70 withcolor ink;
+  fi;
+
+  % Cipher element text inside tile.
+  centerOnBaseline(textext("\figCode{" & code[i] & "}"),
+    tileMid[i], codeBase, if i = 6: subInk elseif (i = 2) or (i = 3): slateInk else: ink fi);
+
+  % Short crisp stem linking a cipher element to its reading.
+  draw brush((tileMid[i], tileYBot - 1.2) -- (tileMid[i], readBase + 9.2))(
+    .46 + .10sind(180offsetPathLength)) withcolor stemInk;
+
+  % Plaintext reading in bold Courier (empty set for null).
+  if i = 6:
+    centerOnBaseline(btex \figNull etex,
+      tileMid[i], readBase - 0.3, subInk);
+  else:
+    centerOnBaseline(textext("\figRead{" & reading[i] & "}"),
+      tileMid[i], readBase, if (i = 2) or (i = 3): slateInk else: ink fi);
+  fi;
+endfor;
+
+% Clean upright callouts directly below the readings row.
+numeric hLeft, hRight, calloutY;
+hLeft    := tileMid[2] - 4.0;
+hRight   := tileMid[3] + 4.0;
+calloutY := 112.2;
+draw (hLeft, calloutY + 1.8) -- (hLeft, calloutY) -- (hRight, calloutY) -- (hRight, calloutY + 1.8)
+  withpen pencircle scaled .70 withcolor slateInk;
+draw btex \figSub{\bfseries homophones} etex shifted (4, 101.2) withcolor slateInk;
+
+% 2) Null legend positioned cleanly below empty-set symbol without crowding neighbors.
+centerOnBaseline(btex \figSub{null (no text)} etex, tileMid[6], 101.2, subInk);
+
+% 3) Bracket under 17 | 5 | 94 tying visually into Band 3.
+numeric sLeft, sRight;
+sLeft  := tileLeft[8] + 1.0;
+sRight := tileLeft[10] + tileW[10] - 1.0;
+draw (sLeft, calloutY + 1.8) -- (sLeft, calloutY) -- (sRight, calloutY) -- (sRight, calloutY + 1.8)
+  withpen pencircle scaled .70 withcolor subInk;
+rightOnBaseline(btex \figSub{see below} etex, 214, 101.2, subInk);
+
+% =========================================================================
+% Hairline separator
+% =========================================================================
+draw (4, 92.0) -- (214, 92.0) withpen pencircle scaled .60 withcolor ruleGray;
+
+% =========================================================================
+% BAND 3: Competing segmentations of 17594
+% =========================================================================
+draw btex \figHead{Segmentations of \texttt{17594}} etex shifted (4, 78.5) withcolor ink;
+rightOnBaseline(btex \figSub{\bfseries shaded = match} etex, 214, 78.5, slateInk);
+
+% Tight 5-digit aligned grid for 1, 7, 5, 9, 4 so paired digits stay cohesive
+% inside each box while both rows share identical horizontal digit columns.
+numeric gx[], gPitch, padX, boxH;
+gPitch := 10.0;
+padX   := 4.0;
+boxH   := 16.4;
+for d = 0 upto 4:
+  gx[d] := 73.0 + d * gPitch;
+endfor;
+
+% Column centers for the three underlined readings.
+numeric rx[];
+rx[1] := 148;
+rx[2] := 171;
+rx[3] := 194;
+
+vardef drawSplitRow(expr baseY, labelStr, bOneE, bTwoS, bTwoE, bThreeS,
+                    rOne, rTwo, rThree, isIntended) =
+  save yBot, yTop, cBase, bPath, rBox, hw, col;
+  numeric yBot, yTop, cBase, hw;
+  path bPath;
+  picture rBox;
+  color col;
+
+  yBot  := baseY;
+  yTop  := baseY + boxH;
+  cBase := baseY + 4.9;
+
+  % Row label on left.
+  draw textext("\figRow{" & labelStr & "}") shifted (4, cBase)
+    withcolor if isIntended: ink else: subInk fi;
+
+  % Cipher element 1: [17] -- identical boundaries & reading ("d") in both segmentations.
+  bPath := roundBox(gx[0] - padX, yBot, gx[bOneE] + padX, yTop, 1.8);
+  fill bPath withcolor matchTint;
+  draw bPath withpen pencircle scaled .86 withcolor slateInk;
+
+  % Cipher element 2: [5] or [59].
+  bPath := roundBox(gx[bTwoS] - padX, yBot, gx[bTwoE] + padX, yTop, 1.8);
+  fill bPath withcolor white;
+  draw bPath withpen pencircle scaled .72 withcolor ink;
+
+  % Cipher element 3: [94] or [4].
+  bPath := roundBox(gx[bThreeS] - padX, yBot, gx[4] + padX, yTop, 1.8);
+  fill bPath withcolor white;
+  draw bPath withpen pencircle scaled .72 withcolor ink;
+
+  % Draw the 5 digits on their exact shared columns.
+  centerOnBaseline(btex \figSplitCode{1} etex, gx[0], cBase, slateInk);
+  centerOnBaseline(btex \figSplitCode{7} etex, gx[1], cBase, slateInk);
+  centerOnBaseline(btex \figSplitCode{5} etex, gx[2], cBase, ink);
+  centerOnBaseline(btex \figSplitCode{9} etex, gx[3], cBase, ink);
+  centerOnBaseline(btex \figSplitCode{4} etex, gx[4], cBase, ink);
+
+  % Clean high-contrast arrow from segmentation to readings.
+  ahlength := 3.8; ahangle := 26;
+  drawarrow (gx[4] + padX + 4.0, baseY + 0.5*boxH)
+         -- (rx[1] - 11.5, baseY + 0.5*boxH)
+    withpen pencircle scaled .78 withcolor ink;
+
+  % Readings (bold Courier, spaced and underlined per group; first group shaded).
+  string rd[];
+  rd[1] := rOne; rd[2] := rTwo; rd[3] := rThree;
+  for g = 1 upto 3:
+    rBox := textext("\figSplitCode{" & rd[g] & "}");
+    hw   := 0.5 * (xpart urcorner rBox - xpart llcorner rBox);
+    col  := if g = 1: slateInk else: ink fi;
+    if g = 1:
+      fill roundBox(rx[g] - hw - 3.0, yBot + 0.8, rx[g] + hw + 3.0, yTop - 0.8, 1.6)
+        withcolor matchTint;
+      draw roundBox(rx[g] - hw - 3.0, yBot + 0.8, rx[g] + hw + 3.0, yTop - 0.8, 1.6)
+        withpen pencircle scaled .62 withcolor slateInk;
+    fi;
+    centerOnBaseline(rBox, rx[g], cBase, col);
+    draw (rx[g] - hw - 0.4, cBase - 2.1) -- (rx[g] + hw + 0.4, cBase - 2.1)
+      withpen pencircle scaled .78 withcolor col;
+  endfor;
+enddef;
+
+% Row 1: Intended    [17] [5] [94]  ->  d  aw  n
+drawSplitRow(47.0, "Intended",    1, 2, 2, 3, "d", "aw", "n", true);
+
+% Row 2: Alternative [17] [59] [4]  ->  d  m  t
+drawSplitRow(21.5, "Alternative", 1, 2, 3, 4, "d", "m",  "t", false);
+
+% High-contrast upright bottom guide aligning with the rows.
+draw btex \figSub{Only \texttt{\bfseries 17}\,$\to$\,\texttt{\bfseries d} keeps its boundaries and reading.} etex
+  shifted (4, 6.0) withcolor subInk;
+
+setbounds currentpicture to sheet;
+endfig;
+\end{mplibcode}
+\end{document}

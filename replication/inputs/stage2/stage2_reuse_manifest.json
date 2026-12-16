@@ -1,0 +1,275 @@
+{
+  "reused_count": 19,
+  "reused_receipts": [
+    {
+      "arm": "joint_em",
+      "inventory_hash": "670d4a2c1569fce5a5f1137ec828a3eb9aa556f14cd436ec245a09e3d9bf1562",
+      "job_blob_sha256": "45a131d43976265d58cae35bb8e75b86522649a2fb13ec443da0fac360014fe5",
+      "job_id": "g_a_l1_k101",
+      "manuscript_targets": [
+        "T2_A",
+        "E1",
+        "FigE1"
+      ],
+      "policy_hash": "dea6604b7a9f7fb3441edfa2d312f32882978600832bc72059c0bdae7eab6a10",
+      "regime": "lampeter_a1",
+      "relative_path": "replication/inputs/reused/synthetic/jobs/g_a_l1_k101.json",
+      "source_suite": "pilot"
+    },
+    {
+      "arm": "joint_em",
+      "inventory_hash": "670d4a2c1569fce5a5f1137ec828a3eb9aa556f14cd436ec245a09e3d9bf1562",
+      "job_blob_sha256": "857d656e4e67c13290938633031cc1f30dbee969dd847e41b94d0f046836ffb9",
+      "job_id": "g_a_l3_k101",
+      "manuscript_targets": [
+        "T2_A",
+        "E1"
+      ],
+      "policy_hash": "96ab6ac81cf91ca197a8719eba0b29c8405ce5bc897e5b04942a605157e35183",
+      "regime": "lampeter_a2",
+      "relative_path": "replication/inputs/reused/synthetic/jobs/g_a_l3_k101.json",
+      "source_suite": "pilot"
+    },
+    {
+      "arm": "joint_em",
+      "inventory_hash": "2c433e0f9dd3194ea55a2e0de0d2fed39505200ef8fbcf38a18616be8f7e43ab",
+      "job_blob_sha256": "d41dbe8e268880fc5c3ff92f7114d6201f7418958b20038f5dfde26042b2b1f5",
+      "job_id": "g_a_l4_k106",
+      "manuscript_targets": [
+        "T2_A",
+        "E1"
+      ],
+      "policy_hash": "3bda5ffeb3d1df1a70d6f80063a74961b58974f71077a4f0e388d69fdc78fa40",
+      "regime": "lampeter_null0",
+      "relative_path": "replication/inputs/reused/synthetic/jobs/g_a_l4_k106.json",
+      "source_suite": "pilot"
+    },
+    {
+      "arm": "sp_unigram_mdl",
+      "inventory_hash": "2c433e0f9dd3194ea55a2e0de0d2fed39505200ef8fbcf38a18616be8f7e43ab",
+      "job_blob_sha256": "15d929a59563db90d511ccf35476cea61499b50cef69484fb69cbeee76ee8132",
+      "job_id": "g_a_l4_seg_k106",
+      "manuscript_targets": [
+        "T2_A",
+        "E1"
+      ],
+      "policy_hash": "417554fabc9c8b7818954d8869c2d30d832e43ed8b1a9f45fa38fc826d33bd59",
+      "regime": "lampeter_null0",
+      "relative_path": "replication/inputs/reused/synthetic/jobs/g_a_l4_seg_k106.json",
+      "source_suite": "pilot"
+    },
+    {
+      "arm": "joint_em",
+      "inventory_hash": "2c433e0f9dd3194ea55a2e0de0d2fed39505200ef8fbcf38a18616be8f7e43ab",
+      "job_blob_sha256": "3b8023ba8dd6a034435bf6d61ff739a4ae7c7a252f8471078b6fe5c69e71e241",
+      "job_id": "g_a_l5_k101",
+      "manuscript_targets": [
+        "T2_A",
+        "E1",
+        "FigE1"
+      ],
+      "policy_hash": "13968c5ba40188b21150d303e50c342160a7ed7103b0c45ded53f9d15184b2e4",
+      "regime": "lampeter_null15",
+      "relative_path": "replication/inputs/reused/synthetic/jobs/g_a_l5_k101.json",
+      "source_suite": "pilot"
+    },
+    {
+      "arm": "joint_em",
+      "inventory_hash": "2c433e0f9dd3194ea55a2e0de0d2fed39505200ef8fbcf38a18616be8f7e43ab",
+      "job_blob_sha256": "ff7379f77285c7d3f27bb163cb7ec66cdf3b10c731e71ec26322caa0c44fe099",
+      "job_id": "g_a_l5_k106",
+      "manuscript_targets": [
+        "T2_A",
+        "E1",
+        "FigE1"
+      ],
+      "policy_hash": "2249edbc102def2e2943efb854d8fe8d37a836f82b503506df47219eeceded78",
+      "regime": "lampeter_null15",
+      "relative_path": "replication/inputs/reused/synthetic/jobs/g_a_l5_k106.json",
+      "source_suite": "pilot"
+    },
+    {
+      "arm": "sp_unigram_mdl",
+      "inventory_hash": "2c433e0f9dd3194ea55a2e0de0d2fed39505200ef8fbcf38a18616be8f7e43ab",
+      "job_blob_sha256": "44e2ba6275b783f6fbaf72cbe0c7c9a3a82995b132dec90b27b081e96a31b934",
+      "job_id": "g_a_l5_seg_k106",
+      "manuscript_targets": [
+        "T2_A",
+        "E1"
+      ],
+      "policy_hash": "153affcdb40d98969133f4e584d03521aa5b83762de7b89a58f97385eb412bd9",
+      "regime": "lampeter_null15",
+      "relative_path": "replication/inputs/reused/synthetic/jobs/g_a_l5_seg_k106.json",
+      "source_suite": "pilot"
+    },
+    {
+      "arm": "joint_em",
+      "inventory_hash": "670d4a2c1569fce5a5f1137ec828a3eb9aa556f14cd436ec245a09e3d9bf1562",
+      "job_blob_sha256": "367e0c2391fad3221ddaf3cefb3885a6235f3b7885e6a455458cd039f3196a94",
+      "job_id": "g_a_g48_k201",
+      "manuscript_targets": [
+        "T2_A",
+        "E1"
+      ],
+      "policy_hash": "d40395d737c6af48a34d8f953f706991046c1a544a40aca343c26cca6a9a7496",
+      "regime": "germanc_48",
+      "relative_path": "replication/inputs/reused/synthetic/jobs/g_a_g48_k201.json",
+      "source_suite": "pilot"
+    },
+    {
+      "arm": "joint_em",
+      "inventory_hash": "670d4a2c1569fce5a5f1137ec828a3eb9aa556f14cd436ec245a09e3d9bf1562",
+      "job_blob_sha256": "97d9e2bac0e6142e52e8584d1e51319eda68b99a6b3f1e182f9745c647f3fc02",
+      "job_id": "g_a_g122_k201",
+      "manuscript_targets": [
+        "T2_A",
+        "E1"
+      ],
+      "policy_hash": "d40395d737c6af48a34d8f953f706991046c1a544a40aca343c26cca6a9a7496",
+      "regime": "germanc_122",
+      "relative_path": "replication/inputs/reused/synthetic/jobs/g_a_g122_k201.json",
+      "source_suite": "pilot"
+    },
+    {
+      "arm": "joint_em_kp1",
+      "inventory_hash": "e5ecb1e972a6774dcad464bb14a7ad10a127f4a43bc18b9ff92d117a4d216e1e",
+      "job_blob_sha256": "23c1d727680285c8935e155b7aa896207333ff9ca785adb8594c483953d1faf2",
+      "job_id": "b1_bazin_p1",
+      "manuscript_targets": [
+        "T2_B",
+        "E2"
+      ],
+      "policy_hash": "b216439e71db26f642a0a8c9ac0e9970a12b28ea9706452b8057d03d172e6749",
+      "regime": "bazin",
+      "relative_path": "replication/inputs/reused/archival/jobs/b1_bazin_p1.json",
+      "source_suite": "stage1"
+    },
+    {
+      "arm": "joint_em_kp4",
+      "inventory_hash": "8402d05c4d5c4b35b4db63b15b3ce0b572fc4137be438641f9de852be8554caf",
+      "job_blob_sha256": "13b2f714040980a88c557c537ce93a4f2b958344d62efacb687604c9d09657ec",
+      "job_id": "b1_bazin_p4",
+      "manuscript_targets": [
+        "E2"
+      ],
+      "policy_hash": "747b6fcdb3f3f93bbc850876dc68ae4b941ee6344a5d900b86c416c06daf195d",
+      "regime": "bazin",
+      "relative_path": "replication/inputs/reused/archival/jobs/b1_bazin_p4.json",
+      "source_suite": "stage1"
+    },
+    {
+      "arm": "joint_em_kp1",
+      "inventory_hash": "e5ecb1e972a6774dcad464bb14a7ad10a127f4a43bc18b9ff92d117a4d216e1e",
+      "job_blob_sha256": "02357a1891b716b5b9bc490f7d4ec5822f5f3645c3ecd179d9fbe4e47ab5b18f",
+      "job_id": "b1_r5488_p1",
+      "manuscript_targets": [
+        "T2_B",
+        "E2"
+      ],
+      "policy_hash": "b216439e71db26f642a0a8c9ac0e9970a12b28ea9706452b8057d03d172e6749",
+      "regime": "sforza_r5488",
+      "relative_path": "replication/inputs/reused/archival/jobs/b1_r5488_p1.json",
+      "source_suite": "stage1"
+    },
+    {
+      "arm": "joint_em_kp4",
+      "inventory_hash": "33e236edf36015125f1c9710c17558b104043f152b8644f0e8292a4d48636ef7",
+      "job_blob_sha256": "ea508a429984aa8685b2a50d7b3ad468964c3d748227d8f8fc3ccddef25ecf1c",
+      "job_id": "b1_r5488_p4",
+      "manuscript_targets": [
+        "E2"
+      ],
+      "policy_hash": "747b6fcdb3f3f93bbc850876dc68ae4b941ee6344a5d900b86c416c06daf195d",
+      "regime": "sforza_r5488",
+      "relative_path": "replication/inputs/reused/archival/jobs/b1_r5488_p4.json",
+      "source_suite": "stage1"
+    },
+    {
+      "arm": "joint_em_kp1",
+      "inventory_hash": "e5ecb1e972a6774dcad464bb14a7ad10a127f4a43bc18b9ff92d117a4d216e1e",
+      "job_blob_sha256": "ecf8489ad85ab93342de505d275a2f6744082beffa8548d1335d19eae3911983",
+      "job_id": "b1_r5579_p1",
+      "manuscript_targets": [
+        "T2_B",
+        "E2"
+      ],
+      "policy_hash": "b216439e71db26f642a0a8c9ac0e9970a12b28ea9706452b8057d03d172e6749",
+      "regime": "sforza_r5579",
+      "relative_path": "replication/inputs/reused/archival/jobs/b1_r5579_p1.json",
+      "source_suite": "stage1"
+    },
+    {
+      "arm": "joint_em_kp4",
+      "inventory_hash": "33e236edf36015125f1c9710c17558b104043f152b8644f0e8292a4d48636ef7",
+      "job_blob_sha256": "c4d0bca281c16756e7600f1e5ce63aaf508f69cdf2447969e4169c279b7ae94f",
+      "job_id": "b1_r5579_p4",
+      "manuscript_targets": [
+        "E2"
+      ],
+      "policy_hash": "747b6fcdb3f3f93bbc850876dc68ae4b941ee6344a5d900b86c416c06daf195d",
+      "regime": "sforza_r5579",
+      "relative_path": "replication/inputs/reused/archival/jobs/b1_r5579_p4.json",
+      "source_suite": "stage1"
+    },
+    {
+      "arm": "joint_em_primary_s0",
+      "inventory_hash": "33e236edf36015125f1c9710c17558b104043f152b8644f0e8292a4d48636ef7",
+      "job_blob_sha256": "41f8e059de6f7f15c66b66d90f55ea6aa1247b9812f8b91b00f17f4056d2821a",
+      "job_id": "b1_ceva_44_hi_s0",
+      "manuscript_targets": [
+        "T2_B",
+        "E2",
+        "E4_PkgD"
+      ],
+      "policy_hash": "c221602baf0001a878a1c3893c824689afef92d40daab4adfaf3ee306215e18a",
+      "regime": "ceva",
+      "relative_path": "replication/inputs/reused/archival/jobs/b1_ceva_44_hi_s0.json",
+      "source_suite": "stage1"
+    },
+    {
+      "arm": "joint_em_seed2_s11",
+      "inventory_hash": "33e236edf36015125f1c9710c17558b104043f152b8644f0e8292a4d48636ef7",
+      "job_blob_sha256": "2ba44525925c1901a796b6df731f3f32bd85e1277c339beb924611fcd3579bc8",
+      "job_id": "b1_ceva_44_hi_s11",
+      "manuscript_targets": [
+        "T2_B",
+        "E2",
+        "Fig4"
+      ],
+      "policy_hash": "aae2aeb950edc25217e453c95c05ace7b0b699fb59bc8729eb2a41169f38eecc",
+      "regime": "ceva",
+      "relative_path": "replication/inputs/reused/archival/jobs/b1_ceva_44_hi_s11.json",
+      "source_suite": "stage1"
+    },
+    {
+      "arm": "joint_em_primary_s2",
+      "inventory_hash": "33e236edf36015125f1c9710c17558b104043f152b8644f0e8292a4d48636ef7",
+      "job_blob_sha256": "7114540eea01e2670d4d92b2c4dc1bd035d4dbfe4a7bdb1ddf0d16e8abd76997",
+      "job_id": "b1_acc_hi_s2",
+      "manuscript_targets": [
+        "T2_B",
+        "E2",
+        "E4_PkgD"
+      ],
+      "policy_hash": "c53e0632a43398496d29cfec780f9fec094232f4be9822b2556594c0365fba6c",
+      "regime": "acciaiuoli_1757",
+      "relative_path": "replication/inputs/reused/archival/jobs/b1_acc_hi_s2.json",
+      "source_suite": "stage1"
+    },
+    {
+      "arm": "joint_em_seed2_s11",
+      "inventory_hash": "33e236edf36015125f1c9710c17558b104043f152b8644f0e8292a4d48636ef7",
+      "job_blob_sha256": "d856298044a8d147f9760ec78af9859d9f92b66634da51ebcab6064a6d45fd82",
+      "job_id": "b1_acc_hi_s11",
+      "manuscript_targets": [
+        "T2_B",
+        "E2"
+      ],
+      "policy_hash": "b2464727fbc975c64451b62ffcf97e8a0a0647b59cad7fee192d1748d855845a",
+      "regime": "acciaiuoli_1757",
+      "relative_path": "replication/inputs/reused/archival/jobs/b1_acc_hi_s11.json",
+      "source_suite": "stage1"
+    }
+  ],
+  "schema": "v2_stage2_optiona_reuse_manifest_v1"
+}

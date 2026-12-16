@@ -1,0 +1,429 @@
+% Search and text length diagnostics for Sections 6.2 and 6.3. Build with LuaLaTeX.
+% Rebuild the numerical blocks with export_unified_v2_paper.py.
+\RequirePackage{fix-cm}
+\documentclass[border=0pt]{standalone}
+\usepackage{fontspec}
+\usepackage{luamplib}
+\mplibsetformat{metafun}
+\mplibnumbersystem{double}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf]
+\newcommand{\figHead}[1]{{\fontsize{11.6}{13}\selectfont\bfseries #1}}
+\newcommand{\figLabel}[1]{{\fontsize{10.7}{12.5}\selectfont #1}}
+
+\begin{document}
+\begin{mplibcode}
+% Use shape and position as well as color to distinguish the conditions.
+color ink, slate, green, red, grid, guide, light;
+ink   := (.04, .05, .07);
+slate := (.05, .22, .38);
+green := (.03, .31, .17);
+red   := (.50, .06, .09);
+grid  := (.48, .49, .50);
+guide := (.26, .27, .28);
+light := (.90, .93, .95);
+
+vardef centered(expr pic, x, y) =
+  draw pic shifted (x - xpart center pic, y) withcolor ink;
+enddef;
+
+vardef alignedRight(expr pic, x, y) =
+  draw pic shifted (x - xpart urcorner pic, y - ypart center pic) withcolor ink;
+enddef;
+
+vardef verticalLabel(expr x, y) =
+  save pic;
+  picture pic;
+  pic := btex \figLabel{\bfseries Exact accuracy (\%)} etex rotated 90;
+  draw pic shifted ((x, y) - center pic) withcolor ink;
+enddef;
+
+vardef guideLine(expr xL, xR, y) =
+  draw (xL, y) -- (xR, y) dashed withdots scaled .60
+    withpen pencircle scaled .55 withcolor grid;
+enddef;
+
+vardef axes(expr xL, xR, yL, yH) =
+  draw (xL,yH) -- (xL,yL) -- (xR,yL) withpen pencircle scaled .75 withcolor ink;
+enddef;
+
+vardef tick(expr x, y, pic) =
+  draw (x,y) -- (x,y-2.5) withpen pencircle scaled .70 withcolor ink;
+  centered(pic,x,y-12.7);
+enddef;
+
+beginfig(1);
+numeric W, H, bottomY, topY, groupL[], groupR[], midX[];
+W := 454; H := 254;
+bottomY := 91; topY := 186;
+groupL[6] := 36; groupR[6] := 151;
+groupL[2] := 168; groupR[2] := 286;
+groupL[0] := 317; groupR[0] := 452;
+fill unitsquare xscaled W yscaled H withcolor white;
+draw (293,3) -- (293,H-4) withpen pencircle scaled .55 withcolor grid;
+
+% A common vertical scale makes test accuracy directly comparable.
+vardef scoreX(expr order, value) =
+  groupL[order] + (if order=6: (value+.34)/.39 else: (value+.096)/.162 fi)
+    * (groupR[order] - groupL[order])
+enddef;
+vardef accuracyY(expr pct) = bottomY + (topY-bottomY)*pct/100 enddef;
+
+centered(btex \figHead{(a) 100 random starts per language model} etex,147,H-11);
+centered(btex \figHead{(b) Repetition and homophony} etex,375,H-11);
+verticalLabel(7,.5*(topY+bottomY));
+numeric leftX, rightX, yCoord;
+for order = 6, 2, 0:
+  leftX := groupL[order]; rightX := groupR[order];
+  midX[order] := .5*(leftX+rightX);
+  if order > 0:
+    fill (scoreX(order,0),bottomY-4.5)--(rightX,bottomY-4.5)--(rightX,topY)
+      --(scoreX(order,0),topY)--cycle withcolor light;
+    draw (scoreX(order,0),bottomY-4.5)--(scoreX(order,0),topY)
+      dashed evenly scaled .72 withpen pencircle scaled .9 withcolor guide;
+  fi;
+  for pct = 0, 25, 50, 75, 100:
+    yCoord := accuracyY(pct);
+    guideLine(leftX,rightX,yCoord);
+    if order<>2:
+      alignedRight(textext("\figLabel{" & decimal(pct) & "}"),leftX-4,yCoord);
+    fi;
+  endfor;
+  axes(leftX,rightX,bottomY-4.5,topY);
+endfor;
+
+% Panel (a). Both horizontal axes measure differences in lower bounds.
+tick(scoreX(6,-.30),bottomY-4.5,btex \figLabel{−0.30} etex);
+tick(scoreX(6,-.20),bottomY-4.5,btex \figLabel{−0.20} etex);
+tick(scoreX(6,-.10),bottomY-4.5,btex \figLabel{−0.10} etex);
+tick(scoreX(6,0),bottomY-4.5,btex \figLabel{0} etex);
+tick(scoreX(2,-.08),bottomY-4.5,btex \figLabel{−0.08} etex);
+tick(scoreX(2,-.04),bottomY-4.5,btex \figLabel{−0.04} etex);
+tick(scoreX(2,0),bottomY-4.5,btex \figLabel{0} etex);
+tick(scoreX(2,.04),bottomY-4.5,btex \figLabel{+0.04} etex);
+centered(btex \figLabel{\bfseries Lower bound relative to the true key (bits per glyph)} etex,155,60);
+
+% Translucent circles retain the original positions, including repeated values.
+vardef pointAt(expr order, xv, yv) =
+  save pt, col;
+  pair pt; color col;
+  pt := (scoreX(order,xv),accuracyY(yv));
+  col := if order=6: green else: slate fi;
+  fill fullcircle scaled 3.65 shifted pt withcolor col withtransparency (1,.42);
+  draw fullcircle scaled 3.65 shifted pt withpen pencircle scaled .49 withcolor col;
+enddef;
+
+% Begin data: scatter
+pointAt(6,-0.251867692439900,15.400); % 0
+pointAt(6,-0.207276137495015,14.900); % 1
+pointAt(6,-0.189621157606766,17.800); % 2
+pointAt(6,-0.182118826352390,17.700); % 3
+pointAt(6,-0.208980307577701,14.900); % 4
+pointAt(6,-0.166671194132801,15.800); % 5
+pointAt(6,0.020840819485922,98.900); % 6
+pointAt(6,-0.194694292977127,14.700); % 7
+pointAt(6,-0.207329079329949,15.400); % 8
+pointAt(6,-0.155274543977557,17.300); % 9
+pointAt(6,-0.234436837743362,16.600); % 10
+pointAt(6,-0.196848637452536,16.900); % 11
+pointAt(6,-0.203422184948008,15.800); % 12
+pointAt(6,-0.180133763478608,16.600); % 13
+pointAt(6,-0.232516737459683,17.500); % 14
+pointAt(6,-0.265591510174637,14.600); % 15
+pointAt(6,-0.167411692842304,14.900); % 16
+pointAt(6,-0.211461759373268,20.900); % 17
+pointAt(6,-0.161851897218503,18.700); % 18
+pointAt(6,-0.202716634931410,16.300); % 19
+pointAt(6,-0.210141890770128,15.200); % 20
+pointAt(6,0.020815229744040,98.900); % 21
+pointAt(6,-0.165363620605340,15.300); % 22
+pointAt(6,0.019262508006878,98.900); % 23
+pointAt(6,0.020962135884771,98.900); % 24
+pointAt(6,-0.183340722637831,19.900); % 25
+pointAt(6,-0.098105295626686,79.200); % 26
+pointAt(6,-0.187834335691027,15.500); % 27
+pointAt(6,-0.188960177775659,16.300); % 28
+pointAt(6,-0.221161795482298,15.000); % 29
+pointAt(6,-0.225953681766610,27.600); % 30
+pointAt(6,-0.196582086872090,21.300); % 31
+pointAt(6,-0.211935686027996,15.400); % 32
+pointAt(6,-0.241217015022279,15.900); % 33
+pointAt(6,-0.209281007931617,15.600); % 34
+pointAt(6,-0.185831850095734,15.800); % 35
+pointAt(6,0.018066470249071,98.900); % 36
+pointAt(6,-0.236001550161270,16.300); % 37
+pointAt(6,0.020804910676402,98.800); % 38
+pointAt(6,-0.187770867831447,16.900); % 39
+pointAt(6,-0.240067015965884,22.000); % 40
+pointAt(6,0.020955966237721,98.800); % 41
+pointAt(6,0.018566032977941,98.900); % 42
+pointAt(6,-0.193572720826905,14.700); % 43
+pointAt(6,-0.203658580099130,16.400); % 44
+pointAt(6,-0.267659797287863,19.700); % 45
+pointAt(6,-0.216617565837738,31.100); % 46
+pointAt(6,0.020496780690888,98.900); % 47
+pointAt(6,-0.169252386847585,23.700); % 48
+pointAt(6,-0.194034320539088,18.600); % 49
+pointAt(6,-0.161298485172694,17.200); % 50
+pointAt(6,-0.259378674787512,15.100); % 51
+pointAt(6,-0.193360846013471,16.500); % 52
+pointAt(6,-0.174654803571169,23.600); % 53
+pointAt(6,-0.246578386347754,19.000); % 54
+pointAt(6,-0.181122203713054,16.000); % 55
+pointAt(6,-0.262330083704432,17.700); % 56
+pointAt(6,-0.175610376421804,16.700); % 57
+pointAt(6,-0.165510863993735,17.100); % 58
+pointAt(6,-0.246605191670654,16.800); % 59
+pointAt(6,-0.166539021136359,18.200); % 60
+pointAt(6,0.012053361675715,98.200); % 61
+pointAt(6,-0.254941246369269,21.000); % 62
+pointAt(6,-0.217686144263082,14.700); % 63
+pointAt(6,0.020827510917361,98.900); % 64
+pointAt(6,-0.203232120694234,44.000); % 65
+pointAt(6,-0.247494181897728,15.300); % 66
+pointAt(6,-0.182204054101209,16.000); % 67
+pointAt(6,-0.224362940409616,15.300); % 68
+pointAt(6,-0.188360286849848,15.000); % 69
+pointAt(6,-0.185087296376073,23.600); % 70
+pointAt(6,-0.209850026200241,15.300); % 71
+pointAt(6,-0.234096300091594,20.900); % 72
+pointAt(6,-0.166032640024068,20.900); % 73
+pointAt(6,-0.220564659558828,16.000); % 74
+pointAt(6,-0.186905915826855,17.900); % 75
+pointAt(6,-0.160261948705356,15.300); % 76
+pointAt(6,-0.239332391658295,17.800); % 77
+pointAt(6,-0.292202895167369,19.600); % 78
+pointAt(6,0.017669355177083,98.900); % 79
+pointAt(6,-0.301685076760655,17.000); % 80
+pointAt(6,-0.212087345175587,15.600); % 81
+pointAt(6,-0.223277987358037,17.100); % 82
+pointAt(6,-0.215163623526542,19.100); % 83
+pointAt(6,-0.183016018513362,23.800); % 84
+pointAt(6,-0.226683209136032,14.600); % 85
+pointAt(6,0.017776894003526,99.000); % 86
+pointAt(6,-0.168451063623526,20.600); % 87
+pointAt(6,-0.192308996035822,29.100); % 88
+pointAt(6,-0.194681570039089,18.100); % 89
+pointAt(6,-0.203962657547626,16.500); % 90
+pointAt(6,-0.186792616926718,18.400); % 91
+pointAt(6,-0.175938439664113,19.000); % 92
+pointAt(6,-0.196837587831538,16.000); % 93
+pointAt(6,-0.205198961039130,17.700); % 94
+pointAt(6,-0.184363158157090,17.000); % 95
+pointAt(6,-0.041913800687642,93.700); % 96
+pointAt(6,-0.219657436461627,17.800); % 97
+pointAt(6,-0.189372701803635,23.300); % 98
+pointAt(6,-0.255617149342664,15.700); % 99
+pointAt(2,-0.038989035390513,17.000); % 0
+pointAt(2,-0.006822590326825,20.000); % 1
+pointAt(2,-0.042243803828864,17.800); % 2
+pointAt(2,-0.002108779317741,19.700); % 3
+pointAt(2,-0.011968716827348,16.500); % 4
+pointAt(2,-0.002698668538007,16.800); % 5
+pointAt(2,0.034666786821631,75.100); % 6
+pointAt(2,-0.036906456677300,20.000); % 7
+pointAt(2,-0.014565060740371,16.300); % 8
+pointAt(2,-0.002992682015457,17.500); % 9
+pointAt(2,-0.020082622250895,36.600); % 10
+pointAt(2,-0.051132125966076,21.100); % 11
+pointAt(2,-0.000384213382559,24.100); % 12
+pointAt(2,-0.024801165870484,27.900); % 13
+pointAt(2,-0.042728036069914,16.100); % 14
+pointAt(2,-0.045313986531715,15.000); % 15
+pointAt(2,-0.003072691135583,17.200); % 16
+pointAt(2,-0.015212291134920,27.400); % 17
+pointAt(2,-0.039450351493041,18.600); % 18
+pointAt(2,0.057969230886941,84.500); % 19
+pointAt(2,-0.004974363763282,17.400); % 20
+pointAt(2,0.018200059558460,54.500); % 21
+pointAt(2,-0.078924337286567,15.900); % 22
+pointAt(2,-0.002544314816961,44.900); % 23
+pointAt(2,-0.034728974383552,15.400); % 24
+pointAt(2,-0.019576183563737,24.500); % 25
+pointAt(2,-0.049581862971648,19.000); % 26
+pointAt(2,-0.038877569651903,16.100); % 27
+pointAt(2,-0.014550453592621,16.200); % 28
+pointAt(2,-0.014224525827318,17.200); % 29
+pointAt(2,-0.000268596736172,15.000); % 30
+pointAt(2,0.000631605680019,31.100); % 31
+pointAt(2,-0.038157445469443,24.300); % 32
+pointAt(2,-0.048298235999034,21.300); % 33
+pointAt(2,-0.042264195781291,19.000); % 34
+pointAt(2,-0.024440096922441,17.600); % 35
+pointAt(2,0.052307159564866,85.100); % 36
+pointAt(2,-0.002396591746040,15.100); % 37
+pointAt(2,-0.024892098848372,29.700); % 38
+pointAt(2,-0.013813346114912,16.700); % 39
+pointAt(2,-0.042737009208398,21.300); % 40
+pointAt(2,0.055204079242922,85.800); % 41
+pointAt(2,0.004618020550958,61.400); % 42
+pointAt(2,-0.070542431760822,21.500); % 43
+pointAt(2,-0.023348721177593,16.200); % 44
+pointAt(2,-0.004174253169013,17.500); % 45
+pointAt(2,-0.007420093081827,29.600); % 46
+pointAt(2,-0.020497169368502,16.800); % 47
+pointAt(2,-0.001283427896363,42.700); % 48
+pointAt(2,-0.013853626074174,36.100); % 49
+pointAt(2,-0.046249584381724,28.600); % 50
+pointAt(2,-0.027680625447139,18.100); % 51
+pointAt(2,-0.017892003366541,24.500); % 52
+pointAt(2,-0.013246212150857,17.700); % 53
+pointAt(2,-0.003936786763829,37.200); % 54
+pointAt(2,-0.005587155893509,35.600); % 55
+pointAt(2,-0.056896634665091,16.100); % 56
+pointAt(2,0.038588971876724,81.700); % 57
+pointAt(2,-0.010688577752526,18.300); % 58
+pointAt(2,-0.007179892147499,22.300); % 59
+pointAt(2,-0.023207018469098,19.500); % 60
+pointAt(2,-0.004276880050417,39.700); % 61
+pointAt(2,-0.052376609109218,21.300); % 62
+pointAt(2,-0.015800167462807,16.000); % 63
+pointAt(2,0.007592676008375,58.900); % 64
+pointAt(2,-0.050374138374687,17.200); % 65
+pointAt(2,-0.033522761133760,16.900); % 66
+pointAt(2,-0.029489700069683,20.300); % 67
+pointAt(2,-0.008613355165648,32.900); % 68
+pointAt(2,-0.002016993937947,15.000); % 69
+pointAt(2,-0.084036620311155,27.400); % 70
+pointAt(2,-0.017495084641793,19.100); % 71
+pointAt(2,-0.052420203718672,27.600); % 72
+pointAt(2,0.024321066873429,74.700); % 73
+pointAt(2,-0.004035226262840,18.000); % 74
+pointAt(2,0.057227792008533,85.600); % 75
+pointAt(2,-0.007600750889805,17.100); % 76
+pointAt(2,-0.013668076187574,16.100); % 77
+pointAt(2,-0.013977113700914,36.600); % 78
+pointAt(2,-0.033588265635627,27.100); % 79
+pointAt(2,-0.081123719863278,21.600); % 80
+pointAt(2,-0.068117669416050,16.100); % 81
+pointAt(2,-0.005051340784036,15.500); % 82
+pointAt(2,-0.024309603084331,15.200); % 83
+pointAt(2,-0.018759021321011,20.500); % 84
+pointAt(2,-0.026013207741229,15.400); % 85
+pointAt(2,-0.088556105894337,29.500); % 86
+pointAt(2,-0.052536800580898,16.800); % 87
+pointAt(2,-0.010635219926441,17.600); % 88
+pointAt(2,-0.047444298197400,23.300); % 89
+pointAt(2,-0.063408185224338,21.000); % 90
+pointAt(2,-0.005302691248017,11.400); % 91
+pointAt(2,-0.067493466741201,16.600); % 92
+pointAt(2,-0.016733651248598,15.000); % 93
+pointAt(2,-0.021851139443243,23.800); % 94
+pointAt(2,-0.023278222095842,36.200); % 95
+pointAt(2,-0.007745659645959,14.700); % 96
+pointAt(2,-0.009262873797758,22.400); % 97
+pointAt(2,-0.016044089106694,28.200); % 98
+pointAt(2,-0.033882146305218,15.300); % 99
+% End data: scatter
+
+% Summarize all starts above the reference. No arbitrary horizontal threshold.
+vardef callout(expr order, count, message) =
+  save title, fact;
+  picture title, fact;
+  title := textext("\figHead{" & decimal(order) & "-gram LM}");
+  draw title shifted (midX[order]-xpart center title,228.5)
+    withcolor if order=6: green else: slate fi;
+  fact := textext("\figLabel{" & decimal(count) & " outscore the true key}");
+  centered(fact,midX[order],213.3);
+  centered(message,midX[order],197);
+enddef;
+% Begin data: callouts
+callout(6,13,btex \figLabel{All \textbf{98.2--99.0\%} accurate} etex);
+callout(2,11,btex \figLabel{Best \textbf{85.8\%}, none $\geq$ 90\%} etex);
+% End data: callouts
+
+% The same key and initial rates apply to both columns of the paired comparison.
+draw (5,52)--(284,52) withpen pencircle scaled .65 withcolor guide;
+draw btex \figLabel{\bfseries Starting key} etex shifted (7,40) withcolor ink;
+centered(btex \figLabel{\bfseries 6-gram accuracy} etex,117,40);
+centered(btex \figLabel{\bfseries 2-gram accuracy} etex,230,40);
+draw (5,36)--(284,36) withpen pencircle scaled .45 withcolor grid;
+draw btex \figLabel{True key} etex shifted (7,22) withcolor ink;
+draw btex \figLabel{5\% noise} etex shifted (7,6) withcolor ink;
+vardef drift(expr order, noisy, message) =
+  centered(message, if order=6: 117 else: 230 fi, if noisy=0: 22 else: 6 fi);
+enddef;
+% Begin data: drift
+drift(6,0,btex \figLabel{99.7\%\enspace$\to$\enspace\textbf{99.8\%}} etex);
+drift(6,1,btex \figLabel{99.3\%\enspace$\to$\enspace\textbf{99.5\%}} etex);
+drift(2,0,btex \figLabel{99.9\%\enspace$\to$\enspace\textbf{99.9\%}} etex);
+drift(2,1,btex \figLabel{99.9\%\enspace$\to$\enspace\textbf{92.0\%}} etex);
+% End data: drift
+
+% Panel (b). Offset adjacent markers horizontally within each of the five groups.
+numeric slot;
+slot := (groupR[0]-groupL[0])/5;
+vardef posX(expr i) = groupL[0] + (i - .5)*slot enddef;
+centered(btex \figHead{6-gram LM} etex,midX[0],226);
+centered(btex \figLabel{Median exact accuracy (\%)} etex,midX[0],211);
+centered(btex \figLabel{2 or 4 homophones per reading} etex,midX[0],197);
+centered(btex \figLabel{\bfseries Occurrences per type (N/V)} etex,383,60);
+tick(posX(1),bottomY-4.5,btex \figLabel{3} etex);
+tick(posX(2),bottomY-4.5,btex \figLabel{5} etex);
+tick(posX(3),bottomY-4.5,btex \figLabel{6.5} etex);
+tick(posX(4),bottomY-4.5,btex \figLabel{8} etex);
+tick(posX(5),bottomY-4.5,btex \figLabel{20} etex);
+
+vardef suppliedTwo(expr loc) =
+  fill fullcircle scaled 5.2 shifted loc withcolor green;
+enddef;
+vardef suppliedFour(expr loc) =
+  save outline;
+  path outline;
+  outline := unitsquare shifted (-.5,-.5) scaled 4.7 shifted loc;
+  fill outline withcolor white;
+  draw outline withpen pencircle scaled 1.25 withcolor slate;
+enddef;
+vardef hiddenTwo(expr loc) =
+  fill (unitsquare shifted (-.5,-.5) scaled 4.9 rotated 45) shifted loc withcolor ink;
+enddef;
+vardef jumbled(expr loc) =
+  save outline;
+  path outline;
+  outline := ((-3,2.3) -- (3,2.3) -- (0,-3) -- cycle) shifted loc;
+  fill outline withcolor white;
+  draw outline withpen pencircle scaled 1.05 withcolor red;
+enddef;
+
+vardef mark(expr i, kind, med) =
+  save x, pt;
+  numeric x; pair pt;
+  x := posX(i) + (if kind=1: -7.4 elseif kind=2: 0 else: 7.4 fi);
+  pt := (x,accuracyY(med));
+  if kind=1: suppliedTwo(pt);
+  elseif kind=2: suppliedFour(pt);
+  elseif kind=3: hiddenTwo(pt);
+  else: jumbled(pt);
+  fi;
+enddef;
+
+% Begin data: grid
+mark(1,1,11.058823529412);
+mark(2,1,18.000000000000);
+mark(3,1,33.882352941176);
+mark(4,1,87.529411764706);
+mark(5,1,94.470588235294);
+mark(1,2,3.176470588235);
+mark(2,2,0.705882352941);
+mark(3,2,41.529411764706);
+mark(4,2,82.000000000000);
+mark(5,2,94.705882352941);
+mark(2,3,1.411764705882);
+mark(4,3,85.411764705882);
+mark(1,4,3.823529411765);
+mark(3,4,1.941176470588);
+mark(5,4,4.588235294118);
+% End data: grid
+
+draw (300,52)--(451,52) withpen pencircle scaled .65 withcolor guide;
+suppliedTwo((307,43));
+suppliedFour((307,31));
+hiddenTwo((307,19));
+jumbled((307,8));
+draw btex \figLabel{2 with supplied boundaries} etex shifted (316,40) withcolor ink;
+draw btex \figLabel{4 with supplied boundaries} etex shifted (316,28) withcolor ink;
+draw btex \figLabel{2 with hidden boundaries} etex shifted (316,16) withcolor ink;
+draw btex \figLabel{Shuffled ciphertext} etex shifted (316,5) withcolor ink;
+setbounds currentpicture to unitsquare xscaled W yscaled H;
+endfig;
+\end{mplibcode}
+\end{document}

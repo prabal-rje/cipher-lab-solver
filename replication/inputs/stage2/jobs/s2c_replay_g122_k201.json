@@ -1,0 +1,133 @@
+{
+  "allow_nulls": true,
+  "arm": "replay_backfill",
+  "best_dual_gap_sum": 4.928e-05,
+  "best_kkt_gap": 0.06549784,
+  "best_start": 25,
+  "best_start_status": "capped",
+  "boundaries": "codes",
+  "cer": 0.2425,
+  "cer_unread_predictions": 2,
+  "certificate_scope": "uncertified",
+  "code_oov_policy": "reserved",
+  "device": "cuda",
+  "e_steps": 490,
+  "effective_wave_size": 32,
+  "escape_mode": "off",
+  "eval_complete_coverage": true,
+  "eval_decoded_glyphs": 1200,
+  "eval_decoded_steps": 400,
+  "eval_escape_tokens": 0,
+  "eval_mark_tokens": 3,
+  "eval_oov_tokens": 2,
+  "eval_oov_types": 2,
+  "eval_passages_empty": 0,
+  "eval_passages_total": 1,
+  "eval_seen_fallbacks": 0,
+  "eval_unread_tokens": 2,
+  "exact_accuracy": 0.755,
+  "exact_gold_total": 400,
+  "exact_matched": 302,
+  "fit_wall_seconds": 61.749,
+  "gpu_peak_allocated_mb": 846.29,
+  "gpu_peak_reserved_mb": 854.0,
+  "group": "stage2_optiona",
+  "host_peak_rss_mb": 4023.26,
+  "inventory_policy": "native",
+  "job_id": "s2c_replay_g122_k201",
+  "key_seed": 201,
+  "key_token_accuracy": 0.705,
+  "key_type_accuracy": 0.7155,
+  "kind": "group_a",
+  "learned_p_mark": 0.0582,
+  "learned_rho_escape": 0.0,
+  "learned_rho_null_mid": 0.0124,
+  "learned_rho_null_space": 0.0593,
+  "lm_order": 6,
+  "max_code_length": 3,
+  "max_unit_length": 1,
+  "max_updates": 120,
+  "mdl_length_scale": 0.0,
+  "noise_rate_pct": 0,
+  "nonempty_accuracy": 0.755,
+  "nonempty_gold": 400,
+  "nonempty_matched": 302,
+  "null_precision": 0.0,
+  "num_codes": 118,
+  "num_units": 28,
+  "offsets_aligned": true,
+  "ortho_fold": "none",
+  "reference_selector": "german_germanc_100k",
+  "reference_word_count": 100000,
+  "regime": "germanc_122",
+  "regularization": "pr1",
+  "search_seed": 201,
+  "start_kind": "dirichlet",
+  "start_kind_used": "dirichlet",
+  "start_status_counts": {
+    "capped": 64
+  },
+  "starts": 64,
+  "train_complete_coverage": true,
+  "train_objective": -3666.640284,
+  "training_order_resolved": true,
+  "val_bits_per_glyph": 6.932293915472957,
+  "val_bits_per_position": -6.932293915472957,
+  "val_complete_coverage": true,
+  "val_oov_tokens": 4,
+  "val_oov_types": 2,
+  "val_scorable": true,
+  "val_score": -961.0199964645888,
+  "val_scored_positions": 200,
+  "val_seen_fallbacks": 0,
+  "val_smoothing": 1e-06,
+  "wall_seconds": 67.291,
+  "wave": "2c",
+  "worker_wall_seconds": 74.947,
+  "stage2_replay": {
+    "subset_train_curve": [
+      {
+        "budget_k": 1,
+        "primary_metric": 0.2675
+      },
+      {
+        "budget_k": 4,
+        "primary_metric": 0.2675
+      },
+      {
+        "budget_k": 16,
+        "primary_metric": 0.7525
+      },
+      {
+        "budget_k": 32,
+        "primary_metric": 0.755
+      },
+      {
+        "budget_k": 64,
+        "primary_metric": 0.755
+      }
+    ],
+    "subset_val_curve": [
+      {
+        "budget_k": 1,
+        "primary_metric": 0.2675
+      },
+      {
+        "budget_k": 4,
+        "primary_metric": 0.24
+      },
+      {
+        "budget_k": 16,
+        "primary_metric": 0.7525
+      },
+      {
+        "budget_k": 32,
+        "primary_metric": 0.755
+      },
+      {
+        "budget_k": 64,
+        "primary_metric": 0.755
+      }
+    ]
+  }
+}

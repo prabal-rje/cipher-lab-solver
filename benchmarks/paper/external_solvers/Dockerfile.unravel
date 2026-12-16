@@ -1,0 +1,92 @@
+# syntax=docker/dockerfile:1
+# RWTH Aachen UNRAVEL (Nuhn et al., ACL 2013 / EMNLP 2014 / ACL 2014).
+#
+# License notice:
+# UNRAVEL 0.2 uses the non-commercial RWTH UNRAVEL License and requires manual
+# license acceptance at http://www-i6.informatik.rwth-aachen.de/unravel/ before
+# downloading. Do not automate or bypass that form. Place the manually downloaded
+# archive under unravel_helpers/tarballs/ (for example unravel-0.2.tar.gz) before
+# building this image.
+#
+# Compatible with both local Docker and Modal (`modal.Image.from_dockerfile(..., add_python="3.12")`).
+
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Set --build-arg OPENFST_SOURCE_VERSION=1.5.4 if UNRAVEL 0.2 requires C++11 OpenFST 1.5.x
+ARG OPENFST_SOURCE_VERSION=apt
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    autoconf \
+    automake \
+    libtool \
+    pkg-config \
+    cmake \
+    ca-certificates \
+    curl \
+    git \
+    python3 \
+    python3-pip \
+    zlib1g-dev \
+    libbz2-dev \
+    liblzma-dev \
+    libeigen3-dev \
+    libboost-all-dev \
+    libgoogle-glog-dev \
+    libgflags-dev \
+    libgtest-dev \
+    libgmock-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN if [ "${OPENFST_SOURCE_VERSION}" = "apt" ]; then \
+        apt-get update && apt-get install -y --no-install-recommends libfst-dev && \
+        rm -rf /var/lib/apt/lists/*; \
+    else \
+        mkdir -p /tmp/openfst && cd /tmp/openfst && \
+        curl -fSL "https://www.openfst.org/twiki/pub/FST/FstDownload/openfst-${OPENFST_SOURCE_VERSION}.tar.gz" -o openfst.tar.gz && \
+        tar -xzf openfst.tar.gz && cd "openfst-${OPENFST_SOURCE_VERSION}" && \
+        ./configure --prefix=/usr/local --enable-static --enable-shared CXXFLAGS="-O2 -std=gnu++11" && \
+        make -j"$(nproc)" && make install && ldconfig && \
+        rm -rf /tmp/openfst; \
+    fi
+
+# Build and install KenLM (headers, static libraries, and lmplz/build_binary for historical LMs)
+RUN git clone --depth 1 https://github.com/kpu/kenlm.git /tmp/kenlm && \
+    mkdir -p /tmp/kenlm/build && cd /tmp/kenlm/build && \
+    cmake .. \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_INSTALL_PREFIX=/usr/local \
+      -DCMAKE_POSITION_INDEPENDENT_CODE=ON && \
+    make -j"$(nproc)" && \
+    mkdir -p /usr/local/include/lm /usr/local/include/util /usr/local/lib /usr/local/bin && \
+    cp -r /tmp/kenlm/lm/* /usr/local/include/lm/ && \
+    cp -r /tmp/kenlm/util/* /usr/local/include/util/ && \
+    find /tmp/kenlm/build/lib -name "libkenlm*.a" -exec cp {} /usr/local/lib/ \; && \
+    cp /tmp/kenlm/build/bin/lmplz /tmp/kenlm/build/bin/build_binary /tmp/kenlm/build/bin/query /usr/local/bin/ && \
+    rm -rf /tmp/kenlm
+
+RUN if [ ! -f /usr/lib/libgtest.a ] && [ -d /usr/src/googletest ]; then \
+        mkdir -p /tmp/gtest-build && cd /tmp/gtest-build && \
+        cmake /usr/src/googletest && make -j"$(nproc)" && \
+        cp lib/*.a /usr/local/lib/ && rm -rf /tmp/gtest-build; \
+    fi
+
+WORKDIR /opt/unravel
+COPY unravel_helpers/build_unravel_inside.sh /usr/local/bin/build_unravel_inside.sh
+COPY unravel_helpers/prep_unravel_counts.py /usr/local/bin/prep_unravel_counts.py
+COPY unravel_helpers/tarballs /opt/unravel/tarballs
+RUN chmod +x /usr/local/bin/build_unravel_inside.sh /usr/local/bin/prep_unravel_counts.py
+
+RUN if ls /opt/unravel/tarballs/unravel*.tar* >/dev/null 2>&1; then \
+        /usr/local/bin/build_unravel_inside.sh; \
+    else \
+        echo "NOTICE: No UNRAVEL archive found in unravel_helpers/tarballs/. Built dependency base only."; \
+    fi
+
+ENV PATH="/opt/unravel/src/bin:/opt/unravel/src:/usr/local/bin:${PATH}"
+WORKDIR /work
+
+# Keep ENTRYPOINT unset so Modal's worker bootstrap runs cleanly alongside local `docker run`.
+CMD ["/bin/bash"]

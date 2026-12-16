@@ -1,0 +1,26 @@
+Cipher Lab Solver
+Copyright 2026 Prabal Gupta, Ram Ji Enterprises Inc.
+
+This product includes software developed for Cipher Lab by Prabal Gupta.
+https://github.com/prabal-rje/cipher-lab-solver
+
+The software license covers the code in this repository. The saved
+measurements report experimental results. Source corpora, manuscript images
+and DECODE volunteer transcriptions remain with their respective providers.
+
+The historical experiments use the DECODE Database of Historical Ciphers
+and Keys (Megyesi et al., 2019 and Heder and Megyesi, 2022). Credit Prof.
+Beáta Megyesi, the DECODE, DECRYPT and DESCRYPT teams at Stockholm University
+and Uppsala University, and the holding archives. Cite the DECODE record
+numbers and archive references for the material you use.
+
+Records include 18, 25, 26, 31, 75, 179-188, 195-201, 215-218, 220-228,
+4039-4054, 4350, 5347, 5488, 5521, 5579, 5612-5617, 5621 and 5635.
+Collections include BAV Barb. lat. 6956, AAV Segreteria di Stato Francia 22,
+Francia 32, Francia 346, Spagna 423, Portogallo 117, ASMi Sforzesco,
+ASFi Mediceo del Principato, BnF, AGAD and KB Stockholm.
+
+Reference sources include HistCorp Lampeter, GerManC, French Paris and
+Italian Gutenberg, the Leipzig Corpora Collection English Wikipedia 2016
+1M, CLTK Latin Library, Sanudo's I Diarii and Greshko's Naibbe cipher
+tables. Consult each provider for access, attribution and reuse terms.
