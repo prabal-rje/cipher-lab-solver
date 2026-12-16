@@ -18,7 +18,8 @@ File map:
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from contextvars import ContextVar
 from time import perf_counter
 from typing import Literal
 
@@ -33,6 +34,7 @@ from ._wall2_logspace import (
     wall2_e_step_logspace,
     wall2_structural_reachability,
 )
+from ._wall2_squarem import SquaremStats, SquaremWave
 from ._wall2_tc import (
     ArrivalMode,
     ResolvedArrivalMode,
@@ -95,6 +97,37 @@ from .wall2_optim import (
 _F64 = torch.float64
 _NP_F64 = np.float64
 
+# Only interactive requests opt in. Library and benchmark calls retain the full schedule.
+interactive_kkt: ContextVar[bool] = ContextVar("interactive_kkt", default=False)
+
+
+@define(slots=True)
+class InteractiveSchedule:
+    """Share the seeded start matrix and progress clock across one UI job.
+
+    Examples:
+        >>> InteractiveSchedule(4, lambda *_: None).offset
+        0
+    """
+
+    total: int
+    notify: Callable[[int, int, int], None]
+    offset: int = 0
+    initial: Tensor | None = None
+
+
+interactive_schedule: ContextVar[InteractiveSchedule | None] = ContextVar(
+    "interactive_schedule", default=None
+)
+
+
+def _check_wave(update: int, cfg: Wall2CohortConfig) -> bool:
+    return (
+        interactive_kkt.get()
+        and cfg.warmup_updates < update < cfg.max_updates
+        and update in (32, 64, 128, 256, 512, 768)
+    )
+
 
 # === Config and result records ===
 
@@ -142,6 +175,8 @@ class Wall2CohortResult:
     rescued_starts_ever: frozenset[int]
     arrival_mode_used: ResolvedArrivalMode
     warnings: tuple[str, ...] = ()
+    squarem_proposals: int = 0
+    squarem_accepts: int = 0
 
 
 # === Batched M-steps ===
@@ -1022,6 +1057,14 @@ def _run_m_estep_on_active(
     return bp_nxt, obj_cur, 1
 
 
+def _record_updates(state: Wall2WaveState, update: int, wave_offset: int) -> None:
+    for lane, failed in enumerate(state.lane_failed):
+        if not failed:
+            state.completed_updates[lane] = update
+    if (ui := interactive_schedule.get()) is not None:
+        ui.notify(wave_offset, len(state.lane_failed), update)
+
+
 def _run_one_wave(
     cop: Wall2CompactOperator,
     train_batch: Wall2BatchData,
@@ -1036,6 +1079,7 @@ def _run_one_wave(
     cfg: Wall2CohortConfig,
     wave_offset: int,
     rescued_ever: set[int],
+    acceleration: SquaremStats | None,
 ) -> tuple[
     list[Wall2Params],
     list[BoxKKTCertificate],
@@ -1056,9 +1100,10 @@ def _run_one_wave(
         else None
     )
     tilt_out = torch.empty_like(tilt_in) if tilt_in is not None else None
-    state = Wall2WaveState(
-        lane_failed=[False] * b_cnt,
-        completed_updates=[0] * b_cnt,
+    state: Wall2WaveState = (
+        Wall2WaveState([False] * b_cnt, [0] * b_cnt)
+        if acceleration is None
+        else SquaremWave([False] * b_cnt, [0] * b_cnt, clone_batch_params(bp), acceleration)
     )
     e_steps = 0
     for it in range(1, cfg.max_updates + 1):
@@ -1070,15 +1115,28 @@ def _run_one_wave(
                 tilt_in, tilt_out, cfg, state, wave_offset, rescued_ever,
             )
             e_steps += pr_e
-        bp_nxt, _, me = _run_m_estep_on_active(
+        bp_nxt, objective, me = _run_m_estep_on_active(
             cop, train_batch, bp, tilt_in, pin_mask_t, cfg, state,
             update_idx=it, wave_offset=wave_offset, rescued_ever=rescued_ever,
         )
         e_steps += me
-        for b, failed in enumerate(state.lane_failed):
-            if not failed:
-                state.completed_updates[b] = it
+        if isinstance(state, SquaremWave):
+            bp_nxt = state.advance(
+                cop, train_batch, bp, bp_nxt, objective, tilt_in, pin_mask_t, cfg,
+                update_idx=it, wave_offset=wave_offset, rescued_ever=rescued_ever,
+            )
+        _record_updates(state, it, wave_offset)
         bp = bp_nxt
+        if acceleration is not None and _check_wave(it, cfg):
+            # Use the final certificate itself. A small score change alone cannot
+            # establish stationarity. Keep the current parameters and tilt on a miss.
+            params, certs, summaries, counts, mode, extra = _certify_wave_final_state(
+                cop, train_batch, bp, occ_codes_np, code_sigma_np, tilt_in, pin_mask_np,
+                cfg, wave_offset, state, rescued_ever,
+            )
+            e_steps += extra
+            if all(s.status == "stationary" for s in summaries):
+                return params, certs, summaries, counts, e_steps, mode
     if (
         use_pr1
         and tilt_in is not None
@@ -1254,6 +1312,7 @@ def analyze_wall2_hills(
     init_params_override: Sequence[Wall2Params] | None = None,
     reserved_oov_prob: float = 0.0,
     val_smoothing: float = 0.0,
+    squarem: bool = False,
 ) -> Wall2CohortResult:
     """Run batched GPU/host multi-start Wall 2 EM + tiled PR1 fitting and MDL ranking."""
     t0 = perf_counter()
@@ -1274,11 +1333,17 @@ def analyze_wall2_hills(
     code_offsets, code_occurrences = build_wall2_code_occ_csr(occ_codes, len(codes), dev)
 
     total_starts = len(init_params_override) if init_params_override is not None else cfg.starts
-    all_init_th = (
-        torch.empty(0, dtype=_F64)
-        if init_params_override is not None
-        else _generate_cohort_start_thetas(codes, op.num_units, cfg, pin_t)
-    )
+    ui = interactive_schedule.get()
+    if init_params_override is not None:
+        all_init_th = torch.empty(0, dtype=_F64)
+    elif ui is None:
+        all_init_th = _generate_cohort_start_thetas(codes, op.num_units, cfg, pin_t)
+    else:
+        if ui.initial is None:
+            ui.initial = _generate_cohort_start_thetas(
+                codes, op.num_units, replace(cfg, starts=ui.total), pin_t
+            )
+        all_init_th = ui.initial[ui.offset : ui.offset + total_starts].clone()
     eff_wave = _resolve_effective_wave(cop, train_batch, total_starts, cfg, use_pr1)
 
     all_params: list[Wall2Params] = []
@@ -1287,17 +1352,20 @@ def analyze_wall2_hills(
     all_counts_parts: list[Tensor] = []
     rescued_ever: set[int] = set()
     total_e_steps = 0
+    acceleration = SquaremStats() if squarem else None
     mode_used: ResolvedArrivalMode = "saved"
 
     for off in range(0, total_starts, eff_wave):
         end = min(total_starts, off + eff_wave)
         ovr = None if init_params_override is None else init_params_override[off:end]
         bp = _build_initial_wave_params(
-            cop, all_init_th[off:end], cfg, ovr, wave_offset=off, total_starts=total_starts
+            cop, all_init_th[off:end], cfg, ovr,
+            wave_offset=off if ui is None else ui.offset + off,
+            total_starts=total_starts if ui is None else ui.total,
         )
         pw, cw, sw, cntw, ew_steps, mw = _run_one_wave(
             cop, train_batch, bp, code_offsets, code_occurrences, code_sigma_t, code_sigma_np,
-            occ_codes, pin_t, pin_np, cfg, off, rescued_ever,
+            occ_codes, pin_t, pin_np, cfg, off, rescued_ever, acceleration,
         )
         all_params.extend(pw)
         all_certs.extend(cw)
@@ -1362,7 +1430,7 @@ def analyze_wall2_hills(
         theta=all_theta_cpu,
         uncertified_starts=unc_n,
         e_steps=total_e_steps,
-        scalar_probes=0,
+        scalar_probes=acceleration.eval_calls if acceleration else 0,
         effective_wave_size=eff_wave,
         training_order_resolved=order_resolved,
         train_glyphs=train_batch.total_glyphs,
@@ -1377,4 +1445,6 @@ def analyze_wall2_hills(
         rescued_starts_ever=frozenset(rescued_ever),
         arrival_mode_used=mode_used,
         warnings=tuple(warn_log),
+        squarem_proposals=acceleration.proposals if acceleration else 0,
+        squarem_accepts=acceleration.accepts if acceleration else 0,
     )

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)" />
+    <title>Historical Substitution and Homophonic Cipher Solver | Cipher Lab</title>
+    <meta name="description" content="A general solver for substitution ciphers and ancient language decipherment. Find hidden boundaries, fit a key and compare readings on your device." />
+    <meta name="keywords" content="historical substitution ciphers, ancient language decipherment, homophonic cipher solver, unsupervised decipherment, unsegmented ciphertext, nomenclators, nulls, character language models, expectation maximization, Viterbi decoding" />
+    <meta name="author" content="Prabal Gupta" />
+    <meta name="citation_title" content="Unsupervised Decipherment of Unsegmented Substitution Ciphers" />
+    <meta name="citation_author" content="Prabal Gupta" />
+    <meta name="citation_publication_date" content="2026" />
+    <meta name="citation_public_url" content="https://github.com/prabal-rje/cipher-lab-solver" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://prabal.ca/cipher-lab" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cipher Lab" />
+    <meta property="og:url" content="https://prabal.ca/cipher-lab" />
+    <meta property="og:title" content="Historical Substitution and Homophonic Cipher Solver | Cipher Lab" />
+    <meta property="og:description" content="A general solver for substitution ciphers and ancient language decipherment. Find hidden boundaries, fit a key and compare readings on your device." />
+    <meta property="og:image" content="https://prabal.ca/cipher-lab/preview.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cipher Lab. A general solver for substitution ciphers and ancient language decipherment." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://prabal.ca/cipher-lab" />
+    <meta name="twitter:title" content="Historical Substitution and Homophonic Cipher Solver | Cipher Lab" />
+    <meta name="twitter:description" content="A general solver for substitution ciphers and ancient language decipherment. Find hidden boundaries, fit a key and compare readings on your device." />
+    <meta name="twitter:image" content="https://prabal.ca/cipher-lab/preview.webp" />
+    <meta name="twitter:image:alt" content="Cipher Lab. A general solver for substitution ciphers and ancient language decipherment." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": [
+          "WebApplication",
+          "SoftwareApplication"
+        ],
+        "@id": "https://prabal.ca/cipher-lab#solver",
+        "name": "Cipher Lab",
+        "url": "https://prabal.ca/cipher-lab",
+        "description": "A general solver for substitution ciphers and ancient language decipherment. Find hidden boundaries, fit a key and compare readings on your device.",
+        "image": "https://prabal.ca/cipher-lab/preview.webp",
+        "author": {
+          "@type": "Person",
+          "name": "Prabal Gupta"
+        },
+        "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "Historical cryptography",
+        "operatingSystem": "Any",
+        "browserRequirements": "JavaScript and a modern web browser for interactive solves",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "isBasedOn": {
+          "@type": "SoftwareSourceCode",
+          "name": "Cipher Lab Solver",
+          "author": {
+            "@type": "Person",
+            "name": "Prabal Gupta"
+          },
+          "codeRepository": "https://github.com/prabal-rje/cipher-lab-solver",
+          "url": "https://github.com/prabal-rje/cipher-lab-solver",
+          "programmingLanguage": [
+            "Python",
+            "TypeScript"
+          ],
+          "license": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "featureList": [
+          "Unsupervised decipherment of unsegmented historical substitution ciphers",
+          "Twelve reference languages and custom UTF-8 reference text",
+          "Homophony, nulls and known plaintext clues",
+          "Character language models with adjustable context budgets and n-gram order",
+          "Expectation maximization with optional SQUAREM acceleration",
+          "Viterbi decoding and aligned cipher elements",
+          "In-browser Web Worker, local CPU or CUDA, and user-owned Modal GPU",
+          "Key export and held-out scores on local and Modal servers"
+        ],
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "headline": "Unsupervised Decipherment of Unsegmented Substitution Ciphers",
+          "name": "Unsupervised Decipherment of Unsegmented Substitution Ciphers",
+          "author": {
+            "@type": "Person",
+            "name": "Prabal Gupta"
+          },
+          "datePublished": "2026",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Ram Ji Enterprises Inc."
+          },
+          "url": "https://github.com/prabal-rje/cipher-lab-solver"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://prabal.ca/cipher-lab#faq",
+        "url": "https://prabal.ca/cipher-lab",
+        "name": "Cipher Lab questions and answers",
+        "inLanguage": "en",
+        "about": {
+          "@id": "https://prabal.ca/cipher-lab#solver"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does unsupervised decipherment work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose one of twelve languages or supply custom reference text. A character language model learns which letters occur together. Expectation maximization fits a substitution key without a translation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do spaces mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use Hidden boundaries for unsegmented ciphertext. With supplied boundaries, spaces mark cipher elements or whole words. The paper also tests Segment then EM, which fixes a split before fitting the key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are homophony and nulls?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Homophony lets several cipher elements share a reading. In Homophones, both 04 and 9 read as e. Nulls add no plaintext."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I use known plaintext clues?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Compute & GPU and enter one clue per line. For example, 04 = e fixes the reading whenever the solver selects 04."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Speed vs. Quality change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It limits how many contexts the model keeps. High Quality uses up to 1024 by default. Fast allows 256, Balanced 512 and Max Quality 2048. A short reference can use fewer contexts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which character n-gram order should I choose?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with order 5. It uses up to four preceding characters to predict the next one. Try orders 2 through 6 on the same input."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does SQUAREM acceleration do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SQUAREM tests longer steps between EM updates. The web solver enables it by default. The command line and paper benchmarks use ordinary EM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I check a reading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The fitting score selects a key from the random starts. Check start agreement and compare the held-out score on a server. Refit shuffled ciphertext from the command line. Verify a name or date you kept out of the clues."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body id="top">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <a class="skip" href="#solver">Skip to solver</a>
+    <header class="utility">
+      <nav aria-label="Project links">
+        <a class="star" href="https://github.com/prabal-rje/cipher-lab-solver" aria-label="Star Cipher Lab on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z"/></svg>
+          <span><span class="long">Star Cipher Lab on </span>GitHub</span>
+        </a>
+        <span class="address"><a href="https://prabal.ca">prabal.ca</a><a href="https://prabal.ca/cipher-lab">/cipher-lab</a></span>
+        <div class="utilities">
+          <div class="explore">
+            <div id="agent"></div>
+            <a href="https://cyphersolver.com" title="Find historical ciphers">
+              CypherSolver <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+            </a>
+          </div>
+          <div id="tools"></div>
+        </div>
+      </nav>
+    </header>
+    <main id="solver">
+      <div class="intro">
+        <h1><button id="home" type="button" title="Return to inputs">Cipher <i>Lab</i></button></h1>
+        <p>A general solver for substitution ciphers and ancient language decipherment.</p>
+      </div>
+      <div id="root">
+        <noscript>Enable JavaScript to decipher text or <a href="https://github.com/prabal-rje/cipher-lab-solver#cli">use the command line</a>.</noscript>
+      </div>
+    </main>
+    <footer class="page-footer">
+      <details class="guide" id="method">
+        <summary>About Cipher Lab and frequently asked questions</summary>
+        <div>
+          <h2>Historical substitution ciphers</h2>
+          <p>Try Shipboard note or paste a transcription. Viterbi decoding aligns the reading with the original cipher elements.
+            For nomenclators, increase the reading width to test longer entries.</p>
+          <p>The browser fits the key on this device. For larger searches, connect your own local CPU, CUDA or Modal GPU.</p>
+          <div class="resources">
+            <a href="https://github.com/prabal-rje/cipher-lab-solver/blob/main/docs/method.md">Method guide</a>
+            <a href="https://github.com/prabal-rje/branicki-1757">1757 transcriptions</a>
+          </div>
+          <section id="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently asked questions</h2>
+            <details>
+              <summary>How does unsupervised decipherment work?</summary>
+              <p>Choose one of twelve languages or supply custom reference text. A character language model learns which letters occur together. Expectation maximization fits a substitution key without a translation.</p>
+            </details>
+            <details>
+              <summary>What do spaces mean?</summary>
+              <p>Use Hidden boundaries for unsegmented ciphertext. With supplied boundaries, spaces mark cipher elements or whole words. The paper also tests Segment then EM, which fixes a split before fitting the key.</p>
+            </details>
+            <details>
+              <summary>What are homophony and nulls?</summary>
+              <p>Homophony lets several cipher elements share a reading. In Homophones, both 04 and 9 read as e. Nulls add no plaintext.</p>
+            </details>
+            <details>
+              <summary>How do I use known plaintext clues?</summary>
+              <p>Open Compute & GPU and enter one clue per line. For example, 04 = e fixes the reading whenever the solver selects 04.</p>
+            </details>
+            <details>
+              <summary>What does Speed vs. Quality change?</summary>
+              <p>It limits how many contexts the model keeps. High Quality uses up to 1024 by default. Fast allows 256, Balanced 512 and Max Quality 2048. A short reference can use fewer contexts.</p>
+            </details>
+            <details>
+              <summary>Which character n-gram order should I choose?</summary>
+              <p>Start with order 5. It uses up to four preceding characters to predict the next one. Try orders 2 through 6 on the same input.</p>
+            </details>
+            <details>
+              <summary>What does SQUAREM acceleration do?</summary>
+              <p>SQUAREM tests longer steps between EM updates. The web solver enables it by default. The command line and paper benchmarks use ordinary EM.</p>
+            </details>
+            <details>
+              <summary>How can I check a reading?</summary>
+              <p>The fitting score selects a key from the random starts. Check start agreement and compare the held-out score on a server. Refit shuffled ciphertext from the command line. Verify a name or date you kept out of the clues.</p>
+            </details>
+          </section>
+          <a class="back" href="#top">Back to top ↑</a>
+        </div>
+      </details>
+    </footer>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

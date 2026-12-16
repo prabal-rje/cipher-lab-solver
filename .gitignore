@@ -33,3 +33,8 @@ htmlcov/
 *.pkl
 *.pkl.gz
 *.pt
+
+# Web builds
+node_modules/
+*.tsbuildinfo
+.vite/

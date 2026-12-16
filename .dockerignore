@@ -1,0 +1,15 @@
+**
+!pyproject.toml
+!LICENSE
+!NOTICE
+!CITATION.cff
+!README.md
+!examples/
+!cipher_methods/
+!web/
+**/__pycache__
+**/dist
+**/node_modules
+**/.env*
+**/*.pyc
+**/.npmrc

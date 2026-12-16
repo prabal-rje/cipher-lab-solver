@@ -1,0 +1,24 @@
+{
+  "name": "Cipher Lab | Historical substitution cipher solver",
+  "short_name": "Cipher Lab",
+  "description": "A general solver for substitution ciphers and ancient language decipherment. Find hidden boundaries, fit a key and compare readings on your device.",
+  "lang": "en",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "categories": [
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

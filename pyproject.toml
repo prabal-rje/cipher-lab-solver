@@ -5,7 +5,22 @@ build-backend = "hatchling.build"
 [project]
 name = "cipher-lab-solver"
 version = "0.6.0"
-description = "Reference implementation for Unsupervised Decipherment of Unsegmented Substitution Ciphers."
+description = "Historical substitution cipher solver for unsegmented ciphertext, homophones and nomenclators. Includes Python, CLI and web interfaces for CPU and CUDA."
+keywords = [
+    "unsupervised decipherment", "historical ciphers", "homophonic substitution",
+    "nomenclators", "unsegmented ciphertext", "expectation maximization",
+    "character language models", "cryptanalysis", "computational linguistics", "CUDA",
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: C++",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -16,6 +31,9 @@ dependencies = ["attrs>=24.3", "numpy>=2.0"]
 [project.urls]
 Homepage = "https://prabal.ca/cipher-lab"
 Repository = "https://github.com/prabal-rje/cipher-lab-solver"
+Documentation = "https://github.com/prabal-rje/cipher-lab-solver/tree/main/docs"
+Replication = "https://github.com/prabal-rje/cipher-lab-solver/tree/paper"
+Issues = "https://github.com/prabal-rje/cipher-lab-solver/issues"
 Transcriptions = "https://github.com/prabal-rje/branicki-1757"
 
 [project.scripts]
@@ -26,20 +44,22 @@ fast-gpu = ["torch>=2.4"]
 benchmarks = ["sentencepiece==0.2.3"]
 test = ["hypothesis>=6", "pytest>=8"]
 replay = ["matplotlib>=3.9"]
-modal = ["modal>=1.2,<2"]
+modal = ["modal>=1.2,<2", "fastapi>=0.115,<1"]
 
 [dependency-groups]
 dev = ["ruff>=0.12", "pyright>=1.1.410"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["cipher_methods"]
+artifacts = ["/cipher_methods/ui/dist/**"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "CITATION.cff" = "cipher_methods/CITATION.cff"
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/cipher_methods", "/benchmarks", "/replication", "/tests",
+    "/cipher_methods", "/benchmarks", "/replication", "/tests", "/web", "/examples",
+    "/docs", "/Dockerfile", "/.dockerignore", "/SKILL.md", "/AI_DISCLOSURE.md",
     "/README.md", "/LICENSE", "/NOTICE", "/CITATION.cff", "/pyproject.toml",
 ]
 

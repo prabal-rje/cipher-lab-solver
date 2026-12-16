@@ -279,6 +279,8 @@ class CipherSolution:
     wall2_rescued_starts_count: int = 0
     val_seen_fallbacks: int = 0
     eval_seen_fallbacks: int = 0
+    squarem_proposals: int = 0
+    squarem_accepts: int = 0
 
 
 @define(frozen=True, slots=True)
@@ -1665,6 +1667,7 @@ def _solve_cipher_char_trie(
     dev: Device,
     warn_log: list[str],
     t_total: float,
+    squarem: bool,
 ) -> CipherSolution:
     train_p, val_p, eval_p, reused_val = _resolve_splits(
         ciphertext, val_ciphertext, eval_ciphertext, cfg, warn_log
@@ -1765,6 +1768,7 @@ def _solve_cipher_char_trie(
         device=dev,
         reserved_oov_prob=oov_eta,
         val_smoothing=eval_smooth,
+        squarem=squarem,
     )
     for w_msg in cohort.warnings:
         _emit_warn(w_msg, warn_log)
@@ -1889,6 +1893,8 @@ def _solve_cipher_char_trie(
         wall2_rescued_starts_count=len(cohort.rescued_starts_ever),
         val_seen_fallbacks=val_seen_fb,
         eval_seen_fallbacks=eval_seen_fb,
+        squarem_proposals=cohort.squarem_proposals,
+        squarem_accepts=cohort.squarem_accepts,
     )
 
 
@@ -1904,6 +1910,7 @@ def solve_cipher(
     reference_works: Sequence[Sequence[str]] | None = None,
     fixed_reading_inventory: Sequence[str] | None = None,
     fixed_alphabet: Sequence[str] | None = None,
+    squarem: bool = False,
 ) -> CipherSolution:
     """Fit a blind or semi-supervised substitution cipher (widths 1..20) and decode held-out text.
 
@@ -1917,6 +1924,7 @@ def solve_cipher(
         pinned_codes: Optional mapping ``{cipher_code: plain_unit}`` pinning known
             code assignments or null codes (``""`` with ``allow_nulls=True``)
             with exact simplex zero-masking while preserving homophones for every unit.
+        squarem: Opt into safeguarded acceleration for the character model. Defaults to off.
         decode_train: Also Viterbi-decode ``train`` under the selected key and store paths in
             ``solution.train_paths`` (useful for freezing a training-only code map).
 
@@ -1946,6 +1954,8 @@ def solve_cipher(
     eff_mode = _validate_config(cfg, warn_log)
     pinned = _normalize_pinned_codes(pinned_codes, cfg)
     dev = _resolve_device(cfg.device, warn_log)
+    if squarem and cfg.lm_topology != "char_trie":
+        raise ValueError("SQUAREM requires the character language model")
     if cfg.lm_topology == "char_trie":
         return _solve_cipher_char_trie(
             ciphertext,
@@ -1961,6 +1971,7 @@ def solve_cipher(
             dev=dev,
             warn_log=warn_log,
             t_total=t_total,
+            squarem=squarem,
         )
 
     train_p, val_p, eval_p, reused_val = _resolve_splits(

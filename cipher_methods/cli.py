@@ -1,8 +1,8 @@
-"""Command-line entry point for Cipher Lab (``solve`` and ``qualify``).
+"""Command-line entry point for Cipher Lab (``solve``, ``qualify`` and ``ui``).
 
 File map:
 - Version lookup: read installed package metadata with a clean source-tree fallback.
-- Parser & entry point: dispatch ``solve`` and ``qualify`` lazily.
+- Parser & entry point: dispatch ``solve``, ``qualify`` and ``ui`` lazily.
 """
 
 from __future__ import annotations
@@ -47,6 +47,7 @@ def _parser() -> argparse.ArgumentParser:
         "qualify",
         help="Verify independent exact FP64 parity for order-6 n-gram, PR1, KKT, and Viterbi",
     )
+    sub.add_parser("ui", help="Serve the interactive Cipher Lab web interface")
     return parser
 
 
@@ -69,6 +70,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             from .fast_gpu.__main__ import main as fast_gpu_main
 
             return fast_gpu_main(list(arguments), prog="cipher-lab")
+        if arguments[:1] == ("ui",):
+            from .ui.server import main as ui_main
+
+            return ui_main(arguments[1:])
         _parser().parse_args(arguments)
         return 0
     except (OSError, ValueError, RuntimeError, ImportError) as error:
