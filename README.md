@@ -49,7 +49,7 @@ Run the [CLI](#cli) or [Python example](#python-sdk) from this directory.
 
 </details>
 
-Next, try a [letter from 1757 between Branicki and Potocki](https://github.com/prabal-rje/branicki-1757) or pick a cipher on [CypherSolver](https://cyphersolver.com).
+Next, try an unsolved Canadian cipher on [Undeciphered.ca](https://undeciphered.ca/unsolved/), explore a [letter from 1757 between Branicki and Potocki](https://github.com/prabal-rje/branicki-1757), or pick a cipher on [CypherSolver](https://cyphersolver.com).
 
 [Release notes](https://prabal.ca/cipher-lab-release) · [Back to top](#top)
 
