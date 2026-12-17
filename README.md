@@ -13,7 +13,7 @@ Cipher Lab is an open-source solver for historical substitution ciphers. It lear
 
 *Where else does this sign appear?* [Alice Kober, Michael Ventris and Yuri Knorozov](#pioneers-of-statistical-decipherment) compared signs by hand. Today, [statistical decipherment](https://aclanthology.org/2024.cl-2.7/) helps us read historical substitution ciphers and test ideas about **undeciphered ancient languages**.
 
-[Quickstart](#quickstart) · [Method](#how-it-works) · [Web](#web-interface) · [CLI](#cli) · [Python](#python-sdk) · [Evidence](#how-to-check-a-reading) · [Pioneers](#pioneers-of-statistical-decipherment) · [Guide](#project-guide) · [Cite](#credit--citation) · [Thanks](#acknowledgments) · [Image credits](#open-access--image-credits)
+[Quickstart](#quickstart) · [Method](#how-it-works) · [Web](#web-interface) · [CLI](#cli) · [Python](#python-sdk) · [Evidence](#how-to-check-a-reading) · [Pioneers](#pioneers-of-statistical-decipherment) · [Guide](#project-guide) · [Cite](#citation) · [Thanks](#acknowledgments) · [Image credits](#open-access--image-credits)
 
 ## Quickstart
 
@@ -252,9 +252,9 @@ Cipher Lab uses the [Apache License 2.0](LICENSE). [NOTICE](NOTICE) lists the ar
 
 [Back to top](#top)
 
-## Credit & Citation
+## Citation
 
-If Cipher Lab helps you solve a cipher or publish results, please credit **Prabal Gupta and Cipher Lab**. We ask this of researchers, historians and enthusiasts alike. Cite the paper and include the software version or Git commit. This applies to a published key, a transcription, a dataset or a research article.
+If Cipher Lab helps you solve a cipher or publish results, please cite **Cipher Lab** (the paper below and the software version or Git commit).
 
 [Get the citation file](CITATION.cff) or copy this BibTeX entry.
 
