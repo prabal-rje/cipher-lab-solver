@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>CrypToolHeadless</RootNamespace>
+    <AssemblyName>ct2-hsa</AssemblyName>
+    <Ct2SrcDir Condition="'$(Ct2SrcDir)' == ''">../ct2-src</Ct2SrcDir>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Headless CLI wrapper authored for this benchmark harness -->
+    <Compile Include="Enums.cs" />
+    <Compile Include="Program.cs" />
+
+    <!-- Untouched upstream CrypTool 2 HomophonicSubstitutionAnalyzer solver core (Apache-2.0) -->
+    <Compile Include="$(Ct2SrcDir)/CrypPlugins/HomophonicSubstitutionAnalyzer/HillClimber.cs" Link="Upstream/HSA/HillClimber.cs" />
+    <Compile Include="$(Ct2SrcDir)/CrypPlugins/HomophonicSubstitutionAnalyzer/SimulatedAnnealing.cs" Link="Upstream/HSA/SimulatedAnnealing.cs" />
+    <Compile Include="$(Ct2SrcDir)/CrypPlugins/HomophonicSubstitutionAnalyzer/Text.cs" Link="Upstream/HSA/Text.cs" />
+    <Compile Include="$(Ct2SrcDir)/CrypPlugins/HomophonicSubstitutionAnalyzer/Tools.cs" Link="Upstream/HSA/Tools.cs" />
+    <Compile Include="$(Ct2SrcDir)/CrypPlugins/HomophonicSubstitutionAnalyzer/WordFinder.cs" Link="Upstream/HSA/WordFinder.cs" />
+    <Compile Include="$(Ct2SrcDir)/CrypPlugins/HomophonicSubstitutionAnalyzer/NomenclatureElementFinder.cs" Link="Upstream/HSA/NomenclatureElementFinder.cs" />
+
+    <!-- Untouched upstream CrypTool 2 LanguageStatisticsLib (Apache-2.0) -->
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Grams/Grams.cs" Link="Upstream/LangStats/Grams/Grams.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Grams/GramsType.cs" Link="Upstream/LangStats/Grams/GramsType.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Grams/Unigrams.cs" Link="Upstream/LangStats/Grams/Unigrams.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Grams/Bigrams.cs" Link="Upstream/LangStats/Grams/Bigrams.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Grams/Trigrams.cs" Link="Upstream/LangStats/Grams/Trigrams.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Grams/Tetragrams.cs" Link="Upstream/LangStats/Grams/Tetragrams.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Grams/Pentagrams.cs" Link="Upstream/LangStats/Grams/Pentagrams.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Grams/Hexagrams.cs" Link="Upstream/LangStats/Grams/Hexagrams.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/LanguageStatisticsFile.cs" Link="Upstream/LangStats/LanguageStatisticsFile.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/LanguageStatistics.cs" Link="Upstream/LangStats/LanguageStatistics.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Languages.cs" Link="Upstream/LangStats/Languages.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Node.cs" Link="Upstream/LangStats/Node.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/WordTree.cs" Link="Upstream/LangStats/WordTree.cs" />
+    <Compile Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Properties/Resources.Designer.cs" Link="Upstream/LangStats/Properties/Resources.Designer.cs" />
+    <EmbeddedResource Include="$(Ct2SrcDir)/LibSource/LanguageStatisticsLib/Properties/Resources.resx" LogicalName="LanguageStatisticsLib.Properties.Resources.resources" />
+  </ItemGroup>
+</Project>

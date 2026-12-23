@@ -1,0 +1,49 @@
+# syntax=docker/dockerfile:1
+# Headless CrypTool 2 HomophonicSubstitutionAnalyzer (Kopal 2019/2023).
+# Fetches the unchanged upstream CrypTool 2 C# solver and LanguageStatisticsLib
+# (Apache-2.0) at a fixed commit and compiles a headless Linux .NET 8 CLI without WPF.
+# The base images are pinned by tag.
+# Modal builds it with `modal.Image.from_dockerfile(..., add_python="3.12")`.
+
+FROM mcr.microsoft.com/dotnet/sdk:8.0.404-bookworm-slim AS build
+
+ARG CT2_COMMIT=4c8f2bb2794e2263a0fd11bf1425f4badd7fef45
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+
+RUN git init ct2-src && cd ct2-src && \
+    git remote add origin https://github.com/CrypToolProject/CrypTool-2.git && \
+    git config core.sparseCheckout true && \
+    git sparse-checkout set \
+      CrypPlugins/HomophonicSubstitutionAnalyzer \
+      LibSource/LanguageStatisticsLib && \
+    git fetch --depth 1 --filter=blob:none origin "${CT2_COMMIT}" && \
+    git checkout FETCH_HEAD
+
+COPY cryptool2_headless ./cryptool2_headless
+
+RUN dotnet publish ./cryptool2_headless/CrypToolHeadless.csproj \
+    -c Release \
+    -p:TargetFramework=net8.0 \
+    -p:Ct2SrcDir=/src/ct2-src \
+    -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/runtime:8.0.11-bookworm-slim AS runtime
+
+# python3 lets `docker run` start the standard-library worker; Modal adds its own Python.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work
+COPY --from=build /app/publish /opt/ct2-hsa
+RUN ln -s /opt/ct2-hsa/ct2-hsa /usr/local/bin/ct2-hsa
+
+# No ENTRYPOINT, so Modal's worker start and a local `docker run` both work.
+CMD ["ct2-hsa", "--help"]

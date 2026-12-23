@@ -1,0 +1,68 @@
+# Text that identifies the authors. scripts/export_anonymous_artifact.py applies the
+# rewrites, then scripts/check_anonymity.py rejects any remaining match of a deny
+# pattern. The anonymous export leaves this file out.
+
+# Python regular expressions; the scan ignores case.
+deny = [
+  "prabal",
+  "gupta",
+  "ram ji",
+  "\\brje\\b",
+  "cipher[-_ ]?lab",
+  "branicki-1757",
+]
+
+# Applied in order to every text file of the export, before the scan.
+[[rewrite]]
+pattern = "https?://(?:www\\.)?prabal\\.ca[^\\s\"'<>()\\[\\]{}`]*"
+replace = "[anonymized URL]"
+
+[[rewrite]]
+pattern = "https?://github\\.com/prabal-rje/[^\\s\"'<>()\\[\\]{}`]*"
+replace = "[anonymized URL]"
+
+[[rewrite]]
+pattern = "prabal-rje"
+replace = "anonymous"
+
+[[rewrite]]
+pattern = "Prabal Gupta"
+replace = "Anonymous Authors"
+
+[[rewrite]]
+pattern = "Gupta, Prabal"
+replace = "Anonymous"
+
+[[rewrite]]
+pattern = "Ram Ji Enterprises Inc\\."
+replace = "Anonymous Institution"
+
+[[rewrite]]
+pattern = "Cipher Lab"
+replace = "Anonymous Project"
+
+# The package, command and variable names keep their shape.
+[[rewrite]]
+pattern = "cipher-lab"
+replace = "anon-lab"
+
+[[rewrite]]
+pattern = "cipher_lab"
+replace = "anon_lab"
+
+[[rewrite]]
+pattern = "CIPHER_LAB"
+replace = "ANON_LAB"
+
+[[rewrite]]
+pattern = "CIPHERLAB"
+replace = "ANONLAB"
+
+[[rewrite]]
+pattern = "branicki-1757"
+replace = "transcriptions-1757"
+
+# Modal object IDs belong to one account.
+[[rewrite]]
+pattern = "\\b(ap|fc|fu|im|sb|vo)-[A-Za-z0-9]{16,}\\b"
+replace = "\\1-anonymized"

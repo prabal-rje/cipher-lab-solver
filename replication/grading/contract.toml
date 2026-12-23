@@ -1,0 +1,198 @@
+# Gold contract of the paper suite. Only the evaluator side reads this file.
+#
+# Each archive names its graded text, its gold sources and what the grader leaves out.
+# "regular" counts the regular key entries; "graded_glyphs" counts the graded glyphs
+# (tokens on a segmented archive) after the loader of the fitting side.
+#
+# Source prefixes:
+#   data:  a file below the data root (the cipher sources).
+#   git:   targets/<name> of the CypherSolver repository at the frozen commit.
+#   repo:  a file of the transcription repository.
+#
+# Row order is the order of Table B2: seven unsegmented archives, then three segmented.
+
+[archives.ceva]
+index = 0
+split = "heldout"
+language = "it"
+regular = 71
+graded_glyphs = 1450
+gold = [
+  "git:francia346/transcription/R5635_f205r_digits.txt",
+  "git:francia346/r5635.md",
+  "git:francia346/key-and-key-free-read/key.tsv",
+  "git:ceva1632/cipher.py",
+]
+exclusions = [
+  "separator 6",
+  "three-digit codes: valued ones count as words; open and conjectural ones are unvalued",
+  "the published key has 71 entries; the page values add 33 and read 88 as del",
+]
+
+[archives.nunzio]
+index = 1
+split = "heldout"
+language = "it"
+regular = 61
+graded_glyphs = 7400
+records = ["DOC_R186_D1623_1623.txt", "DOC_R187_D1619_1619.txt", "DOC_R188_D1637_1637.txt"]
+sections = ["9", "10", "11"]
+gold = [
+  "data:decode-groupb-20261209/nunzio_1736/witness_key/DOC_R187_D3292_3292.txt",
+  "data:decode-groupb-20261209/nunzio_1736/witness_key/DOC_R26_D3291_3291.txt",
+  "data:decode-groupb-20261209/nunzio_1736/witness_key/key_extra.txt",
+]
+exclusions = [
+  "four-digit codes: those in key_extra count as words; the others are unvalued",
+  "uncertain digits read with a question mark",
+]
+
+# Values of the filed key and of key_extra that the clear copies of 1736 correct. Source:
+# CypherSolver targets/nunzio1736/texts (423-*_align.tsv and b04_key_additions.txt).
+[archives.nunzio.corrected]
+25 = "che"
+26 = "del"
+30 = "ta"
+49 = "et"
+69 = "z"
+80 = "dal"
+93 = "nel"
+1205 = "com"
+1210 = "esser"
+1219 = "ora"
+1229 = "perch"
+1231 = "pero"
+1234 = "qual"
+1241 = "tant"
+1608 = "necessari"
+1818 = "ragguagli"
+
+[archives.farnese]
+index = 2
+split = "fit"
+language = "it"
+regular = 29
+graded_glyphs = 6411
+gold = ["data:decode-groupb-20261209/extra_papal/farnese_1542/public_exact_alignment.tsv"]
+exclusions = ["groups that the public transcription does not hold"]
+
+[archives.acciaiuoli]
+index = 3
+split = "heldout"
+language = "it"
+regular = 65
+graded_glyphs = 1762
+records = [
+  "DOC_R196_D1658_1658.txt",
+  "DOC_R197_D1659_1659.txt",
+  "DOC_R198_D1660_1660.txt",
+  "DOC_R199_D1661_1661.txt",
+]
+sections = ["3", "4", "5", "6"]
+gold = [
+  "data:decode-groupb-20261209/acciaiuoli_1757/docs/DOC_R196_D3235_3235.txt",
+  "data:decode-groupb-20261209/acciaiuoli_1757/docs/DOC_R25_D3232_3232.txt",
+]
+exclusions = [
+  "four-digit codes are unvalued",
+  "uncertain digits read with a question mark",
+]
+
+# Values of the filed key that the clear decipherments of the Secretariat of State correct.
+# Source: CypherSolver targets/acciaiuoli1757/texts (R*_align.tsv).
+[archives.acciaiuoli.corrected]
+03 = "per"
+11 = "nel"
+19 = "ta"
+38 = "al"
+51 = "z"
+53 = "e"
+57 = "o"
+70 = "x"
+71 = "del"
+91 = "i"
+
+[archives.bagno]
+index = 4
+split = "fit"
+language = "it"
+regular = 46
+graded_glyphs = 3404
+page_order = ["P3", "P4", "P5", "P1"]
+gold = [
+  "git:bagno1652/transcription/all.txt",
+  "data:decode-groupb-20261209/bagno_1652/AUDIT.json",
+]
+exclusions = [
+  "the 44 four-digit codes with a value count as words, not as regular entries",
+  "04q (04 with a raised mark) is not a regular entry",
+  "tentative and unresolved values are unvalued",
+]
+
+[archives.labbe]
+index = 5
+split = "fit"
+language = "fr"
+regular = 28
+graded_glyphs = 911
+gold = [
+  "git:labbe1582/cipher_inventory.md",
+  "git:labbe1582/reading_pr20.txt",
+  "git:labbe1582/validation.tsv",
+]
+exclusions = ["hidden codes", "blotted figures"]
+
+[archives.kauderbach]
+index = 6
+split = "fit"
+language = "fr"
+regular = 56
+graded_glyphs = 6096
+records = ["1043", "1044", "2078"]
+rejected = ["10", "13", "20", "40", "49", "90"]
+nulls = ["5", "8"]
+gold = [
+  "git:kauderbach1754/key.json",
+  "git:kauderbach1754/cipher/",
+]
+exclusions = [
+  "key.json codes that the masks never use",
+  "the rejected codes 10, 13, 20, 40, 49 and 90",
+  "pairs outside the key, such as 99",
+]
+
+[archives.zodiac]
+index = 7
+split = "fit"
+language = "en"
+regular = 53
+graded_glyphs = 408
+gold = ["data:cipher-z408-gorman-20261102/z408.py"]
+exclusions = ["symbols with more than one letter in the key"]
+
+[archives.borg]
+index = 8
+split = "heldout"
+language = "la"
+regular = 22
+graded_glyphs = 7809
+gold = ["data:cipher-borg-su-20261102/corrected-Latin-translation.txt"]
+exclusions = ["signs outside the 22-letter published key are unvalued"]
+
+[archives.copiale]
+index = 9
+split = "heldout"
+language = "de"
+regular = 71
+graded_glyphs = 52210
+gold = ["data:cipher-copiale-su-20261102/copiale-deciphered.txt"]
+exclusions = ["signs outside the published key are unvalued", "starred tags in the plaintext"]
+
+[archives.cosimo]
+index = 10
+split = "none"
+language = "it"
+regular = 0
+graded_glyphs = 0
+gold = []
+exclusions = ["no gold: Cosimo I reports fit statistics only"]
