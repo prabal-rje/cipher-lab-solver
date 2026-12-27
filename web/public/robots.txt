@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /cipher-lab/api/
+
+Sitemap: https://prabal.ca/cipher-lab/sitemap.xml

@@ -1,0 +1,31 @@
+Cipher Lab Solver
+Copyright 2026 Prabal Gupta, Ram Ji Enterprises Inc.
+
+This product includes software developed for Cipher Lab by Prabal Gupta.
+https://github.com/prabal-rje/cipher-lab-solver
+
+The software license covers the code in this repository. Source corpora,
+manuscript images and DECODE volunteer transcriptions remain with their
+respective providers.
+
+The historical experiments use the DECODE Database of Historical Ciphers
+and Keys (Megyesi et al., 2019 and Heder and Megyesi, 2022). Credit Prof.
+Beáta Megyesi, the DECODE, DECRYPT and DESCRYPT teams at Stockholm University
+and Uppsala University, and the holding archives. Cite the DECODE record
+numbers and archive references for the material you use.
+
+The paper uses the DECODE records 2, 25, 26, 75, 92, 179-188, 195-201, 1043,
+1044, 2078, 4039, 4041-4050, 4052-4054, 5622, 5626, 5635-5637, 5640, 5642,
+5643 and 5645-5651. The collections are AAV Segreteria di Stato Francia 346,
+Spagna 423 and Portogallo 117, BnF fr. 3198, BAV Borg. lat. 898, the
+Koninklijk Huisarchief and the Archivio Niccolini di Camugliano in Florence.
+CypherSolver supplies further keys and transcriptions, Stockholm University
+the texts of the Borg and Copiale ciphers, and Kyle Gorman the text of
+Zodiac-408.
+
+Reference sources are HistCorp Italian Gutenberg, French Paris and GerManC,
+the MCVF and PPCHF corpora, the Leipzig Corpora Collection English Wikipedia
+2016 1M, the CLTK Latin Library, Sanudo's I Diarii, the Zodiac letters, the
+reports of Venetian ambassadors and Voltaire's letters on Wikisource, and the
+language data of CTTS and CrypTool 2. Consult each provider for access,
+attribution and reuse terms.

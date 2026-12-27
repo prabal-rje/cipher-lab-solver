@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="300" viewBox="0 0 880 200" role="img" aria-labelledby="title desc">
+  <title id="title">One ciphertext, two readings</title>
+  <desc id="desc">Split 17594 as 17, 5, 94 for d, aw, n. Move one boundary to get 17, 59, 4 for d, m, t.</desc>
+  <rect x=".5" y=".5" width="879" height="199" rx="9" fill="#ffffff" stroke="#e4e4e7"/>
+  <path d="M209 100h13c29 0 26-48 57-48h7m-64 48c29 0 26 48 57 48h7M582 52h60m-10-8 10 8-10 8M582 148h60m-10-8 10 8-10 8"
+        stroke="#64748b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g text-anchor="middle" fill="#111318">
+    <text x="111" y="80" font-family="Arial, sans-serif" font-size="17" letter-spacing="1">Ciphertext</text>
+    <text x="112" y="126" font-family="Menlo, Consolas, monospace" font-size="41" letter-spacing="3">17594</text>
+    <g font-family="Menlo, Consolas, monospace" font-size="30">
+      <text x="348" y="43">17</text><text x="432" y="43">5</text><text x="516" y="43">94</text>
+      <text x="348" y="139">17</text><text x="451" y="139">59</text><text x="535" y="139">4</text>
+    </g>
+    <g stroke-width="2">
+      <path d="M305 52h86m-86 96h86" stroke="#4054bb"/>
+      <path d="M409 52h46m-46 96h84" stroke="#c91845"/>
+      <path d="M473 52h86m-48 96h48" stroke="#036860"/>
+    </g>
+    <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="30">
+      <text x="348" y="83">d</text><text x="432" y="83">aw</text><text x="516" y="83">n</text>
+      <text x="348" y="179">d</text><text x="451" y="179">m</text><text x="535" y="179">t</text>
+      <text x="748" y="68" font-size="51">dawn</text>
+      <text x="748" y="164" font-size="51">dmt</text>
+    </g>
+  </g>
+</svg>

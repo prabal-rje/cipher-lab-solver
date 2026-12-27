@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="26" viewBox="0 0 130 26" role="img" aria-label="Try Cipher Lab">
+  <title>Try Cipher Lab</title>
+  <rect x=".5" y=".5" width="129" height="25" rx="5" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="57" y="17.4" text-anchor="middle" fill="#111318"
+        font-family="Verdana, Arial, sans-serif" font-weight="bold" font-size="12">Try Cipher Lab</text>
+  <path d="M111 17l9-9m-8 0h8v8" stroke="#045d74" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" fill="none"/>
+</svg>
