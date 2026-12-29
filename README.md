@@ -15,6 +15,10 @@ Cipher Lab is an open-source solver for historical substitution ciphers.
 
 [Quickstart](#quickstart) · [Method](#how-it-works) · [Web](#web-interface) · [CLI](#cli) · [Python](#python-sdk) · [Evidence](#how-to-check-a-reading) · [Pioneers](#pioneers-of-statistical-decipherment) · [Guide](#project-guide) · [Cite](#citation) · [Thanks](#acknowledgments) · [Image credits](#open-access--image-credits)
 
+**How to Read Historical Ciphers** (3 min 10 s) · [English subtitles and credits](https://prabal.ca/notes/can-you-read-this/#film)
+
+https://github.com/user-attachments/assets/f82036ef-b06f-4b46-b6fb-20513dcaa279
+
 ## Quickstart
 
 **Can you spot the double letter in `17040459`?** Those are the first eight digits of a [shipboard note](examples/note.txt).
@@ -281,6 +285,7 @@ Every historical artwork and illustration here is in the public domain, availabl
 - **Kanesh.** [Old Assyrian cuneiform tablet](https://www.metmuseum.org/art/collection/search/325846), probably from Kanesh, Anatolia. Metropolitan Museum of Art, 66.245.5a. [Open Access, CC0](https://www.metmuseum.org/hubs/open-access). Two merchants each claimed the same archive. We can read their testimony. We still don't know who won.
 - **Maya manuscript.** [Dresden Codex](https://www.slub-dresden.de/en/explore/manuscripts/the-dresden-maya-codex), SLUB Dresden. [Public domain detail](https://commons.wikimedia.org/wiki/File:Dresden_codex,_page_2.jpg).
 - **Florence.** Agnolo Bronzino, [*Portrait of Cosimo I de' Medici in Armour*](https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_Cosimo_I_de%27_Medici_in_armour_-_Google_Art_Project.jpg), c. 1545. Art Gallery of New South Wales. Public domain.
+- **Film.** The duke’s letter is DECODE record R4054, Archivio Niccolini di Camugliano, Florence. [Full film credits](https://github.com/prabal-rje/cipher-lab-solver/issues/1).
 - **Illustrations.** The ink portraits, diagram and map are original. The cat in Knorozov's arms is Asya. The coastlines and rivers come from [Natural Earth, public domain](https://www.naturalearthdata.com/about/terms-of-use/).
 
 [Back to top](#top)
